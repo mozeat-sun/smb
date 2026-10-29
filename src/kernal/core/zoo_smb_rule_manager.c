@@ -22,6 +22,12 @@
 
 #define RULE_INDEX_BUCKET_COUNT 257
 
+/**
+ * @brief Name-index entry used to resolve a rule by key.
+ *
+ * The bucketed index keeps a lightweight name-to-rule mapping so lookup and
+ * replacement remain O(1) within the manager's bounded hashed registry.
+ */
 typedef struct ZOO_SMB_RULE_INDEX_ENTRY_STRUCT
 {
     char key[MAX_RULE_NAME_LENGTH];
@@ -30,6 +36,9 @@ typedef struct ZOO_SMB_RULE_INDEX_ENTRY_STRUCT
 
 /**
  * @brief Internal structure for rule manager.
+ *
+ * The manager owns the rule list and a bucketed name index used to resolve rule
+ * lookups and maintain a synchronized in-memory set of active routing rules.
  */
 typedef struct ZOO_SMB_RULE_MANAGER_STRUCT
 {

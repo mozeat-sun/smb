@@ -15,7 +15,7 @@
 ; File Name           : AT91SAM7X256.ddf
 ; Object              : AT91SAM7X256 definitions
 ; Generated           : AT91 SW Application Group  11/02/2005 (15:17:30)
-; 
+;
 ; CVS Reference       : /AT91SAM7X256.pl/1.14/Tue Sep 13 15:06:52 2005//
 ; CVS Reference       : /SYS_SAM7X.pl/1.3/Tue Feb  1 17:01:43 2005//
 ; CVS Reference       : /MC_SAM7X.pl/1.2/Fri May 20 14:13:04 2005//
@@ -43,8 +43,8 @@
 
 [Sfr]
 
-; ========== Register definition for SYS peripheral ========== 
-; ========== Register definition for AIC peripheral ========== 
+; ========== Register definition for SYS peripheral ==========
+; ========== Register definition for AIC peripheral ==========
 sfr = "AIC_SMR", 	"Memory", 0xfffff000, 4, base=16
 sfr = "AIC_SMR.PRIOR", 	"Memory", 0xfffff000, 4, base=16, bitRange=0-2
 sfr = "AIC_SMR.SRCTYPE", 	"Memory", 0xfffff000, 4, base=16, bitRange=5-6
@@ -69,7 +69,7 @@ sfr = "AIC_DCR.GMSK", 	"Memory", 0xfffff138, 4, base=16, bitRange=1
 sfr = "AIC_FFER", 	"Memory", 0xfffff140, 4, base=16
 sfr = "AIC_FFDR", 	"Memory", 0xfffff144, 4, base=16
 sfr = "AIC_FFSR", 	"Memory", 0xfffff148, 4, base=16
-; ========== Register definition for PDC_DBGU peripheral ========== 
+; ========== Register definition for PDC_DBGU peripheral ==========
 sfr = "DBGU_RPR", 	"Memory", 0xfffff300, 4, base=16
 sfr = "DBGU_RCR", 	"Memory", 0xfffff304, 4, base=16
 sfr = "DBGU_TPR", 	"Memory", 0xfffff308, 4, base=16
@@ -86,7 +86,7 @@ sfr = "DBGU_PTCR.TXTDIS", 	"Memory", 0xfffff320, 4, base=16, bitRange=9
 sfr = "DBGU_PTSR", 	"Memory", 0xfffff324, 4, base=16
 sfr = "DBGU_PTSR.RXTEN", 	"Memory", 0xfffff324, 4, base=16, bitRange=0
 sfr = "DBGU_PTSR.TXTEN", 	"Memory", 0xfffff324, 4, base=16, bitRange=8
-; ========== Register definition for DBGU peripheral ========== 
+; ========== Register definition for DBGU peripheral ==========
 sfr = "DBGU_CR", 	"Memory", 0xfffff200, 4, base=16
 sfr = "DBGU_CR.RSTRX", 	"Memory", 0xfffff200, 4, base=16, bitRange=2
 sfr = "DBGU_CR.RSTTX", 	"Memory", 0xfffff200, 4, base=16, bitRange=3
@@ -157,7 +157,7 @@ sfr = "DBGU_CIDR", 	"Memory", 0xfffff240, 4, base=16
 sfr = "DBGU_EXID", 	"Memory", 0xfffff244, 4, base=16
 sfr = "DBGU_FNTR", 	"Memory", 0xfffff248, 4, base=16
 sfr = "DBGU_FNTR.NTRST", 	"Memory", 0xfffff248, 4, base=16, bitRange=0
-; ========== Register definition for PIOA peripheral ========== 
+; ========== Register definition for PIOA peripheral ==========
 sfr = "PIOA_PER", 	"Memory", 0xfffff400, 4, base=16
 sfr = "PIOA_PDR", 	"Memory", 0xfffff404, 4, base=16
 sfr = "PIOA_PSR", 	"Memory", 0xfffff408, 4, base=16
@@ -187,7 +187,7 @@ sfr = "PIOA_ABSR", 	"Memory", 0xfffff478, 4, base=16
 sfr = "PIOA_OWER", 	"Memory", 0xfffff4a0, 4, base=16
 sfr = "PIOA_OWDR", 	"Memory", 0xfffff4a4, 4, base=16
 sfr = "PIOA_OWSR", 	"Memory", 0xfffff4a8, 4, base=16
-; ========== Register definition for PIOB peripheral ========== 
+; ========== Register definition for PIOB peripheral ==========
 sfr = "PIOB_PER", 	"Memory", 0xfffff600, 4, base=16
 sfr = "PIOB_PDR", 	"Memory", 0xfffff604, 4, base=16
 sfr = "PIOB_PSR", 	"Memory", 0xfffff608, 4, base=16
@@ -217,7 +217,7 @@ sfr = "PIOB_ABSR", 	"Memory", 0xfffff678, 4, base=16
 sfr = "PIOB_OWER", 	"Memory", 0xfffff6a0, 4, base=16
 sfr = "PIOB_OWDR", 	"Memory", 0xfffff6a4, 4, base=16
 sfr = "PIOB_OWSR", 	"Memory", 0xfffff6a8, 4, base=16
-; ========== Register definition for CKGR peripheral ========== 
+; ========== Register definition for CKGR peripheral ==========
 sfr = "CKGR_MOR", 	"Memory", 0xfffffc20, 4, base=16
 sfr = "CKGR_MOR.MOSCEN", 	"Memory", 0xfffffc20, 4, base=16, bitRange=0
 sfr = "CKGR_MOR.OSCBYPASS", 	"Memory", 0xfffffc20, 4, base=16, bitRange=1
@@ -231,7 +231,7 @@ sfr = "CKGR_PLLR.PLLCOUNT", 	"Memory", 0xfffffc2c, 4, base=16, bitRange=8-13
 sfr = "CKGR_PLLR.OUT", 	"Memory", 0xfffffc2c, 4, base=16, bitRange=14-15
 sfr = "CKGR_PLLR.MUL", 	"Memory", 0xfffffc2c, 4, base=16, bitRange=16-26
 sfr = "CKGR_PLLR.USBDIV", 	"Memory", 0xfffffc2c, 4, base=16, bitRange=28-29
-; ========== Register definition for PMC peripheral ========== 
+; ========== Register definition for PMC peripheral ==========
 sfr = "PMC_SCER", 	"Memory", 0xfffffc00, 4, base=16
 sfr = "PMC_SCER.PCK", 	"Memory", 0xfffffc00, 4, base=16, bitRange=0
 sfr = "PMC_SCER.UDP", 	"Memory", 0xfffffc00, 4, base=16, bitRange=7
@@ -307,7 +307,7 @@ sfr = "PMC_IMR.PCK0RDY", 	"Memory", 0xfffffc6c, 4, base=16, bitRange=8
 sfr = "PMC_IMR.PCK1RDY", 	"Memory", 0xfffffc6c, 4, base=16, bitRange=9
 sfr = "PMC_IMR.PCK2RDY", 	"Memory", 0xfffffc6c, 4, base=16, bitRange=10
 sfr = "PMC_IMR.PCK3RDY", 	"Memory", 0xfffffc6c, 4, base=16, bitRange=11
-; ========== Register definition for RSTC peripheral ========== 
+; ========== Register definition for RSTC peripheral ==========
 sfr = "RSTC_RCR", 	"Memory", 0xfffffd00, 4, base=16
 sfr = "RSTC_RCR.PROCRST", 	"Memory", 0xfffffd00, 4, base=16, bitRange=0
 sfr = "RSTC_RCR.PERRST", 	"Memory", 0xfffffd00, 4, base=16, bitRange=2
@@ -325,7 +325,7 @@ sfr = "RSTC_RMR.URSTIEN", 	"Memory", 0xfffffd08, 4, base=16, bitRange=4
 sfr = "RSTC_RMR.ERSTL", 	"Memory", 0xfffffd08, 4, base=16, bitRange=8-11
 sfr = "RSTC_RMR.BODIEN", 	"Memory", 0xfffffd08, 4, base=16, bitRange=16
 sfr = "RSTC_RMR.KEY", 	"Memory", 0xfffffd08, 4, base=16, bitRange=24-31
-; ========== Register definition for RTTC peripheral ========== 
+; ========== Register definition for RTTC peripheral ==========
 sfr = "RTTC_RTMR", 	"Memory", 0xfffffd20, 4, base=16
 sfr = "RTTC_RTMR.RTPRES", 	"Memory", 0xfffffd20, 4, base=16, bitRange=0-15
 sfr = "RTTC_RTMR.ALMIEN", 	"Memory", 0xfffffd20, 4, base=16, bitRange=16
@@ -338,7 +338,7 @@ sfr = "RTTC_RTVR.CRTV", 	"Memory", 0xfffffd28, 4, base=16, bitRange=0-31
 sfr = "RTTC_RTSR", 	"Memory", 0xfffffd2c, 4, base=16
 sfr = "RTTC_RTSR.ALMS", 	"Memory", 0xfffffd2c, 4, base=16, bitRange=0
 sfr = "RTTC_RTSR.RTTINC", 	"Memory", 0xfffffd2c, 4, base=16, bitRange=1
-; ========== Register definition for PITC peripheral ========== 
+; ========== Register definition for PITC peripheral ==========
 sfr = "PITC_PIMR", 	"Memory", 0xfffffd30, 4, base=16
 sfr = "PITC_PIMR.PIV", 	"Memory", 0xfffffd30, 4, base=16, bitRange=0-19
 sfr = "PITC_PIMR.PITEN", 	"Memory", 0xfffffd30, 4, base=16, bitRange=24
@@ -351,7 +351,7 @@ sfr = "PITC_PIVR.PICNT", 	"Memory", 0xfffffd38, 4, base=16, bitRange=20-31
 sfr = "PITC_PIIR", 	"Memory", 0xfffffd3c, 4, base=16
 sfr = "PITC_PIIR.CPIV", 	"Memory", 0xfffffd3c, 4, base=16, bitRange=0-19
 sfr = "PITC_PIIR.PICNT", 	"Memory", 0xfffffd3c, 4, base=16, bitRange=20-31
-; ========== Register definition for WDTC peripheral ========== 
+; ========== Register definition for WDTC peripheral ==========
 sfr = "WDTC_WDCR", 	"Memory", 0xfffffd40, 4, base=16
 sfr = "WDTC_WDCR.WDRSTT", 	"Memory", 0xfffffd40, 4, base=16, bitRange=0
 sfr = "WDTC_WDCR.KEY", 	"Memory", 0xfffffd40, 4, base=16, bitRange=24-31
@@ -367,10 +367,10 @@ sfr = "WDTC_WDMR.WDIDLEHLT", 	"Memory", 0xfffffd44, 4, base=16, bitRange=29
 sfr = "WDTC_WDSR", 	"Memory", 0xfffffd48, 4, base=16
 sfr = "WDTC_WDSR.WDUNF", 	"Memory", 0xfffffd48, 4, base=16, bitRange=0
 sfr = "WDTC_WDSR.WDERR", 	"Memory", 0xfffffd48, 4, base=16, bitRange=1
-; ========== Register definition for VREG peripheral ========== 
+; ========== Register definition for VREG peripheral ==========
 sfr = "VREG_MR", 	"Memory", 0xfffffd60, 4, base=16
 sfr = "VREG_MR.PSTDBY", 	"Memory", 0xfffffd60, 4, base=16, bitRange=0
-; ========== Register definition for MC peripheral ========== 
+; ========== Register definition for MC peripheral ==========
 sfr = "MC_RCR", 	"Memory", 0xffffff00, 4, base=16
 sfr = "MC_RCR.RCB", 	"Memory", 0xffffff00, 4, base=16, bitRange=0
 sfr = "MC_ASR", 	"Memory", 0xffffff04, 4, base=16
@@ -423,7 +423,7 @@ sfr = "MC_FSR.LOCKS12", 	"Memory", 0xffffff68, 4, base=16, bitRange=28
 sfr = "MC_FSR.LOCKS13", 	"Memory", 0xffffff68, 4, base=16, bitRange=29
 sfr = "MC_FSR.LOCKS14", 	"Memory", 0xffffff68, 4, base=16, bitRange=30
 sfr = "MC_FSR.LOCKS15", 	"Memory", 0xffffff68, 4, base=16, bitRange=31
-; ========== Register definition for PDC_SPI1 peripheral ========== 
+; ========== Register definition for PDC_SPI1 peripheral ==========
 sfr = "SPI1_RPR", 	"Memory", 0xfffe4100, 4, base=16
 sfr = "SPI1_RCR", 	"Memory", 0xfffe4104, 4, base=16
 sfr = "SPI1_TPR", 	"Memory", 0xfffe4108, 4, base=16
@@ -440,7 +440,7 @@ sfr = "SPI1_PTCR.TXTDIS", 	"Memory", 0xfffe4120, 4, base=16, bitRange=9
 sfr = "SPI1_PTSR", 	"Memory", 0xfffe4124, 4, base=16
 sfr = "SPI1_PTSR.RXTEN", 	"Memory", 0xfffe4124, 4, base=16, bitRange=0
 sfr = "SPI1_PTSR.TXTEN", 	"Memory", 0xfffe4124, 4, base=16, bitRange=8
-; ========== Register definition for SPI1 peripheral ========== 
+; ========== Register definition for SPI1 peripheral ==========
 sfr = "SPI1_CR", 	"Memory", 0xfffe4000, 4, base=16
 sfr = "SPI1_CR.SPIEN", 	"Memory", 0xfffe4000, 4, base=16, bitRange=0
 sfr = "SPI1_CR.SPIDIS", 	"Memory", 0xfffe4000, 4, base=16, bitRange=1
@@ -515,7 +515,7 @@ sfr = "SPI1_CSR.BITS", 	"Memory", 0xfffe4030, 4, base=16, bitRange=4-7
 sfr = "SPI1_CSR.SCBR", 	"Memory", 0xfffe4030, 4, base=16, bitRange=8-15
 sfr = "SPI1_CSR.DLYBS", 	"Memory", 0xfffe4030, 4, base=16, bitRange=16-23
 sfr = "SPI1_CSR.DLYBCT", 	"Memory", 0xfffe4030, 4, base=16, bitRange=24-31
-; ========== Register definition for PDC_SPI0 peripheral ========== 
+; ========== Register definition for PDC_SPI0 peripheral ==========
 sfr = "SPI0_RPR", 	"Memory", 0xfffe0100, 4, base=16
 sfr = "SPI0_RCR", 	"Memory", 0xfffe0104, 4, base=16
 sfr = "SPI0_TPR", 	"Memory", 0xfffe0108, 4, base=16
@@ -532,7 +532,7 @@ sfr = "SPI0_PTCR.TXTDIS", 	"Memory", 0xfffe0120, 4, base=16, bitRange=9
 sfr = "SPI0_PTSR", 	"Memory", 0xfffe0124, 4, base=16
 sfr = "SPI0_PTSR.RXTEN", 	"Memory", 0xfffe0124, 4, base=16, bitRange=0
 sfr = "SPI0_PTSR.TXTEN", 	"Memory", 0xfffe0124, 4, base=16, bitRange=8
-; ========== Register definition for SPI0 peripheral ========== 
+; ========== Register definition for SPI0 peripheral ==========
 sfr = "SPI0_CR", 	"Memory", 0xfffe0000, 4, base=16
 sfr = "SPI0_CR.SPIEN", 	"Memory", 0xfffe0000, 4, base=16, bitRange=0
 sfr = "SPI0_CR.SPIDIS", 	"Memory", 0xfffe0000, 4, base=16, bitRange=1
@@ -607,7 +607,7 @@ sfr = "SPI0_CSR.BITS", 	"Memory", 0xfffe0030, 4, base=16, bitRange=4-7
 sfr = "SPI0_CSR.SCBR", 	"Memory", 0xfffe0030, 4, base=16, bitRange=8-15
 sfr = "SPI0_CSR.DLYBS", 	"Memory", 0xfffe0030, 4, base=16, bitRange=16-23
 sfr = "SPI0_CSR.DLYBCT", 	"Memory", 0xfffe0030, 4, base=16, bitRange=24-31
-; ========== Register definition for PDC_US1 peripheral ========== 
+; ========== Register definition for PDC_US1 peripheral ==========
 sfr = "US1_RPR", 	"Memory", 0xfffc4100, 4, base=16
 sfr = "US1_RCR", 	"Memory", 0xfffc4104, 4, base=16
 sfr = "US1_TPR", 	"Memory", 0xfffc4108, 4, base=16
@@ -624,7 +624,7 @@ sfr = "US1_PTCR.TXTDIS", 	"Memory", 0xfffc4120, 4, base=16, bitRange=9
 sfr = "US1_PTSR", 	"Memory", 0xfffc4124, 4, base=16
 sfr = "US1_PTSR.RXTEN", 	"Memory", 0xfffc4124, 4, base=16, bitRange=0
 sfr = "US1_PTSR.TXTEN", 	"Memory", 0xfffc4124, 4, base=16, bitRange=8
-; ========== Register definition for US1 peripheral ========== 
+; ========== Register definition for US1 peripheral ==========
 sfr = "US1_CR", 	"Memory", 0xfffc4000, 4, base=16
 sfr = "US1_CR.RSTRX", 	"Memory", 0xfffc4000, 4, base=16, bitRange=2
 sfr = "US1_CR.RSTTX", 	"Memory", 0xfffc4000, 4, base=16, bitRange=3
@@ -748,7 +748,7 @@ sfr = "US1_TTGR", 	"Memory", 0xfffc4028, 4, base=16
 sfr = "US1_FIDI", 	"Memory", 0xfffc4040, 4, base=16
 sfr = "US1_NER", 	"Memory", 0xfffc4044, 4, base=16
 sfr = "US1_IF", 	"Memory", 0xfffc404c, 4, base=16
-; ========== Register definition for PDC_US0 peripheral ========== 
+; ========== Register definition for PDC_US0 peripheral ==========
 sfr = "US0_RPR", 	"Memory", 0xfffc0100, 4, base=16
 sfr = "US0_RCR", 	"Memory", 0xfffc0104, 4, base=16
 sfr = "US0_TPR", 	"Memory", 0xfffc0108, 4, base=16
@@ -765,7 +765,7 @@ sfr = "US0_PTCR.TXTDIS", 	"Memory", 0xfffc0120, 4, base=16, bitRange=9
 sfr = "US0_PTSR", 	"Memory", 0xfffc0124, 4, base=16
 sfr = "US0_PTSR.RXTEN", 	"Memory", 0xfffc0124, 4, base=16, bitRange=0
 sfr = "US0_PTSR.TXTEN", 	"Memory", 0xfffc0124, 4, base=16, bitRange=8
-; ========== Register definition for US0 peripheral ========== 
+; ========== Register definition for US0 peripheral ==========
 sfr = "US0_CR", 	"Memory", 0xfffc0000, 4, base=16
 sfr = "US0_CR.RSTRX", 	"Memory", 0xfffc0000, 4, base=16, bitRange=2
 sfr = "US0_CR.RSTTX", 	"Memory", 0xfffc0000, 4, base=16, bitRange=3
@@ -889,7 +889,7 @@ sfr = "US0_TTGR", 	"Memory", 0xfffc0028, 4, base=16
 sfr = "US0_FIDI", 	"Memory", 0xfffc0040, 4, base=16
 sfr = "US0_NER", 	"Memory", 0xfffc0044, 4, base=16
 sfr = "US0_IF", 	"Memory", 0xfffc004c, 4, base=16
-; ========== Register definition for PDC_SSC peripheral ========== 
+; ========== Register definition for PDC_SSC peripheral ==========
 sfr = "SSC_RPR", 	"Memory", 0xfffd4100, 4, base=16
 sfr = "SSC_RCR", 	"Memory", 0xfffd4104, 4, base=16
 sfr = "SSC_TPR", 	"Memory", 0xfffd4108, 4, base=16
@@ -906,7 +906,7 @@ sfr = "SSC_PTCR.TXTDIS", 	"Memory", 0xfffd4120, 4, base=16, bitRange=9
 sfr = "SSC_PTSR", 	"Memory", 0xfffd4124, 4, base=16
 sfr = "SSC_PTSR.RXTEN", 	"Memory", 0xfffd4124, 4, base=16, bitRange=0
 sfr = "SSC_PTSR.TXTEN", 	"Memory", 0xfffd4124, 4, base=16, bitRange=8
-; ========== Register definition for SSC peripheral ========== 
+; ========== Register definition for SSC peripheral ==========
 sfr = "SSC_CR", 	"Memory", 0xfffd4000, 4, base=16
 sfr = "SSC_CR.RXEN", 	"Memory", 0xfffd4000, 4, base=16, bitRange=0
 sfr = "SSC_CR.RXDIS", 	"Memory", 0xfffd4000, 4, base=16, bitRange=1
@@ -1006,7 +1006,7 @@ sfr = "SSC_IMR.CP0", 	"Memory", 0xfffd404c, 4, base=16, bitRange=8
 sfr = "SSC_IMR.CP1", 	"Memory", 0xfffd404c, 4, base=16, bitRange=9
 sfr = "SSC_IMR.TXSYN", 	"Memory", 0xfffd404c, 4, base=16, bitRange=10
 sfr = "SSC_IMR.RXSYN", 	"Memory", 0xfffd404c, 4, base=16, bitRange=11
-; ========== Register definition for TWI peripheral ========== 
+; ========== Register definition for TWI peripheral ==========
 sfr = "TWI_CR", 	"Memory", 0xfffb8000, 4, base=16
 sfr = "TWI_CR.START", 	"Memory", 0xfffb8000, 4, base=16, bitRange=0
 sfr = "TWI_CR.STOP", 	"Memory", 0xfffb8000, 4, base=16, bitRange=1
@@ -1052,7 +1052,7 @@ sfr = "TWI_IMR.UNRE", 	"Memory", 0xfffb802c, 4, base=16, bitRange=7
 sfr = "TWI_IMR.NACK", 	"Memory", 0xfffb802c, 4, base=16, bitRange=8
 sfr = "TWI_RHR", 	"Memory", 0xfffb8030, 4, base=16
 sfr = "TWI_THR", 	"Memory", 0xfffb8034, 4, base=16
-; ========== Register definition for PWMC_CH3 peripheral ========== 
+; ========== Register definition for PWMC_CH3 peripheral ==========
 sfr = "PWMC_CH3_CMR", 	"Memory", 0xfffcc260, 4, base=16
 sfr = "PWMC_CH3_CMR.CPRE", 	"Memory", 0xfffcc260, 4, base=16, bitRange=0-3
 sfr = "PWMC_CH3_CMR.CALG", 	"Memory", 0xfffcc260, 4, base=16, bitRange=8
@@ -1067,7 +1067,7 @@ sfr = "PWMC_CH3_CCNTR.CCNT", 	"Memory", 0xfffcc26c, 4, base=16, bitRange=0-31
 sfr = "PWMC_CH3_CUPDR", 	"Memory", 0xfffcc270, 4, base=16
 sfr = "PWMC_CH3_CUPDR.CUPD", 	"Memory", 0xfffcc270, 4, base=16, bitRange=0-31
 sfr = "PWMC_CH3_Reserved", 	"Memory", 0xfffcc274, 4, base=16
-; ========== Register definition for PWMC_CH2 peripheral ========== 
+; ========== Register definition for PWMC_CH2 peripheral ==========
 sfr = "PWMC_CH2_CMR", 	"Memory", 0xfffcc240, 4, base=16
 sfr = "PWMC_CH2_CMR.CPRE", 	"Memory", 0xfffcc240, 4, base=16, bitRange=0-3
 sfr = "PWMC_CH2_CMR.CALG", 	"Memory", 0xfffcc240, 4, base=16, bitRange=8
@@ -1082,7 +1082,7 @@ sfr = "PWMC_CH2_CCNTR.CCNT", 	"Memory", 0xfffcc24c, 4, base=16, bitRange=0-31
 sfr = "PWMC_CH2_CUPDR", 	"Memory", 0xfffcc250, 4, base=16
 sfr = "PWMC_CH2_CUPDR.CUPD", 	"Memory", 0xfffcc250, 4, base=16, bitRange=0-31
 sfr = "PWMC_CH2_Reserved", 	"Memory", 0xfffcc254, 4, base=16
-; ========== Register definition for PWMC_CH1 peripheral ========== 
+; ========== Register definition for PWMC_CH1 peripheral ==========
 sfr = "PWMC_CH1_CMR", 	"Memory", 0xfffcc220, 4, base=16
 sfr = "PWMC_CH1_CMR.CPRE", 	"Memory", 0xfffcc220, 4, base=16, bitRange=0-3
 sfr = "PWMC_CH1_CMR.CALG", 	"Memory", 0xfffcc220, 4, base=16, bitRange=8
@@ -1097,7 +1097,7 @@ sfr = "PWMC_CH1_CCNTR.CCNT", 	"Memory", 0xfffcc22c, 4, base=16, bitRange=0-31
 sfr = "PWMC_CH1_CUPDR", 	"Memory", 0xfffcc230, 4, base=16
 sfr = "PWMC_CH1_CUPDR.CUPD", 	"Memory", 0xfffcc230, 4, base=16, bitRange=0-31
 sfr = "PWMC_CH1_Reserved", 	"Memory", 0xfffcc234, 4, base=16
-; ========== Register definition for PWMC_CH0 peripheral ========== 
+; ========== Register definition for PWMC_CH0 peripheral ==========
 sfr = "PWMC_CH0_CMR", 	"Memory", 0xfffcc200, 4, base=16
 sfr = "PWMC_CH0_CMR.CPRE", 	"Memory", 0xfffcc200, 4, base=16, bitRange=0-3
 sfr = "PWMC_CH0_CMR.CALG", 	"Memory", 0xfffcc200, 4, base=16, bitRange=8
@@ -1112,7 +1112,7 @@ sfr = "PWMC_CH0_CCNTR.CCNT", 	"Memory", 0xfffcc20c, 4, base=16, bitRange=0-31
 sfr = "PWMC_CH0_CUPDR", 	"Memory", 0xfffcc210, 4, base=16
 sfr = "PWMC_CH0_CUPDR.CUPD", 	"Memory", 0xfffcc210, 4, base=16, bitRange=0-31
 sfr = "PWMC_CH0_Reserved", 	"Memory", 0xfffcc214, 4, base=16
-; ========== Register definition for PWMC peripheral ========== 
+; ========== Register definition for PWMC peripheral ==========
 sfr = "PWMC_MR", 	"Memory", 0xfffcc000, 4, base=16
 sfr = "PWMC_MR.DIVA", 	"Memory", 0xfffcc000, 4, base=16, bitRange=0-7
 sfr = "PWMC_MR.PREA", 	"Memory", 0xfffcc000, 4, base=16, bitRange=8-11
@@ -1154,7 +1154,7 @@ sfr = "PWMC_ISR.CHID1", 	"Memory", 0xfffcc01c, 4, base=16, bitRange=1
 sfr = "PWMC_ISR.CHID2", 	"Memory", 0xfffcc01c, 4, base=16, bitRange=2
 sfr = "PWMC_ISR.CHID3", 	"Memory", 0xfffcc01c, 4, base=16, bitRange=3
 sfr = "PWMC_VR", 	"Memory", 0xfffcc0fc, 4, base=16
-; ========== Register definition for UDP peripheral ========== 
+; ========== Register definition for UDP peripheral ==========
 sfr = "UDP_NUM", 	"Memory", 0xfffb0000, 4, base=16
 sfr = "UDP_NUM.NUM", 	"Memory", 0xfffb0000, 4, base=16, bitRange=0-10
 sfr = "UDP_NUM.ERR", 	"Memory", 0xfffb0000, 4, base=16, bitRange=16
@@ -1253,7 +1253,7 @@ sfr = "UDP_FDR", 	"Memory", 0xfffb0050, 4, base=16
 sfr = "UDP_TXVC", 	"Memory", 0xfffb0074, 4, base=16
 sfr = "UDP_TXVC.TXVDIS", 	"Memory", 0xfffb0074, 4, base=16, bitRange=8
 sfr = "UDP_TXVC.PUON", 	"Memory", 0xfffb0074, 4, base=16, bitRange=9
-; ========== Register definition for TC0 peripheral ========== 
+; ========== Register definition for TC0 peripheral ==========
 sfr = "TC0_CCR", 	"Memory", 0xfffa0000, 4, base=16
 sfr = "TC0_CCR.CLKEN", 	"Memory", 0xfffa0000, 4, base=16, bitRange=0
 sfr = "TC0_CCR.CLKDIS", 	"Memory", 0xfffa0000, 4, base=16, bitRange=1
@@ -1327,7 +1327,7 @@ sfr = "TC0_IMR.CPCS", 	"Memory", 0xfffa002c, 4, base=16, bitRange=4
 sfr = "TC0_IMR.LDRAS", 	"Memory", 0xfffa002c, 4, base=16, bitRange=5
 sfr = "TC0_IMR.LDRBS", 	"Memory", 0xfffa002c, 4, base=16, bitRange=6
 sfr = "TC0_IMR.ETRGS", 	"Memory", 0xfffa002c, 4, base=16, bitRange=7
-; ========== Register definition for TC1 peripheral ========== 
+; ========== Register definition for TC1 peripheral ==========
 sfr = "TC1_CCR", 	"Memory", 0xfffa0040, 4, base=16
 sfr = "TC1_CCR.CLKEN", 	"Memory", 0xfffa0040, 4, base=16, bitRange=0
 sfr = "TC1_CCR.CLKDIS", 	"Memory", 0xfffa0040, 4, base=16, bitRange=1
@@ -1401,7 +1401,7 @@ sfr = "TC1_IMR.CPCS", 	"Memory", 0xfffa006c, 4, base=16, bitRange=4
 sfr = "TC1_IMR.LDRAS", 	"Memory", 0xfffa006c, 4, base=16, bitRange=5
 sfr = "TC1_IMR.LDRBS", 	"Memory", 0xfffa006c, 4, base=16, bitRange=6
 sfr = "TC1_IMR.ETRGS", 	"Memory", 0xfffa006c, 4, base=16, bitRange=7
-; ========== Register definition for TC2 peripheral ========== 
+; ========== Register definition for TC2 peripheral ==========
 sfr = "TC2_CCR", 	"Memory", 0xfffa0080, 4, base=16
 sfr = "TC2_CCR.CLKEN", 	"Memory", 0xfffa0080, 4, base=16, bitRange=0
 sfr = "TC2_CCR.CLKDIS", 	"Memory", 0xfffa0080, 4, base=16, bitRange=1
@@ -1475,14 +1475,14 @@ sfr = "TC2_IMR.CPCS", 	"Memory", 0xfffa00ac, 4, base=16, bitRange=4
 sfr = "TC2_IMR.LDRAS", 	"Memory", 0xfffa00ac, 4, base=16, bitRange=5
 sfr = "TC2_IMR.LDRBS", 	"Memory", 0xfffa00ac, 4, base=16, bitRange=6
 sfr = "TC2_IMR.ETRGS", 	"Memory", 0xfffa00ac, 4, base=16, bitRange=7
-; ========== Register definition for TCB peripheral ========== 
+; ========== Register definition for TCB peripheral ==========
 sfr = "TCB_BCR", 	"Memory", 0xfffa00c0, 4, base=16
 sfr = "TCB_BCR.SYNC", 	"Memory", 0xfffa00c0, 4, base=16, bitRange=0
 sfr = "TCB_BMR", 	"Memory", 0xfffa00c4, 4, base=16
 sfr = "TCB_BMR.TC0XC0S", 	"Memory", 0xfffa00c4, 4, base=16, bitRange=0-1
 sfr = "TCB_BMR.TC1XC1S", 	"Memory", 0xfffa00c4, 4, base=16, bitRange=2-3
 sfr = "TCB_BMR.TC2XC2S", 	"Memory", 0xfffa00c4, 4, base=16, bitRange=4-5
-; ========== Register definition for CAN_MB0 peripheral ========== 
+; ========== Register definition for CAN_MB0 peripheral ==========
 sfr = "CAN_MB0_MMR", 	"Memory", 0xfffd0200, 4, base=16
 sfr = "CAN_MB0_MMR.MTIMEMARK", 	"Memory", 0xfffd0200, 4, base=16, bitRange=0-15
 sfr = "CAN_MB0_MMR.PRIOR", 	"Memory", 0xfffd0200, 4, base=16, bitRange=16-19
@@ -1510,7 +1510,7 @@ sfr = "CAN_MB0_MCR.MDLC", 	"Memory", 0xfffd021c, 4, base=16, bitRange=16-19
 sfr = "CAN_MB0_MCR.MRTR", 	"Memory", 0xfffd021c, 4, base=16, bitRange=20
 sfr = "CAN_MB0_MCR.MACR", 	"Memory", 0xfffd021c, 4, base=16, bitRange=22
 sfr = "CAN_MB0_MCR.MTCR", 	"Memory", 0xfffd021c, 4, base=16, bitRange=23
-; ========== Register definition for CAN_MB1 peripheral ========== 
+; ========== Register definition for CAN_MB1 peripheral ==========
 sfr = "CAN_MB1_MMR", 	"Memory", 0xfffd0220, 4, base=16
 sfr = "CAN_MB1_MMR.MTIMEMARK", 	"Memory", 0xfffd0220, 4, base=16, bitRange=0-15
 sfr = "CAN_MB1_MMR.PRIOR", 	"Memory", 0xfffd0220, 4, base=16, bitRange=16-19
@@ -1538,7 +1538,7 @@ sfr = "CAN_MB1_MCR.MDLC", 	"Memory", 0xfffd023c, 4, base=16, bitRange=16-19
 sfr = "CAN_MB1_MCR.MRTR", 	"Memory", 0xfffd023c, 4, base=16, bitRange=20
 sfr = "CAN_MB1_MCR.MACR", 	"Memory", 0xfffd023c, 4, base=16, bitRange=22
 sfr = "CAN_MB1_MCR.MTCR", 	"Memory", 0xfffd023c, 4, base=16, bitRange=23
-; ========== Register definition for CAN_MB2 peripheral ========== 
+; ========== Register definition for CAN_MB2 peripheral ==========
 sfr = "CAN_MB2_MMR", 	"Memory", 0xfffd0240, 4, base=16
 sfr = "CAN_MB2_MMR.MTIMEMARK", 	"Memory", 0xfffd0240, 4, base=16, bitRange=0-15
 sfr = "CAN_MB2_MMR.PRIOR", 	"Memory", 0xfffd0240, 4, base=16, bitRange=16-19
@@ -1566,7 +1566,7 @@ sfr = "CAN_MB2_MCR.MDLC", 	"Memory", 0xfffd025c, 4, base=16, bitRange=16-19
 sfr = "CAN_MB2_MCR.MRTR", 	"Memory", 0xfffd025c, 4, base=16, bitRange=20
 sfr = "CAN_MB2_MCR.MACR", 	"Memory", 0xfffd025c, 4, base=16, bitRange=22
 sfr = "CAN_MB2_MCR.MTCR", 	"Memory", 0xfffd025c, 4, base=16, bitRange=23
-; ========== Register definition for CAN_MB3 peripheral ========== 
+; ========== Register definition for CAN_MB3 peripheral ==========
 sfr = "CAN_MB3_MMR", 	"Memory", 0xfffd0260, 4, base=16
 sfr = "CAN_MB3_MMR.MTIMEMARK", 	"Memory", 0xfffd0260, 4, base=16, bitRange=0-15
 sfr = "CAN_MB3_MMR.PRIOR", 	"Memory", 0xfffd0260, 4, base=16, bitRange=16-19
@@ -1594,7 +1594,7 @@ sfr = "CAN_MB3_MCR.MDLC", 	"Memory", 0xfffd027c, 4, base=16, bitRange=16-19
 sfr = "CAN_MB3_MCR.MRTR", 	"Memory", 0xfffd027c, 4, base=16, bitRange=20
 sfr = "CAN_MB3_MCR.MACR", 	"Memory", 0xfffd027c, 4, base=16, bitRange=22
 sfr = "CAN_MB3_MCR.MTCR", 	"Memory", 0xfffd027c, 4, base=16, bitRange=23
-; ========== Register definition for CAN_MB4 peripheral ========== 
+; ========== Register definition for CAN_MB4 peripheral ==========
 sfr = "CAN_MB4_MMR", 	"Memory", 0xfffd0280, 4, base=16
 sfr = "CAN_MB4_MMR.MTIMEMARK", 	"Memory", 0xfffd0280, 4, base=16, bitRange=0-15
 sfr = "CAN_MB4_MMR.PRIOR", 	"Memory", 0xfffd0280, 4, base=16, bitRange=16-19
@@ -1622,7 +1622,7 @@ sfr = "CAN_MB4_MCR.MDLC", 	"Memory", 0xfffd029c, 4, base=16, bitRange=16-19
 sfr = "CAN_MB4_MCR.MRTR", 	"Memory", 0xfffd029c, 4, base=16, bitRange=20
 sfr = "CAN_MB4_MCR.MACR", 	"Memory", 0xfffd029c, 4, base=16, bitRange=22
 sfr = "CAN_MB4_MCR.MTCR", 	"Memory", 0xfffd029c, 4, base=16, bitRange=23
-; ========== Register definition for CAN_MB5 peripheral ========== 
+; ========== Register definition for CAN_MB5 peripheral ==========
 sfr = "CAN_MB5_MMR", 	"Memory", 0xfffd02a0, 4, base=16
 sfr = "CAN_MB5_MMR.MTIMEMARK", 	"Memory", 0xfffd02a0, 4, base=16, bitRange=0-15
 sfr = "CAN_MB5_MMR.PRIOR", 	"Memory", 0xfffd02a0, 4, base=16, bitRange=16-19
@@ -1650,7 +1650,7 @@ sfr = "CAN_MB5_MCR.MDLC", 	"Memory", 0xfffd02bc, 4, base=16, bitRange=16-19
 sfr = "CAN_MB5_MCR.MRTR", 	"Memory", 0xfffd02bc, 4, base=16, bitRange=20
 sfr = "CAN_MB5_MCR.MACR", 	"Memory", 0xfffd02bc, 4, base=16, bitRange=22
 sfr = "CAN_MB5_MCR.MTCR", 	"Memory", 0xfffd02bc, 4, base=16, bitRange=23
-; ========== Register definition for CAN_MB6 peripheral ========== 
+; ========== Register definition for CAN_MB6 peripheral ==========
 sfr = "CAN_MB6_MMR", 	"Memory", 0xfffd02c0, 4, base=16
 sfr = "CAN_MB6_MMR.MTIMEMARK", 	"Memory", 0xfffd02c0, 4, base=16, bitRange=0-15
 sfr = "CAN_MB6_MMR.PRIOR", 	"Memory", 0xfffd02c0, 4, base=16, bitRange=16-19
@@ -1678,7 +1678,7 @@ sfr = "CAN_MB6_MCR.MDLC", 	"Memory", 0xfffd02dc, 4, base=16, bitRange=16-19
 sfr = "CAN_MB6_MCR.MRTR", 	"Memory", 0xfffd02dc, 4, base=16, bitRange=20
 sfr = "CAN_MB6_MCR.MACR", 	"Memory", 0xfffd02dc, 4, base=16, bitRange=22
 sfr = "CAN_MB6_MCR.MTCR", 	"Memory", 0xfffd02dc, 4, base=16, bitRange=23
-; ========== Register definition for CAN_MB7 peripheral ========== 
+; ========== Register definition for CAN_MB7 peripheral ==========
 sfr = "CAN_MB7_MMR", 	"Memory", 0xfffd02e0, 4, base=16
 sfr = "CAN_MB7_MMR.MTIMEMARK", 	"Memory", 0xfffd02e0, 4, base=16, bitRange=0-15
 sfr = "CAN_MB7_MMR.PRIOR", 	"Memory", 0xfffd02e0, 4, base=16, bitRange=16-19
@@ -1706,7 +1706,7 @@ sfr = "CAN_MB7_MCR.MDLC", 	"Memory", 0xfffd02fc, 4, base=16, bitRange=16-19
 sfr = "CAN_MB7_MCR.MRTR", 	"Memory", 0xfffd02fc, 4, base=16, bitRange=20
 sfr = "CAN_MB7_MCR.MACR", 	"Memory", 0xfffd02fc, 4, base=16, bitRange=22
 sfr = "CAN_MB7_MCR.MTCR", 	"Memory", 0xfffd02fc, 4, base=16, bitRange=23
-; ========== Register definition for CAN peripheral ========== 
+; ========== Register definition for CAN peripheral ==========
 sfr = "CAN_MR", 	"Memory", 0xfffd0000, 4, base=16
 sfr = "CAN_MR.CANEN", 	"Memory", 0xfffd0000, 4, base=16, bitRange=0
 sfr = "CAN_MR.LPM", 	"Memory", 0xfffd0000, 4, base=16, bitRange=1
@@ -1889,7 +1889,7 @@ sfr = "CAN_ACR.MB13", 	"Memory", 0xfffd0028, 4, base=16, bitRange=13
 sfr = "CAN_ACR.MB14", 	"Memory", 0xfffd0028, 4, base=16, bitRange=14
 sfr = "CAN_ACR.MB15", 	"Memory", 0xfffd0028, 4, base=16, bitRange=15
 sfr = "CAN_VR", 	"Memory", 0xfffd00fc, 4, base=16
-; ========== Register definition for EMAC peripheral ========== 
+; ========== Register definition for EMAC peripheral ==========
 sfr = "EMAC_NCR", 	"Memory", 0xfffdc000, 4, base=16
 sfr = "EMAC_NCR.LB", 	"Memory", 0xfffdc000, 4, base=16, bitRange=0
 sfr = "EMAC_NCR.LLB", 	"Memory", 0xfffdc000, 4, base=16, bitRange=1
@@ -2049,7 +2049,7 @@ sfr = "EMAC_WOL.MTI", 	"Memory", 0xfffdc0c4, 4, base=16, bitRange=19
 sfr = "EMAC_REV", 	"Memory", 0xfffdc0fc, 4, base=16
 sfr = "EMAC_REV.REVREF", 	"Memory", 0xfffdc0fc, 4, base=16, bitRange=0-15
 sfr = "EMAC_REV.PARTREF", 	"Memory", 0xfffdc0fc, 4, base=16, bitRange=16-31
-; ========== Register definition for PDC_ADC peripheral ========== 
+; ========== Register definition for PDC_ADC peripheral ==========
 sfr = "ADC_RPR", 	"Memory", 0xfffd8100, 4, base=16
 sfr = "ADC_RCR", 	"Memory", 0xfffd8104, 4, base=16
 sfr = "ADC_TPR", 	"Memory", 0xfffd8108, 4, base=16
@@ -2066,7 +2066,7 @@ sfr = "ADC_PTCR.TXTDIS", 	"Memory", 0xfffd8120, 4, base=16, bitRange=9
 sfr = "ADC_PTSR", 	"Memory", 0xfffd8124, 4, base=16
 sfr = "ADC_PTSR.RXTEN", 	"Memory", 0xfffd8124, 4, base=16, bitRange=0
 sfr = "ADC_PTSR.TXTEN", 	"Memory", 0xfffd8124, 4, base=16, bitRange=8
-; ========== Register definition for ADC peripheral ========== 
+; ========== Register definition for ADC peripheral ==========
 sfr = "ADC_CR", 	"Memory", 0xfffd8000, 4, base=16
 sfr = "ADC_CR.SWRST", 	"Memory", 0xfffd8000, 4, base=16, bitRange=0
 sfr = "ADC_CR.START", 	"Memory", 0xfffd8000, 4, base=16, bitRange=1

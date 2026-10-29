@@ -60,7 +60,7 @@ static void print_test_summary(void)
     printf("Passed:      %lu\n", (unsigned long)(Unity.NumberOfTests - Unity.TestFailures));
     printf("Failed:      %lu\n", (unsigned long)Unity.TestFailures);
     printf("Ignored:     %lu\n", (unsigned long)Unity.TestIgnores);
-    
+
     if (Unity.TestFailures == 0) {
         printf("\n✅ ALL TESTS PASSED! 🎉\n");
     } else {
@@ -76,62 +76,62 @@ static void print_test_summary(void)
 int main(void)
 {
     print_test_header();
-    
+
     // Initialize Unity
     UNITY_BEGIN();
-    
+
     // ==============================================================================
     // Core Timer Functionality Tests
     // ==============================================================================
-    
+
     printf("Running Core Timer Functionality Tests...\n");
     printf("------------------------------------------\n");
-    
+
     printf("🔧 Timer Creation Tests:\n");
     test_zoo_timer_create_group();
-    
+
     printf("▶️  Timer Start Tests:\n");
     test_zoo_timer_start_group();
-    
+
     printf("⏹️  Timer Stop Tests:\n");
     test_zoo_timer_stop_group();
-    
+
     printf("🗑️  Timer Destroy Tests:\n");
     test_zoo_timer_destroy_group();
-    
+
     printf("🎯 Edge Cases Tests:\n");
     test_zoo_timer_edge_cases_group();
-    
+
     // ==============================================================================
     // Platform-Specific Tests
     // ==============================================================================
-    
+
     printf("\nRunning Platform-Specific Tests...\n");
     printf("-----------------------------------\n");
-    
+
     printf("😴 Platform Sleep Tests:\n");
     test_zoo_timer_platform_sleep_group();
-    
+
     printf("🧵 Platform Threading Tests:\n");
     test_zoo_timer_platform_threading_group();
-    
+
     printf("💾 Platform Memory Tests:\n");
     test_zoo_timer_platform_memory_group();
-    
+
     printf("⚠️  Platform Error Handling Tests:\n");
     test_zoo_timer_platform_error_group();
-    
+
     printf("💪 Platform Stress Tests:\n");
     test_zoo_timer_platform_stress_group();
-    
+
     // ==============================================================================
     // Test Completion
     // ==============================================================================
-    
+
     print_test_summary();
-    
+
     // End Unity and return result
     int result = UNITY_END();
-    
+
     return result;
 }

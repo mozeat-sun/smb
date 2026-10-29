@@ -58,7 +58,7 @@ void udp_notify_data_observers(ZOO_SMB_UDP_TRANSPORT_COMMON* udp, const ZOO_SMB_
     for (size_t i = 0; i < observer_count; i++)
     {
         TRANSPORT_DATA_OBSERVER_STRUCT* observer = (TRANSPORT_DATA_OBSERVER_STRUCT*)zoo_list_at(udp->data_observers, i);
-        if (observer && observer->handler) 
+        if (observer && observer->handler)
         {
             ZOO_LOG_DEBUG("[udp-debug] Calling observer %zu handler=%p user_data=%p for msg_type=%u, payload_size=%u", i, (void*)observer->handler, observer->user_data, msg->header.msg_type, msg->header.payload_size);
         }
@@ -699,7 +699,7 @@ static ZOO_ERROR_TYPE init_udp_structure(const ZOO_SMB_TRANSPORT_STRUCT* transpo
     udp->is_server = transport->config->is_server;
     udp->config = (void*)transport->config;
     udp->name = transport->config->name;
-    
+
     // Create client list with proper size validation
     const size_t max_clients = MAX_TRANSPORT_CONSUMER_SIZE;
 
@@ -757,7 +757,7 @@ static ZOO_ERROR_TYPE bind_udp_socket(ZOO_SMB_UDP_TRANSPORT_COMMON* udp)
     struct sockaddr_in bind_addr;
     memset(&bind_addr, 0, sizeof(bind_addr));
     bind_addr.sin_family = AF_INET;
-    
+
     // Set multicast-specific socket options ONLY for multicast clients
     if (!udp->is_server && udp->multicast_addr.sin_port > 0)
     {
@@ -774,13 +774,13 @@ static ZOO_ERROR_TYPE bind_udp_socket(ZOO_SMB_UDP_TRANSPORT_COMMON* udp)
 
         ZOO_LOG_DEBUG("Set socket options for multicast port sharing");
     }
-    
+
     // Configure bind address based on mode
     if (udp->is_server)
     {
         bind_addr.sin_addr = udp->server_addr.sin_addr;
         bind_addr.sin_port = udp->server_addr.sin_port;
-        
+
         ZOO_LOG_DEBUG("Binding UDP server to %s:%d",
                           inet_ntoa(bind_addr.sin_addr),
                           ntohs(bind_addr.sin_port));
@@ -790,7 +790,7 @@ static ZOO_ERROR_TYPE bind_udp_socket(ZOO_SMB_UDP_TRANSPORT_COMMON* udp)
         // Client with multicast: bind to INADDR_ANY with multicast port
         bind_addr.sin_addr.s_addr = htonl(INADDR_ANY);
         bind_addr.sin_port = udp->multicast_addr.sin_port;
-        
+
         ZOO_LOG_INFO("Binding UDP client to multicast port %d for group %s",
                          ntohs(bind_addr.sin_port),
                          inet_ntoa(udp->multicast_addr.sin_addr));
@@ -800,7 +800,7 @@ static ZOO_ERROR_TYPE bind_udp_socket(ZOO_SMB_UDP_TRANSPORT_COMMON* udp)
         // Regular client: bind to system-assigned port
         bind_addr.sin_addr.s_addr = htonl(INADDR_ANY);
         bind_addr.sin_port = htons(0);
-        
+
         ZOO_LOG_DEBUG("Binding UDP client to auto-assigned port");
     }
 
@@ -839,7 +839,7 @@ static ZOO_ERROR_TYPE configure_socket_address(const ZOO_SMB_TRANSPORT_STRUCT* t
         // Server: bind to specified address or INADDR_ANY
         udp->server_addr.sin_addr.s_addr = transport->config->address[0] != '\0' ?
             inet_addr(transport->config->address) : htonl(INADDR_ANY);
-        ZOO_LOG_DEBUG("Configured server bind address: %s:%d", 
+        ZOO_LOG_DEBUG("Configured server bind address: %s:%d",
                           transport->config->address[0] != '\0' ? transport->config->address : "0.0.0.0",
                           transport->config->port);
     }
@@ -848,7 +848,7 @@ static ZOO_ERROR_TYPE configure_socket_address(const ZOO_SMB_TRANSPORT_STRUCT* t
         // Client: server_addr is the target server address for sending
         udp->server_addr.sin_addr.s_addr = transport->config->address[0] != '\0' ?
             inet_addr(transport->config->address) : inet_addr("127.0.0.1");
-        ZOO_LOG_DEBUG("Configured client target server address: %s:%d", 
+        ZOO_LOG_DEBUG("Configured client target server address: %s:%d",
                           transport->config->address[0] != '\0' ? transport->config->address : "127.0.0.1",
                           transport->config->port);
     }
@@ -949,7 +949,7 @@ ZOO_ERROR_TYPE udp_common_init(ZOO_SMB_TRANSPORT_STRUCT* transport,
     // Step 6: Join multicast group for clients (after successful binding)
     ZOO_BOOL has_multicast = (transport->config->multicast_port > 0 &&
                          strlen(transport->config->multicast_address) > 0);
-    
+
     if (!udp->is_server && has_multicast)
     {
         const int max_join_attempts = 3;

@@ -29,7 +29,11 @@
 #define DISCOVERY_TASK_SUBMIT_BACKOFF_MS 10
 
 /**
- * @brief Service discovery context structure
+ * @brief Service discovery context structure.
+ *
+ * This runtime keeps the currently observed services, the local broadcast list,
+ * and the transport observer used to reconcile discovery heartbeats with the
+ * live service manager registry.
  */
 typedef struct ZOO_SMB_SERVICE_DISCOVERY_STRUCT
 {
@@ -80,7 +84,11 @@ static ZOO_BOOL is_multicast_transport(ZOO_SMB_TRANSPORT_TYPE_ENUM transport_typ
 }
 
 /**
- * @brief Parsed discovery fields from heartbeat payload.
+ * @brief Parsed discovery fields from a heartbeat payload.
+ *
+ * The parsed form captures the service metadata extracted from the transport
+ * payload so it can be compared against the live registry without re-parsing the
+ * raw message repeatedly.
  */
 typedef struct DISCOVERY_PARSED_SERVICE_STRUCT
 {

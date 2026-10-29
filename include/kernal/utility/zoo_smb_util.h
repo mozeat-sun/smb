@@ -29,7 +29,7 @@ extern "C"
 /**
  * @brief Create a name from 3 components
  * @param part1 First part of the name
- * @param part2 Second part of the name  
+ * @param part2 Second part of the name
  * @param transport_type Transport type
  * @return Formatted name string (static buffer)
  */
@@ -37,19 +37,19 @@ static inline const char* zoo_smb_make_name_3(const char* part1, const char* par
 {
     static char name_buffer[256];
     const char* transport_str = ZOO_SMB_TRANSPORT_TYPE_TO_STRING(transport_type);
-    
-    snprintf(name_buffer, sizeof(name_buffer), "%s_%s_%s", 
-             part1 ? part1 : "NULL", 
-             part2 ? part2 : "NULL", 
+
+    snprintf(name_buffer, sizeof(name_buffer), "%s_%s_%s",
+             part1 ? part1 : "NULL",
+             part2 ? part2 : "NULL",
              transport_str);
-    
+
     return name_buffer;
 }
 
 /**
  * @brief Create a name from 4 components
  * @param part1 First part of the name
- * @param part2 Second part of the name  
+ * @param part2 Second part of the name
  * @param part3 Third part of the name
  * @param part4 Fourth part of the name
  * @return Formatted name string (static buffer)
@@ -57,13 +57,13 @@ static inline const char* zoo_smb_make_name_3(const char* part1, const char* par
 static inline const char* zoo_smb_make_name_4(const char* part1, const char* part2, const char* part3, const char* part4)
 {
     static char name_buffer[256];
-    
-    snprintf(name_buffer, sizeof(name_buffer), "%s_%s_%s_%s", 
-             part1 ? part1 : "NULL", 
-             part2 ? part2 : "NULL", 
+
+    snprintf(name_buffer, sizeof(name_buffer), "%s_%s_%s_%s",
+             part1 ? part1 : "NULL",
+             part2 ? part2 : "NULL",
              part3 ? part3 : "NULL",
              part4 ? part4 : "NULL");
-    
+
     return name_buffer;
 }
 

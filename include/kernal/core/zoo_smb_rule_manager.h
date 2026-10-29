@@ -22,7 +22,14 @@ extern "C"
 #include "zoo_smb_routing_rule.h"
 #include "zoo_smb_node.h"
 
-    typedef struct ZOO_SMB_RULE_MANAGER_STRUCT* ZOO_SMB_RULE_MANAGER_HANDLE;  // Forward declaration for rule handle
+    /**
+     * @typedef ZOO_SMB_RULE_MANAGER_HANDLE
+     * @brief Opaque handle to an SMB rule manager instance.
+     *
+     * The manager owns the active rule set and the bucketed index used to resolve
+     * rules by name or routing key at runtime.
+     */
+    typedef struct ZOO_SMB_RULE_MANAGER_STRUCT* ZOO_SMB_RULE_MANAGER_HANDLE;
 
     /**
      * @brief Creates and initializes a new SMB rule manager instance.

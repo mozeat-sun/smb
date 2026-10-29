@@ -49,11 +49,11 @@ if(APPLE)
 elseif(UNIX)
     message(STATUS "Configuring for Linux/Unix platform")
     list(APPEND PLATFORM_DEFINITIONS -D__ZOO_OS_LINUX -DZOO_OS_LINUX)
-    
+
     # GNU source feature detection for Linux
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L")
     list(APPEND PLATFORM_LIBS pthread dl)
-    
+
     # Some Linux systems provide realtime support via librt; it is optional.
     find_library(LIBRT_FOUND rt)
     if(LIBRT_FOUND)
@@ -70,23 +70,23 @@ endif()
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$")
     message(STATUS "Detected x86_64 architecture")
     list(APPEND PLATFORM_DEFINITIONS -D__ZOO_PLATFORM_X86_64)
-    
+
 elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(i386|i686|x86)$")
-    message(STATUS "Detected x86_32 architecture")  
+    message(STATUS "Detected x86_32 architecture")
     list(APPEND PLATFORM_DEFINITIONS -D__ZOO_PLATFORM_X86_32)
-    
+
 elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$")
     message(STATUS "Detected ARM Cortex-A64 architecture")
     list(APPEND PLATFORM_DEFINITIONS -D__ZOO_PLATFORM_ARM_CORTEX_A64)
-    
+
 elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm|armv7|armv7l)$")
     message(STATUS "Detected ARM Cortex-A32 architecture")
     list(APPEND PLATFORM_DEFINITIONS -D__ZOO_PLATFORM_ARM_CORTEX_A32)
-    
+
 elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(armv[6-8]m|cortex-m)$")
     message(STATUS "Detected ARM Cortex-M architecture")
     list(APPEND PLATFORM_DEFINITIONS -D__ZOO_PLATFORM_ARM_CORTEX_M)
-    
+
     # Embedded/RTOS platform detection
     if(DEFINED FREERTOS_DIR OR DEFINED CONFIG_FREERTOS)
         message(STATUS "FreeRTOS detected")
@@ -106,7 +106,7 @@ elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(armv[6-8]m|cortex-m)$")
         list(APPEND PLATFORM_DEFINITIONS -DZOO_OS_BAREMETAL)
         list(REMOVE_ITEM PLATFORM_LIBS pthread rt dl)
     endif()
-    
+
 else()
     message(WARNING "Unknown processor architecture: ${CMAKE_SYSTEM_PROCESSOR}")
     list(APPEND PLATFORM_DEFINITIONS -D__ZOO_PLATFORM_UNKNOWN)
@@ -126,14 +126,14 @@ if(CMAKE_COMPILER_IS_GNUCC OR CMAKE_C_COMPILER_ID STREQUAL "Clang")
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra -Wformat=2 -Wstrict-prototypes")
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wmissing-prototypes -Wundef -Wshadow")
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wpointer-arith -Wcast-align -Wwrite-strings")
-    
+
     # Linux-specific optimizations
         set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fstack-protector-strong")
         check_c_compiler_flag("-fstack-clash-protection" ZOO_HAS_STACK_CLASH_PROTECTION_FLAG)
         if(ZOO_HAS_STACK_CLASH_PROTECTION_FLAG)
             set(CMAKE_C_FLAGS " -fstack-clash-protection")
         endif()
-    
+
     # ARM-specific flags
     if(CMAKE_SYSTEM_PROCESSOR MATCHES "arm")
         if(CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m")
@@ -142,20 +142,20 @@ if(CMAKE_COMPILER_IS_GNUCC OR CMAKE_C_COMPILER_ID STREQUAL "Clang")
             set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -mfloat-abi=hard -mfpu=fpv4-sp-d16")
         endif()
     endif()
-    
+
     # Build type specific flags
     set(CMAKE_C_FLAGS_DEBUG "-g3 -O0 -DDEBUG -fno-omit-frame-pointer")
     set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -flto")
     set(CMAKE_C_FLAGS_RELWITHDEBINFO "-O2 -g -DNDEBUG")
     set(CMAKE_C_FLAGS_MINSIZEREL "-Os -DNDEBUG")
-    
+
 elseif(CMAKE_C_COMPILER_ID STREQUAL "IAR")
     # IAR compiler for embedded systems
     message(STATUS "Configuring for IAR compiler")
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} --warn_about_c_style_casts")
     set(CMAKE_C_FLAGS_DEBUG "--debug -DDEBUG")
     set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG")
-    
+
 elseif(CMAKE_C_COMPILER_ID STREQUAL "ARMCC")
     # ARM Compiler (Keil)
     message(STATUS "Configuring for ARM Compiler")
@@ -182,7 +182,7 @@ endif()
 set(ZOO_FEATURE_DEFINITIONS "")
 
 # POSIX feature detection
-if(UNIX AND NOT ("ZOO_OS_BAREMETAL" IN_LIST PLATFORM_DEFINITIONS OR 
+if(UNIX AND NOT ("ZOO_OS_BAREMETAL" IN_LIST PLATFORM_DEFINITIONS OR
                  "ZOO_OS_FREERTOS" IN_LIST PLATFORM_DEFINITIONS OR
                  "ZOO_OS_CMSIS_RTOS" IN_LIST PLATFORM_DEFINITIONS OR
                  "ZOO_OS_RTTHREAD" IN_LIST PLATFORM_DEFINITIONS))
@@ -194,7 +194,7 @@ else()
 endif()
 
 # Threading feature detection
-if("pthread" IN_LIST PLATFORM_LIBS OR 
+if("pthread" IN_LIST PLATFORM_LIBS OR
    "ZOO_OS_FREERTOS" IN_LIST PLATFORM_DEFINITIONS OR
    "ZOO_OS_CMSIS_RTOS" IN_LIST PLATFORM_DEFINITIONS OR
    "ZOO_OS_RTTHREAD" IN_LIST PLATFORM_DEFINITIONS OR
@@ -206,12 +206,12 @@ else()
 endif()
 
 # Filesystem feature detection (conditional to avoid redefinition)
-if("__ZOO_OS_LINUX" IN_LIST PLATFORM_DEFINITIONS OR 
+if("__ZOO_OS_LINUX" IN_LIST PLATFORM_DEFINITIONS OR
    "__ZOO_OS_WINDOWS" IN_LIST PLATFORM_DEFINITIONS)
     # Note: ZOO_HAS_FILESYSTEM will be defined in zoo_platform.h, avoid redefinition
     message(STATUS "Feature: Filesystem support enabled")
 else()
-    # Note: ZOO_HAS_FILESYSTEM will be defined in zoo_platform.h, avoid redefinition  
+    # Note: ZOO_HAS_FILESYSTEM will be defined in zoo_platform.h, avoid redefinition
     message(STATUS "Feature: Filesystem support disabled")
 endif()
 
@@ -507,7 +507,7 @@ elseif("-DZOO_OS_BAREMETAL" IN_LIST PLATFORM_DEFINITIONS)
 endif()
 message(STATUS "  Operating System:     ${OS_DETECTED}")
 
-# Check PLATFORM_DEFINITIONS list for architecture  
+# Check PLATFORM_DEFINITIONS list for architecture
 set(ARCH_DETECTED "Unknown")
 if("-D__ZOO_PLATFORM_X86_64" IN_LIST PLATFORM_DEFINITIONS)
     set(ARCH_DETECTED "x86_64 (64-bit)")

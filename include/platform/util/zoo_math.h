@@ -534,21 +534,21 @@ extern "C"
     {
         // Simple UUID generation using timestamp and basic random
         static ZOO_UINT32 seed = 1;
-        
+
         // Get current timestamp (using a simple counter approach for embedded systems)
         static ZOO_UINT32 timestamp_counter = 0;
         timestamp_counter++;
-        
+
         // Simple linear congruential generator
         seed = seed * 1103515245 + 12345;
-        
+
         // Combine timestamp and random for upper 32 bits
         ZOO_UINT32 upper = (timestamp_counter << 16) | (seed & 0xFFFF);
-        
+
         // Generate random for lower 32 bits
         seed = seed * 1103515245 + 12345;
         ZOO_UINT32 lower = seed;
-        
+
         return ((ZOO_INT64)upper << 32) | lower;
     }
 
@@ -563,17 +563,17 @@ extern "C"
         {
             return zoo_generate_uuid64();
         }
-        
+
         static ZOO_UINT32 timestamp_counter = 0;
         timestamp_counter++;
-        
+
         // Use provided seed
         *seed = *seed * 1103515245 + 12345;
         ZOO_UINT32 upper = (timestamp_counter << 16) | (*seed & 0xFFFF);
-        
+
         *seed = *seed * 1103515245 + 12345;
         ZOO_UINT32 lower = *seed;
-        
+
         return ((ZOO_INT64)upper << 32) | lower;
     }
 

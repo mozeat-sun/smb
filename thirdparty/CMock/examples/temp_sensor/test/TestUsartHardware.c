@@ -39,6 +39,6 @@ void testTransmitStringShouldSendDesiredStringOutUsingUsart(void)
   Usart_PutChar_Expect('l');
   Usart_PutChar_Expect('l');
   Usart_PutChar_Expect('o');
-  
+
   UsartHardware_TransmitString("hello");
 }

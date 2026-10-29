@@ -6,9 +6,9 @@ includedir=${prefix}/include
 Name: ZooDispatcher
 Description: ZOO Framework Message Dispatcher Library
 Version: @PROJECT_VERSION@
-URL: 
-Requires: 
-Requires.private: 
+URL:
+Requires:
+Requires.private:
 Conflicts:
 Libs: -L${libdir} -lzoo_dispatcher
 Libs.private: -lpthread

@@ -79,7 +79,7 @@ ZOO_ERROR_TYPE tcp_set_keepalive(ZOO_SOCKET_INFO_STRUCT* socket_info)
 
     // Enable keep-alive
     int keepalive = 1;
-    ZOO_ERROR_TYPE result = zoo_socket_setsockopt(socket_info, ZOO_SOL_SOCKET, ZOO_SO_KEEPALIVE, 
+    ZOO_ERROR_TYPE result = zoo_socket_setsockopt(socket_info, ZOO_SOL_SOCKET, ZOO_SO_KEEPALIVE,
                                                   &keepalive, sizeof(keepalive));
     if (result != ZOO_OK)
     {
@@ -495,7 +495,7 @@ void tcp_handle_incoming_data(ZOO_SMB_TCP_TRANSPORT_COMMON* tcp, int fd, TCP_CLI
     // Step 4: Validate payload size
     if (payload_size > (size_t)(MAX_TRANSPORT_BUFFER_SIZE - header_size))
     {
-        ZOO_LOG_ERROR("Payload size too large: %zu, max allowed: %zu", 
+        ZOO_LOG_ERROR("Payload size too large: %zu, max allowed: %zu",
                           payload_size, (size_t)(MAX_TRANSPORT_BUFFER_SIZE - header_size));
         zoo_free_to_pool(header_buffer);
         return;
@@ -521,7 +521,7 @@ void tcp_handle_incoming_data(ZOO_SMB_TCP_TRANSPORT_COMMON* tcp, int fd, TCP_CLI
         n = tcp_read_with_retry(fd, complete_buffer + header_size, payload_size);
         if (n != (ssize_t)payload_size)  // 修复符号比较警告
         {
-            ZOO_LOG_ERROR("Failed to read message payload: fd=%d, read=%zd, expected=%zu", 
+            ZOO_LOG_ERROR("Failed to read message payload: fd=%d, read=%zd, expected=%zu",
                               fd, n, payload_size);
             zoo_free_to_pool(complete_buffer);
             return;

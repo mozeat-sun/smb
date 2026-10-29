@@ -17,7 +17,12 @@
 #include <string.h>
 #include <stdlib.h>
 
-// ZOO_SMB_QOS_POLICY_STRUCT initializer
+/**
+ * @brief Default initializer used to populate a new QoS policy structure.
+ *
+ * The initializer creates a conservative, DDS-like baseline policy that keeps
+ * support for common embedded use cases while remaining easy to override.
+ */
 #define ZOO_SMB_QOS_POLICY_STRUCT_INITIALIZER                                                                                                 \
     {                                                                                                                                         \
         .priority_enabled = ZOO_TRUE,                                                                                                             \

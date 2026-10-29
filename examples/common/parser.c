@@ -26,7 +26,7 @@ int parse_arguments(int argc, char* argv[], COMMAND_OPTIONS_STRUCT* options) {
     options->payload = "Hello, World!";
     options->log_level = 2; // INFO level
     options->transport_type = 0; // Default to UDP
-    
+
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "-t") == 0 || strcmp(argv[i], "--target") == 0) {
             if (i + 1 < argc) {
@@ -57,7 +57,7 @@ int parse_arguments(int argc, char* argv[], COMMAND_OPTIONS_STRUCT* options) {
             return -1;
         }
     }
-    
+
     return 0;
 }
 
@@ -71,7 +71,7 @@ int parse_args(int argc, char* argv[], parsed_args_t* args) {
     args->address = "127.0.0.1";
     args->port = 8080;
     args->verbose = false;
-    
+
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "-n") == 0 || strcmp(argv[i], "--name") == 0) {
             if (i + 1 < argc) {
@@ -91,7 +91,7 @@ int parse_args(int argc, char* argv[], parsed_args_t* args) {
             return -1; // Indicate help was requested
         }
     }
-    
+
     return 0;
 }
 

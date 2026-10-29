@@ -21,18 +21,18 @@
     UINT32 bar(custom_type b);
     UINT32 foo_varargs(custom_type a, ...);
 
-  :source: 
+  :source:
     :header: |
       #include "CException.h"
       UINT32 function_a(int a);
       void function_b(char a);
 
     :code: |
-      UINT32 function_a(int a)    
+      UINT32 function_a(int a)
       {
         UINT32 r = 0;
         CEXCEPTION_T e;
-        
+
         Try
         {
           r = (UINT32)foo((custom_type)a);
@@ -43,7 +43,7 @@
         }
         return r;
       }
-      
+
       void function_b(char a)
       {
         if (a)
@@ -51,13 +51,13 @@
           Throw((CEXCEPTION_T)a);
         }
       }
-      
+
   :tests:
     :common: |
       #include "CException.h"
       void setUp(void) {}
       void tearDown(void) {}
-      
+
     :units:
     - :pass: TRUE
       :should: 'successfully exercise a simple ExpectAndReturn mock calls'
@@ -67,7 +67,7 @@
           foo_ExpectAndReturn((custom_type)1, 10);
           TEST_ASSERT_EQUAL(10, function_a(1));
         }
-      
+
     - :pass: TRUE
       :should: 'successfully throw an error on first call'
       :code: |
@@ -76,7 +76,7 @@
           foo_ExpectAndThrow((custom_type)1, 55);
           TEST_ASSERT_EQUAL(110, function_a(1));
         }
-      
+
     - :pass: TRUE
       :should: 'successfully throw an error on later calls'
       :code: |
@@ -91,7 +91,7 @@
           TEST_ASSERT_EQUAL(30, function_a(3));
           TEST_ASSERT_EQUAL(40, function_a(4));
         }
-      
+
     - :pass: TRUE
       :should: 'pass because we nothing happens'
       :code: |
@@ -99,7 +99,7 @@
         {
           function_b(0);
         }
-      
+
     - :pass: FALSE
       :should: 'fail because we did not expect function B to throw'
       :code: |
@@ -107,7 +107,7 @@
         {
           function_b(1);
         }
-      
+
     - :pass: TRUE
       :should: 'fail because we expect function B to throw'
       :code: |
@@ -124,7 +124,7 @@
             TEST_ASSERT_EQUAL(3, e);
           }
         }
-      
+
     - :pass: TRUE
       :should: 'successfully throw an error on consecutive calls'
       :code: |
@@ -139,7 +139,7 @@
           TEST_ASSERT_EQUAL(30, function_a(1));
           TEST_ASSERT_EQUAL(80, function_a(3));
         }
-      
+
     - :pass: TRUE
       :should: 'successfully throw an error on later calls and after a previous mock call'
       :code: |
@@ -151,13 +151,13 @@
           TEST_ASSERT_EQUAL(10, function_a(1));
           TEST_ASSERT_EQUAL(20, function_a(1));
           TEST_ASSERT_EQUAL(30, function_a(1));
-          
+
           foo_ExpectAndReturn((custom_type)2, 20);
           foo_ExpectAndThrow((custom_type)3, 40);
           TEST_ASSERT_EQUAL(20, function_a(2));
           TEST_ASSERT_EQUAL(80, function_a(3));
         }
-      
+
     - :pass: TRUE
       :should: 'successfully throw an error if expects and mocks called before it'
       :code: |
@@ -167,11 +167,11 @@
           foo_ExpectAndReturn((custom_type)1, 20);
           TEST_ASSERT_EQUAL(10, function_a(1));
           TEST_ASSERT_EQUAL(20, function_a(1));
-          
+
           foo_ExpectAndReturn((custom_type)2, 20);
           foo_ExpectAndThrow((custom_type)3, 40);
           TEST_ASSERT_EQUAL(20, function_a(2));
           TEST_ASSERT_EQUAL(80, function_a(3));
         }
-        
+
 ...

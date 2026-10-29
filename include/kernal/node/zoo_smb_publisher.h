@@ -23,6 +23,15 @@ extern "C"
 #include "zoo_smb_error.h"
 #include "zoo_smb_types.h"
 #include "zoo_smb_qos.h"
+
+    /**
+     * @typedef ZOO_SMB_PUBLISHER_HANDLE
+     * @brief Opaque handle to an SMB publisher instance.
+     *
+     * A publisher encapsulates the local node state, topic metadata, and the
+     * transport path used to emit outbound messages while honoring the selected
+     * QoS configuration and runtime reliability settings.
+     */
     typedef struct ZOO_SMB_PUBLISHER_STRUCT* ZOO_SMB_PUBLISHER_HANDLE;
 
     /**

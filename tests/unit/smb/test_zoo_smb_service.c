@@ -31,11 +31,11 @@ void test_create_and_destroy_service(void) {
         ZOO_SMB_SERVICE_TYPE_DISCOVERY, "test_svc", "test_topic", "127.0.0.1", 1234,
         NULL, 0, ZOO_SMB_TRANSPORT_TYPE_TCP, 2000);
     TEST_ASSERT_NOT_NULL(svc);
-    
+
     // Verify basic functionality by just testing creation/destruction
     // Note: Direct field access might not work depending on implementation
     // so we'll just test creation/destruction for now
-    
+
     zoo_smb_destroy_service(svc);
 }
 
@@ -45,7 +45,7 @@ void test_create_and_destroy_service(void) {
 void test_create_service_null_params(void) {
     // Test with NULL name - should return NULL or handle gracefully
     ZOO_SMB_SERVICE_HANDLE svc1 = zoo_smb_create_service(
-        ZOO_SMB_SERVICE_TYPE_REGISTRATION, NULL, "topic", "127.0.0.1", 1, 
+        ZOO_SMB_SERVICE_TYPE_REGISTRATION, NULL, "topic", "127.0.0.1", 1,
         NULL, 0, ZOO_SMB_TRANSPORT_TYPE_TCP, 1000);
     // Note: Implementation may or may not accept NULL - we just test it doesn't crash
     if (svc1) {
@@ -66,7 +66,7 @@ void test_service_duplicate(void) {
     if (duplicate) {
         zoo_smb_destroy_service(duplicate);
     }
-    
+
     zoo_smb_destroy_service(original);
 }
 
@@ -75,10 +75,10 @@ void test_service_duplicate(void) {
  */
 int main(void) {
     UNITY_BEGIN();
-    
+
     RUN_TEST(test_create_and_destroy_service);
     RUN_TEST(test_create_service_null_params);
     RUN_TEST(test_service_duplicate);
-    
+
     return UNITY_END();
 }

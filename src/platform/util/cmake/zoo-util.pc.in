@@ -6,7 +6,7 @@ includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
 Name: ZooUtil
 Description: @PROJECT_DESCRIPTION@
 Version: @PROJECT_VERSION@
-Requires: 
+Requires:
 Libs: -L${libdir} -lzoo_util
 Libs.private: -lm -lrt
 Cflags: -I${includedir}

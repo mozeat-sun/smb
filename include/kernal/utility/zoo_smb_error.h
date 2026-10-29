@@ -39,23 +39,57 @@ extern "C"
     typedef ZOO_ERROR_T ZOO_ERROR_TYPE;
 
 // Error code construction macros - using parent ZOO error system
-// SMB module uses error range -1200 to -1299 
+// SMB module uses error range -1200 to -1299
+/**
+ * @brief Base value reserved for ZOO SMB error codes.
+ */
 #define ZOO_SMB_ERROR_BASE              (ZOO_ERROR_RANGE_SMB)       /**< SMB error base */
+/**
+ * @brief Success value used for SMB operations.
+ */
 #define ZOO_SMB_OK                      (ZOO_OK)                    /**< Success alias */
+/**
+ * @brief Shift applied for the specific error identifier within an SMB code.
+ */
 #define ZOO_SMB_SPECIFIC_SHIFT 0
 
 // Error code bit layout definitions
+/**
+ * @brief Bit mask used to distinguish error codes from success codes.
+ */
 #define ZOO_SMB_ERROR_FLAG_MASK         0x80000000U    /**< Error flag bit */
+/**
+ * @brief Bit offset for the SMB error category field.
+ */
 #define ZOO_SMB_CATEGORY_SHIFT          24             /**< Category bit position */
+/**
+ * @brief Bit offset for the SMB subcategory field.
+ */
 #define ZOO_SMB_SUBCATEGORY_SHIFT       16             /**< Subcategory bit position */
+/**
+ * @brief Bit offset for the SMB specific error field.
+ */
 #define ZOO_SMB_SPECIFIC_SHIFT          0              /**< Specific error bit position */
 
+/**
+ * @brief Bit mask applied to the category portion of an SMB error code.
+ */
 #define ZOO_SMB_CATEGORY_MASK           0x7F000000U    /**< Category mask */
+/**
+ * @brief Bit mask applied to the subcategory portion of an SMB error code.
+ */
 #define ZOO_SMB_SUBCATEGORY_MASK        0x00FF0000U    /**< Subcategory mask */
+/**
+ * @brief Bit mask applied to the specific error portion of an SMB error code.
+ */
 #define ZOO_SMB_SPECIFIC_MASK           0x0000FFFFU    /**< Specific error mask */
 
 /**
- * @brief Construct error code from components
+ * @brief Constructs an SMB error code from category, subcategory, and specific pieces.
+ *
+ * @param category Top-level SMB error class.
+ * @param subcategory Secondary classification within the category.
+ * @param specific Exact error identifier.
  */
 #define ZOO_SMB_MAKE_ERROR(category, subcategory, specific)            \
     (ZOO_SMB_ERROR_FLAG_MASK |                                         \
@@ -64,16 +98,30 @@ extern "C"
      ((uint32_t)(specific) & 0xFFFF))
 
 /**
- * @brief Extract components from error code
+ * @brief Extracts the category field from an SMB error code.
+ * @param error Error code to decode.
  */
 #define ZOO_SMB_GET_CATEGORY(error) (((uint32_t)(error) & ZOO_SMB_CATEGORY_MASK) >> ZOO_SMB_CATEGORY_SHIFT)
+/**
+ * @brief Extracts the subcategory field from an SMB error code.
+ * @param error Error code to decode.
+ */
 #define ZOO_SMB_GET_SUBCATEGORY(error) (((uint32_t)(error) & ZOO_SMB_SUBCATEGORY_MASK) >> ZOO_SMB_SUBCATEGORY_SHIFT)
+/**
+ * @brief Extracts the specific error field from an SMB error code.
+ * @param error Error code to decode.
+ */
 #define ZOO_SMB_GET_SPECIFIC(error) ((uint32_t)(error) & ZOO_SMB_SPECIFIC_MASK)
 
 /**
- * @brief Check if error code indicates success or failure
+ * @brief Returns true when an SMB code indicates success.
+ * @param error Error code to inspect.
  */
 #define ZOO_SMB_IS_SUCCESS(error) (((uint32_t)(error) & ZOO_SMB_ERROR_FLAG_MASK) == 0)
+/**
+ * @brief Returns true when an SMB code indicates an error condition.
+ * @param error Error code to inspect.
+ */
 #define ZOO_SMB_IS_ERROR(error) (((uint32_t)(error) & ZOO_SMB_ERROR_FLAG_MASK) != 0)
 
 // ==============================================================================

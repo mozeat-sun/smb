@@ -38,7 +38,7 @@ void tearDown(void) {
  */
 void test_create_and_destroy_routing_rule(void) {
     const char* name = "rule1";
-    
+
     // Create service
     ZOO_SMB_SERVICE_HANDLE service = zoo_smb_create_service(
         ZOO_SMB_SERVICE_TYPE_DISCOVERY,
@@ -109,12 +109,12 @@ void test_create_routing_rule_invalid_params(void) {
     ZOO_SMB_RULE_HANDLE rule1 = zoo_smb_create_routing_rule(
         NULL, service, transport, observers);
     TEST_ASSERT_NULL(rule1);
-    
+
     // service is NULL
     ZOO_SMB_RULE_HANDLE rule2 = zoo_smb_create_routing_rule(
         "rule", NULL, transport, observers);
     TEST_ASSERT_NULL(rule2);
-    
+
     // transport is NULL
     ZOO_SMB_RULE_HANDLE rule3 = zoo_smb_create_routing_rule(
         "rule", service, NULL, observers);
@@ -147,11 +147,11 @@ void test_destroy_null_rule(void) {
  */
 int main(void) {
     UNITY_BEGIN();
-    
+
     RUN_TEST(test_create_and_destroy_routing_rule);
     RUN_TEST(test_create_routing_rule_invalid_params);
     RUN_TEST(test_get_routing_rule_name_null);
     RUN_TEST(test_destroy_null_rule);
-    
+
     return UNITY_END();
 }

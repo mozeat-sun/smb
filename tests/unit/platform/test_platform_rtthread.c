@@ -45,7 +45,7 @@ static rt_sem_t mock_sem = (rt_sem_t)0xABCDEF00;
 static rt_tick_t mock_tick = 1000;
 static int mock_operations_success = 1;
 
-rt_thread_t rt_thread_create(const char* name, void (*entry)(void* parameter), 
+rt_thread_t rt_thread_create(const char* name, void (*entry)(void* parameter),
                             void* parameter, unsigned int stack_size,
                             unsigned char priority, unsigned int tick) {
     (void)name; (void)entry; (void)parameter; (void)stack_size; (void)priority; (void)tick;
@@ -129,19 +129,19 @@ static void reset_rtthread_mocks(void) {
 void test_rtthread_detection(void) {
     // Reset mock state
     reset_rtthread_mocks();
-    
+
     // Test that RT-Thread is detected
     const char* platform_info = ZOO_GET_PLATFORM_INFO();
     TEST_ASSERT_NOT_NULL(platform_info);
-    
+
     // Test OS name contains RT-Thread info
     const char* os_name = ZOO_OS_NAME;
     TEST_ASSERT_NOT_NULL(os_name);
-    
+
     // Test feature flags for RT-Thread
     TEST_ASSERT_EQUAL(1, ZOO_HAS_THREADING);
     TEST_ASSERT_EQUAL(1, ZOO_IS_EMBEDDED);
-    
+
     printf("Platform: %s\n", platform_info);
     printf("OS: %s\n", os_name);
     printf("Threading: %s\n", (ZOO_HAS_THREADING ? "Yes" : "No"));
@@ -155,10 +155,10 @@ void test_rtthread_time_functions(void) {
     // Test RT-Thread time functions
     ZOO_TIME_T time1 = ZOO_TIME_GET();
     ZOO_TIME_T time2 = ZOO_TIME_GET();
-    
+
     // Time should advance
     TEST_ASSERT_TRUE(time2 >= time1);
-    
+
     printf("RT-Thread Time 1: %u\n", (unsigned int)time1);
     printf("RT-Thread Time 2: %u\n", (unsigned int)time2);
 
@@ -177,21 +177,21 @@ void test_rtthread_time_functions(void) {
 void test_rtthread_thread_operations(void) {
     // Test thread creation (using mock)
     ZOO_THREAD_T thread;
-    
+
     // Mock thread function
     void thread_func(void* arg) {
         (void)arg;
         // Mock thread execution
     }
-    
+
     // Test successful thread creation
     TEST_ASSERT_TRUE(ZOO_THREAD_CREATE(&thread, thread_func, NULL));
     TEST_ASSERT_TRUE(ZOO_THREAD_JOIN(thread));
-    
+
     // Test failed thread creation
     mock_operations_success = 0;
     TEST_ASSERT_FALSE(ZOO_THREAD_CREATE(&thread, thread_func, NULL));
-    
+
     // Reset for cleanup
     mock_operations_success = 1;
 }
@@ -201,7 +201,7 @@ void test_rtthread_thread_operations(void) {
  */
 void test_rtthread_mutex_operations(void) {
     ZOO_MUTEX_T mutex;
-    
+
     // Test successful mutex operations
     TEST_ASSERT_TRUE(ZOO_MUTEX_INIT(&mutex));
     TEST_ASSERT_TRUE(ZOO_MUTEX_LOCK(&mutex));
@@ -209,14 +209,14 @@ void test_rtthread_mutex_operations(void) {
     TEST_ASSERT_TRUE(ZOO_MUTEX_TRYLOCK(&mutex));
     TEST_ASSERT_TRUE(ZOO_MUTEX_UNLOCK(&mutex));
     TEST_ASSERT_TRUE(ZOO_MUTEX_DESTROY(&mutex));
-    
+
     // Test failed mutex operations
     mock_operations_success = 0;
     TEST_ASSERT_FALSE(ZOO_MUTEX_INIT(&mutex));
     TEST_ASSERT_FALSE(ZOO_MUTEX_LOCK(&mutex));
     TEST_ASSERT_FALSE(ZOO_MUTEX_UNLOCK(&mutex));
     TEST_ASSERT_FALSE(ZOO_MUTEX_DESTROY(&mutex));
-    
+
     // Reset for cleanup
     mock_operations_success = 1;
 }
@@ -227,32 +227,32 @@ void test_rtthread_mutex_operations(void) {
 void test_rtthread_condition_operations(void) {
     ZOO_COND_T cond;
     ZOO_MUTEX_T mutex;
-    
+
     // Test successful condition variable operations
     TEST_ASSERT_TRUE(ZOO_COND_INIT(&cond));
     TEST_ASSERT_TRUE(ZOO_MUTEX_INIT(&mutex));
-    
+
     TEST_ASSERT_TRUE(ZOO_COND_SIGNAL(&cond));
     TEST_ASSERT_TRUE(ZOO_COND_BROADCAST(&cond));
-    
+
     // Test wait (should return quickly in mock)
     TEST_ASSERT_TRUE(ZOO_MUTEX_LOCK(&mutex));
     int wait_result = ZOO_COND_WAIT(&cond, &mutex);
     (void)wait_result;
     TEST_ASSERT_TRUE(ZOO_MUTEX_UNLOCK(&mutex));
-    
+
     // In mock environment, this depends on implementation
     // We mainly test that it doesn't crash
-    
+
     TEST_ASSERT_TRUE(ZOO_COND_DESTROY(&cond));
     TEST_ASSERT_TRUE(ZOO_MUTEX_DESTROY(&mutex));
-    
+
     // Test failed operations
     mock_operations_success = 0;
     TEST_ASSERT_FALSE(ZOO_COND_INIT(&cond));
     TEST_ASSERT_FALSE(ZOO_COND_SIGNAL(&cond));
     TEST_ASSERT_FALSE(ZOO_COND_DESTROY(&cond));
-    
+
     // Reset for cleanup
     mock_operations_success = 1;
 }
@@ -263,18 +263,18 @@ void test_rtthread_condition_operations(void) {
 void test_rtthread_sleep_functions(void) {
     // Test that sleep functions exist and can be called
     // In mock environment, these won't actually sleep
-    
+
     ZOO_TIME_T start = ZOO_TIME_GET();
     ZOO_SLEEP_MS(10);
     ZOO_TIME_T end = ZOO_TIME_GET();
-    
+
     // In mock, time might not advance, but function should not crash
     TEST_ASSERT_TRUE(end >= start);
-    
+
     start = ZOO_TIME_GET();
     ZOO_SLEEP_US(1000);
     end = ZOO_TIME_GET();
-    
+
     TEST_ASSERT_TRUE(end >= start);
 }
 
@@ -284,21 +284,21 @@ void test_rtthread_sleep_functions(void) {
 void test_rtthread_error_handling(void) {
     // Test error conditions
     mock_operations_success = 0;
-    
+
     ZOO_THREAD_T thread;
     ZOO_MUTEX_T mutex;
     ZOO_COND_T cond;
-    
+
     // All operations should fail gracefully
     TEST_ASSERT_FALSE(ZOO_THREAD_CREATE(&thread, NULL, NULL));
     TEST_ASSERT_FALSE(ZOO_MUTEX_INIT(&mutex));
     TEST_ASSERT_FALSE(ZOO_COND_INIT(&cond));
-    
+
     // Even failed operations should not crash the system
     TEST_ASSERT_FALSE(ZOO_MUTEX_LOCK(&mutex));
     TEST_ASSERT_FALSE(ZOO_MUTEX_UNLOCK(&mutex));
     TEST_ASSERT_FALSE(ZOO_COND_SIGNAL(&cond));
-    
+
     // Reset for cleanup
     mock_operations_success = 1;
 }
@@ -310,11 +310,11 @@ void test_rtthread_error_handling(void) {
  */
 void test_rtthread_mode_not_enabled(void) {
     printf("RT-Thread test mode not enabled. Define TEST_RTTHREAD_MODE to run RT-Thread specific tests.\n");
-    
+
     // We can still test that the platform abstraction works on current platform
     TEST_ASSERT_NOT_NULL(ZOO_GET_PLATFORM_INFO());
     TEST_ASSERT_NOT_NULL(ZOO_OS_NAME);
-    
+
     // Test basic operations work
     ZOO_TIME_T zoo_time = ZOO_TIME_GET();
     TEST_ASSERT_TRUE(zoo_time >= 0);

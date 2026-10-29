@@ -18,28 +18,28 @@
     UINT32 foo(UINT32 a);
     void bar(void);
 
-  :source: 
+  :source:
     :header: |
       UINT32 function_a(int a);
       void function_b(void);
 
     :code: |
-      UINT32 function_a(int a)    
+      UINT32 function_a(int a)
       {
         bar();
         return foo((UINT32)a);
-      }    
+      }
 
-      void function_b(void) 
+      void function_b(void)
       {
         bar();
       }
-      
+
   :tests:
     :common: |
       void setUp(void) {}
       void tearDown(void) {}
-      
+
     :units:
     - :pass: :ignore
       :should: 'ignore incorrect expects after the TEST_IGNORE call'
@@ -51,7 +51,7 @@
           foo_ExpectAndReturn(10, 20);
           TEST_ASSERT_EQUAL(40, function_a(30));
         }
-      
+
     - :pass: :ignore
       :should: 'ignore missing expects after the TEST_IGNORE call'
       :code: |
@@ -61,7 +61,7 @@
           foo_ExpectAndReturn(10, 20);
           TEST_ASSERT_EQUAL(20, function_a(10));
         }
-      
+
     - :pass: :ignore
       :should: 'ignore extra expects after the TEST_IGNORE call'
       :code: |
@@ -75,7 +75,7 @@
           foo_ExpectAndReturn(10, 20);
           TEST_ASSERT_EQUAL(20, function_a(10));
         }
-      
+
     - :pass: :ignore
       :should: 'ignore no expects after the TEST_IGNORE call'
       :code: |
@@ -84,7 +84,7 @@
           TEST_IGNORE();
           TEST_ASSERT_EQUAL(20, function_a(10));
         }
-        
+
     - :pass: :ignore
       :should: 'ignore extra expects after the TEST_IGNORE call even if it happens later'
       :code: |
@@ -93,13 +93,13 @@
           bar_Expect();
           foo_ExpectAndReturn(10, 20);
           function_a(10);
-          
+
           TEST_IGNORE();
           bar_Expect();
           foo_ExpectAndReturn(10, 20);
           TEST_ASSERT_EQUAL(40, function_a(30));
         }
-        
+
     - :pass: false
       :should: 'still fail if there are expect problems before the TEST_IGNORE'
       :code: |
@@ -108,13 +108,13 @@
           bar_Expect();
           foo_ExpectAndReturn(10, 20);
           function_a(30);
-          
+
           TEST_IGNORE();
           bar_Expect();
           foo_ExpectAndReturn(10, 20);
           TEST_ASSERT_EQUAL(40, function_a(30));
         }
-        
+
     - :pass: false
       :should: 'still fail if there are missing expect problems before the TEST_IGNORE'
       :code: |
@@ -122,13 +122,13 @@
         {
           bar_Expect();
           function_a(10);
-          
+
           TEST_IGNORE();
           bar_Expect();
           foo_ExpectAndReturn(10, 20);
           TEST_ASSERT_EQUAL(40, function_a(30));
         }
-        
+
     - :pass: :ignore
       :should: 'ignore if extra expects before the TEST_IGNORE because it ignored the rest of the test that might have made calls to it'
       :code: |
@@ -138,7 +138,7 @@
           bar_Expect();
           foo_ExpectAndReturn(10, 20);
           function_a(10);
-          
+
           TEST_IGNORE();
           foo_ExpectAndReturn(10, 20);
           TEST_ASSERT_EQUAL(40, function_a(30));

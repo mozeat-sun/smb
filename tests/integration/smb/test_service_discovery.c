@@ -121,7 +121,7 @@ void test_BroadcastSingleService(void)
     TEST_ASSERT_NOT_NULL(discovery);
 
     TEST_ASSERT_EQUAL(ZOO_SMB_OK, zoo_smb_start_service_discovery(discovery));
-    
+
     ZOO_SMB_SERVICE_HANDLE service = zoo_smb_create_service(
         ZOO_SMB_SERVICE_TYPE_DISCOVERY,
         "TestService",
@@ -140,7 +140,7 @@ void test_BroadcastSingleService(void)
 
     // Sleep for a shorter time in tests (1.5 seconds instead of 15)
     usleep(1500000);
-    
+
     zoo_smb_stop_service_discovery(discovery);
     zoo_smb_destroy_service_discovery(discovery);
     discovery = NULL;  // Prevent double cleanup
@@ -152,7 +152,7 @@ void test_BroadcastMultiServices(void)
     TEST_ASSERT_NOT_NULL(discovery);
 
     TEST_ASSERT_EQUAL(ZOO_SMB_OK, zoo_smb_start_service_discovery(discovery));
-    
+
     ZOO_SMB_SERVICE_HANDLE service1 = zoo_smb_create_service(
         ZOO_SMB_SERVICE_TYPE_DISCOVERY,
         "TestService1",
@@ -197,7 +197,7 @@ int main(void)
     UNITY_BEGIN();
 
     RUN_TEST(test_CreateDestroy);
-    
+
     int result = UNITY_END();
 
     return result;

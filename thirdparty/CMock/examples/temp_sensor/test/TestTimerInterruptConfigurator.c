@@ -52,7 +52,7 @@ void testConfigureInterruptShouldSetInterruptLevelInSourceModeRegisterAppropriat
   AT91C_BASE_AIC->AIC_SMR[AT91C_ID_TC0] = 0;
   Timer_ConfigureInterrupt();
   TEST_ASSERT_EQUAL(
-      AT91C_AIC_SRCTYPE_INT_HIGH_LEVEL, 
+      AT91C_AIC_SRCTYPE_INT_HIGH_LEVEL,
       AT91C_BASE_AIC->AIC_SMR[AT91C_ID_TC0] & 0x00000060);
 }
 

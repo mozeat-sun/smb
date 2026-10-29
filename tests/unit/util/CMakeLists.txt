@@ -50,7 +50,7 @@ add_executable(test_math_unity
 )
 
 # Set properties for all test executables
-set(TEST_TARGETS 
+set(TEST_TARGETS
     test_timestamp_unity
     test_string_unity
     test_memory_unity
@@ -64,7 +64,7 @@ foreach(TARGET ${TEST_TARGETS})
         zoo_util_static
         m  # Math library
     )
-    
+
     # Compiler flags
     target_compile_options(${TARGET} PRIVATE
         -Wall
@@ -84,7 +84,7 @@ foreach(TARGET ${TEST_TARGETS})
     target_compile_definitions(${TARGET} PRIVATE
         UNITY_INCLUDE_DOUBLE
     )
-    
+
     # Set language explicitly
     set_target_properties(${TARGET} PROPERTIES
         LINKER_LANGUAGE C

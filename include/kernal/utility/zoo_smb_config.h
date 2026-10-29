@@ -21,10 +21,26 @@ extern "C"
 
 #include "zoo_smb_types.h"
 
+/**
+ * @brief Maximum queue depth used by SMB runtime defaults.
+ */
 #define ZOO_SMB_MAX_QUEUE_SIZE 1024
+/**
+ * @brief Default maximum transport-buffer size in bytes.
+ */
 #define ZOO_SMB_DEFAULT_MAX_TRANSPORT_BUFFER_SIZE (40U * 1024U)
+/**
+ * @brief Default high-watermark memory pressure threshold in percent.
+ */
 #define ZOO_SMB_MEMORY_HIGH_WATERMARK_PCT_DEFAULT 85U
+/**
+ * @brief Default low-watermark memory pressure recovery threshold in percent.
+ */
 #define ZOO_SMB_MEMORY_LOW_WATERMARK_PCT_DEFAULT 70U
+    /**
+     * @struct LOCAL_MACHINE_CONFIG_STRUCT
+     * @brief Local routing endpoint binding information.
+     */
     typedef struct
     {
         char address[64];  /**< Local machine address for routing */
@@ -32,6 +48,10 @@ extern "C"
         uint16_t port_max; /**< Local machine port for routing */
     } LOCAL_MACHINE_CONFIG_STRUCT;
 
+    /**
+     * @struct BROADCAST_CONFIG_STRUCT
+     * @brief Broadcast discovery configuration for network announcements.
+     */
     typedef struct
     {
         char address[64];              /**< Broadcast address */
@@ -40,6 +60,10 @@ extern "C"
         uint32_t max_check_timeout_ms; /**< Max check timeout in milliseconds */
     } BROADCAST_CONFIG_STRUCT;
 
+    /**
+     * @struct MULTICAST_CONFIG_STRUCT
+     * @brief Multicast network options for topic propagation and discovery.
+     */
     typedef struct
     {
         char address[64];   /**< Multicast address */
@@ -49,6 +73,10 @@ extern "C"
         ZOO_BOOL loopback;      /**< Enable multicast loopback for local delivery */
     } MULTICAST_CONFIG_STRUCT;
 
+    /**
+     * @struct BRIDGE_CONFIG_STRUCT
+     * @brief Translation bridge config between source and target SMB services.
+     */
     typedef struct
     {
         ZOO_BOOL enable_bridge;      /**< Enable bridge mode */
@@ -60,6 +88,10 @@ extern "C"
         int to_transport_type;   /**< Transport type to bridge to */
     } BRIDGE_CONFIG_STRUCT;
 
+    /**
+     * @struct LOG_CONFIG_STRUCT
+     * @brief Logging destination and retention parameters.
+     */
     typedef struct
     {
         char file_path[64];      /**< Log file path */
@@ -69,6 +101,10 @@ extern "C"
         size_t max_backup_files; /**< Max backup log files */
     } LOG_CONFIG_STRUCT;
 
+    /**
+     * @struct SYS_CONFIG_STRUCT
+     * @brief Runtime system-level tuning parameters for SMB transport and scheduler behavior.
+     */
     typedef struct
     {
         uint16_t default_thread_numbers;    /**< Number of threads in the thread pool */
@@ -98,7 +134,11 @@ extern "C"
     } SYS_CONFIG_STRUCT;
 
     /**
-     * @brief Configuration structure for ZOO SMB
+     * @struct ZOO_SMB_CONFIG_STRUCT
+     * @brief Top-level SMB runtime configuration bundle.
+     *
+     * This structure groups the local endpoint settings, network discovery
+     * configuration, and runtime system tuning parameters used by the bus.
      */
     typedef struct
     {

@@ -16,25 +16,25 @@
   :types: |
     #include <stdint.h>
     #include <limits.h>
-  
-  
+
+
   :mockable: |
     int32_t foo(int32_t a);
 
-  :source: 
-    :header: |    
+  :source:
+    :header: |
       int8_t function_a(void);
 
     :code: |
       int8_t function_a(void) {
         return (int8_t)(INT_MIN == foo(INT_MAX));
       }
-      
+
   :tests:
     :common: |
       void setUp(void) {}
       void tearDown(void) {}
-      
+
     :units:
     - :pass: TRUE
       :should: 'handle handle a simple comparison of C99 types which pass'
@@ -42,7 +42,7 @@
         test()
         {
           foo_ExpectAndReturn(INT_MAX, INT_MIN);
-          
+
           TEST_ASSERT_TRUE(function_a());
         }
 
@@ -52,8 +52,8 @@
         test()
         {
           foo_ExpectAndReturn(INT_MIN, INT_MIN);
-          
+
           TEST_ASSERT_TRUE(function_a());
         }
-        
+
 ...

@@ -70,9 +70,9 @@ int main(void) {
     printf("Threading Support: %s\n", ZOO_HAS_THREADING ? "Yes" : "No");
     printf("Cache Line Size: %d bytes\n", ZOO_CACHE_LINE_SIZE);
     printf("====================================\n\n");
-    
+
     UNITY_BEGIN();
-    
+
     printf("=== Running List Tests ===\n");
     RUN_TEST(test_list_create_destroy);
     RUN_TEST(test_list_push_pop_basic);
@@ -82,7 +82,7 @@ int main(void) {
     RUN_TEST(test_list_full_operations);
     RUN_TEST(test_list_boundary_conditions);
     RUN_TEST(test_list_memory_management);
-    
+
     printf("\n=== Running Queue Tests ===\n");
     RUN_TEST(test_queue_create_destroy);
     RUN_TEST(test_queue_enqueue_dequeue_basic);
@@ -91,7 +91,7 @@ int main(void) {
     RUN_TEST(test_queue_empty_operations);
     RUN_TEST(test_queue_full_operations);
     RUN_TEST(test_queue_boundary_conditions);
-    
+
 #if ZOO_HAS_THREADING
     printf("\n=== Running Thread Safety Tests ===\n");
     RUN_TEST(test_list_thread_safety);
@@ -102,7 +102,7 @@ int main(void) {
 
     printf("\n=== Running Performance Tests ===\n");
     RUN_TEST(test_list_performance);
-    
+
     printf("\n=== Test Summary ===\n");
     return UNITY_END();
 }

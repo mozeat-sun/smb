@@ -6,7 +6,7 @@ includedir=${prefix}/include
 Name: ZooUtil
 Description: ZOO Util Module
 Version: 1.0.0
-Requires: 
+Requires:
 Libs: -L${libdir} -lzoo_util
 Libs.private: -lm -lrt
 Cflags: -I${includedir}

@@ -28,7 +28,7 @@ void testEnablePeripheralClocksShouldEnableClockToTimer0Peripheral(void)
   AT91C_BASE_PMC->PMC_PCER = 0;
   Timer_EnablePeripheralClocks();
   TEST_ASSERT_EQUAL(
-      TIMER0_CLOCK_ENABLE, 
+      TIMER0_CLOCK_ENABLE,
       AT91C_BASE_PMC->PMC_PCER & TIMER0_CLOCK_ENABLE);
 }
 
@@ -37,7 +37,7 @@ void testEnablePeripheralClocksShouldEnableClockToPIOBPeripheral(void)
   AT91C_BASE_PMC->PMC_PCER = 0;
   Timer_EnablePeripheralClocks();
   TEST_ASSERT_EQUAL(
-      PIOB_CLOCK_ENABLE, 
+      PIOB_CLOCK_ENABLE,
       AT91C_BASE_PMC->PMC_PCER & PIOB_CLOCK_ENABLE);
 }
 

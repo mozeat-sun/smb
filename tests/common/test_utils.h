@@ -124,7 +124,7 @@ void zoo_log_trace(const char* file, int line_num, const char* func_name, const 
 void zoo_log_warn(const char* file, int line_num, const char* func_name, const char* format, ...);
 void zoo_log_info(const char* file, int line_num, const char* func_name, const char* format, ...);
 
-// CRC calculation function declaration  
+// CRC calculation function declaration
 uint32_t zoo_calc_crc32(const void* data, size_t size);
 
 // Message function declarations

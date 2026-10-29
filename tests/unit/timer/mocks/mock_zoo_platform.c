@@ -111,12 +111,12 @@ ZOO_INT32 mock_zoo_timer_create_thread(ZOO_THREAD_T *thread, void *(*func)(void 
     mock_create_thread_data.last_thread = thread;
     mock_create_thread_data.last_func = func;
     mock_create_thread_data.last_arg = arg;
-    
+
     // Simulate successful thread creation
     if (thread && mock_create_thread_data.return_value == ZOO_OK) {
         *thread = (ZOO_THREAD_T)0x12345678; // Mock thread handle
     }
-    
+
     return mock_create_thread_data.return_value;
 }
 

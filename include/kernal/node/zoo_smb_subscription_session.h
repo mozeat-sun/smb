@@ -34,6 +34,10 @@ typedef struct ZOO_SMB_SUBSCRIPTION_SESSION_STRUCT
     ZOO_SMB_SUBSCRIPTION_SESSION_STATE_ENUM state;  /**< Current session lifecycle state. */
 } ZOO_SMB_SUBSCRIPTION_SESSION_STRUCT;
 
+/**
+ * @typedef ZOO_SMB_SUBSCRIPTION_SESSION_HANDLE
+ * @brief Opaque handle to one subscriber-side subscription session.
+ */
 typedef ZOO_SMB_SUBSCRIPTION_SESSION_STRUCT* ZOO_SMB_SUBSCRIPTION_SESSION_HANDLE;
 
 /**

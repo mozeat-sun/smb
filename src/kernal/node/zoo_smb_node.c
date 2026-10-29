@@ -88,7 +88,7 @@ ZOO_SMB_NODE_HANDLE zoo_smb_create_node(
         return NULL;
     }
     node->active = ZOO_FALSE;
-    ZOO_LOG_INFO("Node created: %s, type: %d, target: %s, topic: %s", 
+    ZOO_LOG_INFO("Node created: %s, type: %d, target: %s, topic: %s",
         node->name, node->node_type, node->target, node->topic);
     return (ZOO_SMB_NODE_HANDLE)node;
 }
@@ -144,7 +144,7 @@ ZOO_SMB_NODE_HANDLE zoo_smb_find_node_by_type(IN ZOO_LIST_HANDLE list, IN ZOO_SM
             (topic == NULL || strcmp(node_struct->topic, topic) == 0))
         {
             return node;
-        } 
+        }
     }
     return NULL;
 }

@@ -50,10 +50,10 @@ static void get_timestamp(char* buffer, size_t size)
 {
     struct timeval tv;
     struct tm* tm_info;
-    
+
     gettimeofday(&tv, NULL);
     tm_info = localtime(&tv.tv_sec);
-    
+
     snprintf(buffer, size, "%04d-%02d-%02d %02d:%02d:%02d.%03ld",
              tm_info->tm_year + 1900, tm_info->tm_mon + 1, tm_info->tm_mday,
              tm_info->tm_hour, tm_info->tm_min, tm_info->tm_sec,
@@ -63,26 +63,26 @@ static void get_timestamp(char* buffer, size_t size)
 /**
  * @brief Log a message
  */
-void zoo_log_message(ZOO_LOG_LEVEL_ENUM level, const char* file, int line, 
+void zoo_log_message(ZOO_LOG_LEVEL_ENUM level, const char* file, int line,
                      const char* func, const char* format, ...)
 {
     if (level < g_log_level || level >= ZOO_LOG_LEVEL_OFF) {
         return;
     }
-    
+
     char timestamp[32];
     get_timestamp(timestamp, sizeof(timestamp));
-    
+
     // Print log header
-    printf("[%s] [%s] %s:%d (%s): ", 
+    printf("[%s] [%s] %s:%d (%s): ",
            timestamp, log_level_strings[level], file, line, func);
-    
+
     // Print the actual message
     va_list args;
     va_start(args, format);
     vprintf(format, args);
     va_end(args);
-    
+
     printf("\n");
     fflush(stdout);
 }
@@ -155,20 +155,20 @@ void zoo_list_destroy(zoo_list_t* list)
 ZOO_ERROR_TYPE zoo_list_add(zoo_list_t* list, void* data)
 {
     if (!list) return ZOO_SMB_ERROR_INVALID_PARAM;
-    
+
     zoo_list_node_t* node = (zoo_list_node_t*)malloc(sizeof(zoo_list_node_t));
     if (!node) return ZOO_SMB_ERROR_ALLOCATION_FAILED;
-    
+
     node->data = data;
     node->next = NULL;
-    
+
     if (!list->head) {
         list->head = list->tail = node;
     } else {
         list->tail->next = node;
         list->tail = node;
     }
-    
+
     list->size++;
     return ZOO_SMB_OK;
 }
@@ -191,7 +191,7 @@ const char* zoo_config_get_string(const char* section, const char* key, const ch
     if (strcmp(key, "server_port") == 0) return "8080";
     if (strcmp(key, "transport_type") == 0) return "tcp";
     if (strcmp(key, "log_level") == 0) return "info";
-    
+
     return default_value;
 }
 

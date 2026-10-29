@@ -23,6 +23,15 @@ extern "C"
 #include "zoo_smb_error.h"
 #include "zoo_smb_types.h"
 #include "zoo_smb_qos.h"
+
+    /**
+     * @typedef ZOO_SMB_SUBSCRIBER_HANDLE
+     * @brief Opaque handle to an SMB subscriber instance.
+     *
+     * A subscriber owns subscription state, service-discovery integration, and the
+     * asynchronous reconciliation path used to register and remove message
+     * subscriptions while preserving reliable delivery semantics.
+     */
     typedef struct ZOO_SMB_SUBSCRIBER_STRUCT* ZOO_SMB_SUBSCRIBER_HANDLE;
 
     /**

@@ -13,7 +13,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 enable_testing()
 
 # ----------------------
-# Dependencies  
+# Dependencies
 # ----------------------
 find_package(Threads REQUIRED)
 
@@ -57,8 +57,8 @@ add_executable(zoo_log_tests ${TEST_SOURCES})
 target_include_directories(zoo_log_tests PRIVATE ${TEST_INCLUDE_DIRS})
 
 # Link against the zoo_log library
-target_link_libraries(zoo_log_tests 
-    PRIVATE 
+target_link_libraries(zoo_log_tests
+    PRIVATE
     zoo_log_static
     Threads::Threads
 )

@@ -45,7 +45,7 @@ void test_register_and_unregister_service(void) {
     TEST_ASSERT_NOT_NULL(mgr);
 
     ZOO_SMB_SERVICE_HANDLE svc = zoo_smb_create_service(
-        ZOO_SMB_SERVICE_TYPE_REGISTRATION, "svc", "topic", "127.0.0.1", 1234, 
+        ZOO_SMB_SERVICE_TYPE_REGISTRATION, "svc", "topic", "127.0.0.1", 1234,
         NULL, 0, ZOO_SMB_TRANSPORT_TYPE_SHM, 1000);
     TEST_ASSERT_NOT_NULL(svc);
 
@@ -154,7 +154,7 @@ void test_null_and_invalid_params(void) {
  */
 int main(void) {
     UNITY_BEGIN();
-    
+
     RUN_TEST(test_create_and_destroy_manager);
     RUN_TEST(test_register_and_unregister_service);
     RUN_TEST(test_get_service_not_found);
@@ -162,6 +162,6 @@ int main(void) {
     RUN_TEST(test_register_and_unregister_observer);
     RUN_TEST(test_get_service_wait_timeout);
     RUN_TEST(test_null_and_invalid_params);
-    
+
     return UNITY_END();
 }

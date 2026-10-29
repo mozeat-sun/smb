@@ -14,7 +14,7 @@ describe CMockGeneratorPluginCexception, "Verify CMockGeneratorPluginCexception 
     create_mocks :config, :utils
 
     @config.expect :exclude_setjmp_h, false
-    
+
     @cmock_generator_plugin_cexception = CMockGeneratorPluginCexception.new(@config, @utils)
   end
 
@@ -100,7 +100,7 @@ describe CMockGeneratorPluginCexception, "Verify CMockGeneratorPluginCexception 
   it "should throw an exception if we try to use this plugin when setjmp disabled" do
 
     @config.expect :exclude_setjmp_h, true
-    
+
     assert_raises RuntimeError do
       @cmock_generator_plugin_cexception = CMockGeneratorPluginCexception.new(@config, @utils)
     end

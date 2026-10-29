@@ -15,7 +15,7 @@
 # File Name           : AT91SAM7X256.h
 # Object              : AT91SAM7X256 definitions
 # Generated           : AT91 SW Application Group  11/02/2005 (15:17:24)
-# 
+#
 # CVS Reference       : /AT91SAM7X256.pl/1.14/Tue Sep 13 15:06:52 2005//
 # CVS Reference       : /SYS_SAM7X.pl/1.3/Tue Feb  1 17:01:43 2005//
 # CVS Reference       : /MC_SAM7X.pl/1.2/Fri May 20 14:13:04 2005//
@@ -45,8 +45,8 @@ rdf.version=1
 
 ~sysinclude=arm_default.rdf
 ~sysinclude=arm_status.rdf
-# ========== Register definition for SYS peripheral ========== 
-# ========== Register definition for AIC peripheral ========== 
+# ========== Register definition for SYS peripheral ==========
+# ========== Register definition for AIC peripheral ==========
 AT91C_AIC_IVR.name="AT91C_AIC_IVR"
 AT91C_AIC_IVR.description="IRQ Vector Register"
 AT91C_AIC_IVR.helpkey="IRQ Vector Register"
@@ -201,7 +201,7 @@ AT91C_AIC_SPU.access=memorymapped
 AT91C_AIC_SPU.address=0xFFFFF134
 AT91C_AIC_SPU.width=32
 AT91C_AIC_SPU.byteEndian=little
-# ========== Register definition for PDC_DBGU peripheral ========== 
+# ========== Register definition for PDC_DBGU peripheral ==========
 AT91C_DBGU_TCR.name="AT91C_DBGU_TCR"
 AT91C_DBGU_TCR.description="Transmit Counter Register"
 AT91C_DBGU_TCR.helpkey="Transmit Counter Register"
@@ -276,7 +276,7 @@ AT91C_DBGU_TNCR.access=memorymapped
 AT91C_DBGU_TNCR.address=0xFFFFF31C
 AT91C_DBGU_TNCR.width=32
 AT91C_DBGU_TNCR.byteEndian=little
-# ========== Register definition for DBGU peripheral ========== 
+# ========== Register definition for DBGU peripheral ==========
 AT91C_DBGU_EXID.name="AT91C_DBGU_EXID"
 AT91C_DBGU_EXID.description="Chip ID Extension Register"
 AT91C_DBGU_EXID.helpkey="Chip ID Extension Register"
@@ -378,7 +378,7 @@ AT91C_DBGU_IER.byteEndian=little
 AT91C_DBGU_IER.type=enum
 AT91C_DBGU_IER.enum.0.name=*** Write only ***
 AT91C_DBGU_IER.enum.1.name=Error
-# ========== Register definition for PIOA peripheral ========== 
+# ========== Register definition for PIOA peripheral ==========
 AT91C_PIOA_ODR.name="AT91C_PIOA_ODR"
 AT91C_PIOA_ODR.description="Output Disable Registerr"
 AT91C_PIOA_ODR.helpkey="Output Disable Registerr"
@@ -647,7 +647,7 @@ AT91C_PIOA_PSR.address=0xFFFFF408
 AT91C_PIOA_PSR.width=32
 AT91C_PIOA_PSR.byteEndian=little
 AT91C_PIOA_PSR.permission.write=none
-# ========== Register definition for PIOB peripheral ========== 
+# ========== Register definition for PIOB peripheral ==========
 AT91C_PIOB_OWDR.name="AT91C_PIOB_OWDR"
 AT91C_PIOB_OWDR.description="Output Write Disable Register"
 AT91C_PIOB_OWDR.helpkey="Output Write Disable Register"
@@ -916,7 +916,7 @@ AT91C_PIOB_PER.byteEndian=little
 AT91C_PIOB_PER.type=enum
 AT91C_PIOB_PER.enum.0.name=*** Write only ***
 AT91C_PIOB_PER.enum.1.name=Error
-# ========== Register definition for CKGR peripheral ========== 
+# ========== Register definition for CKGR peripheral ==========
 AT91C_CKGR_MOR.name="AT91C_CKGR_MOR"
 AT91C_CKGR_MOR.description="Main Oscillator Register"
 AT91C_CKGR_MOR.helpkey="Main Oscillator Register"
@@ -939,7 +939,7 @@ AT91C_CKGR_MCFR.address=0xFFFFFC24
 AT91C_CKGR_MCFR.width=32
 AT91C_CKGR_MCFR.byteEndian=little
 AT91C_CKGR_MCFR.permission.write=none
-# ========== Register definition for PMC peripheral ========== 
+# ========== Register definition for PMC peripheral ==========
 AT91C_PMC_IDR.name="AT91C_PMC_IDR"
 AT91C_PMC_IDR.description="Interrupt Disable Register"
 AT91C_PMC_IDR.helpkey="Interrupt Disable Register"
@@ -1068,7 +1068,7 @@ AT91C_PMC_SR.address=0xFFFFFC68
 AT91C_PMC_SR.width=32
 AT91C_PMC_SR.byteEndian=little
 AT91C_PMC_SR.permission.write=none
-# ========== Register definition for RSTC peripheral ========== 
+# ========== Register definition for RSTC peripheral ==========
 AT91C_RSTC_RCR.name="AT91C_RSTC_RCR"
 AT91C_RSTC_RCR.description="Reset Control Register"
 AT91C_RSTC_RCR.helpkey="Reset Control Register"
@@ -1094,7 +1094,7 @@ AT91C_RSTC_RSR.address=0xFFFFFD04
 AT91C_RSTC_RSR.width=32
 AT91C_RSTC_RSR.byteEndian=little
 AT91C_RSTC_RSR.permission.write=none
-# ========== Register definition for RTTC peripheral ========== 
+# ========== Register definition for RTTC peripheral ==========
 AT91C_RTTC_RTSR.name="AT91C_RTTC_RTSR"
 AT91C_RTTC_RTSR.description="Real-time Status Register"
 AT91C_RTTC_RTSR.helpkey="Real-time Status Register"
@@ -1125,7 +1125,7 @@ AT91C_RTTC_RTAR.access=memorymapped
 AT91C_RTTC_RTAR.address=0xFFFFFD24
 AT91C_RTTC_RTAR.width=32
 AT91C_RTTC_RTAR.byteEndian=little
-# ========== Register definition for PITC peripheral ========== 
+# ========== Register definition for PITC peripheral ==========
 AT91C_PITC_PIVR.name="AT91C_PITC_PIVR"
 AT91C_PITC_PIVR.description="Period Interval Value Register"
 AT91C_PITC_PIVR.helpkey="Period Interval Value Register"
@@ -1157,7 +1157,7 @@ AT91C_PITC_PIMR.access=memorymapped
 AT91C_PITC_PIMR.address=0xFFFFFD30
 AT91C_PITC_PIMR.width=32
 AT91C_PITC_PIMR.byteEndian=little
-# ========== Register definition for WDTC peripheral ========== 
+# ========== Register definition for WDTC peripheral ==========
 AT91C_WDTC_WDCR.name="AT91C_WDTC_WDCR"
 AT91C_WDTC_WDCR.description="Watchdog Control Register"
 AT91C_WDTC_WDCR.helpkey="Watchdog Control Register"
@@ -1183,7 +1183,7 @@ AT91C_WDTC_WDMR.access=memorymapped
 AT91C_WDTC_WDMR.address=0xFFFFFD44
 AT91C_WDTC_WDMR.width=32
 AT91C_WDTC_WDMR.byteEndian=little
-# ========== Register definition for VREG peripheral ========== 
+# ========== Register definition for VREG peripheral ==========
 AT91C_VREG_MR.name="AT91C_VREG_MR"
 AT91C_VREG_MR.description="Voltage Regulator Mode Register"
 AT91C_VREG_MR.helpkey="Voltage Regulator Mode Register"
@@ -1191,7 +1191,7 @@ AT91C_VREG_MR.access=memorymapped
 AT91C_VREG_MR.address=0xFFFFFD60
 AT91C_VREG_MR.width=32
 AT91C_VREG_MR.byteEndian=little
-# ========== Register definition for MC peripheral ========== 
+# ========== Register definition for MC peripheral ==========
 AT91C_MC_ASR.name="AT91C_MC_ASR"
 AT91C_MC_ASR.description="MC Abort Status Register"
 AT91C_MC_ASR.helpkey="MC Abort Status Register"
@@ -1243,7 +1243,7 @@ AT91C_MC_FMR.access=memorymapped
 AT91C_MC_FMR.address=0xFFFFFF60
 AT91C_MC_FMR.width=32
 AT91C_MC_FMR.byteEndian=little
-# ========== Register definition for PDC_SPI1 peripheral ========== 
+# ========== Register definition for PDC_SPI1 peripheral ==========
 AT91C_SPI1_PTCR.name="AT91C_SPI1_PTCR"
 AT91C_SPI1_PTCR.description="PDC Transfer Control Register"
 AT91C_SPI1_PTCR.helpkey="PDC Transfer Control Register"
@@ -1318,7 +1318,7 @@ AT91C_SPI1_PTSR.address=0xFFFE4124
 AT91C_SPI1_PTSR.width=32
 AT91C_SPI1_PTSR.byteEndian=little
 AT91C_SPI1_PTSR.permission.write=none
-# ========== Register definition for SPI1 peripheral ========== 
+# ========== Register definition for SPI1 peripheral ==========
 AT91C_SPI1_IMR.name="AT91C_SPI1_IMR"
 AT91C_SPI1_IMR.description="Interrupt Mask Register"
 AT91C_SPI1_IMR.helpkey="Interrupt Mask Register"
@@ -1395,7 +1395,7 @@ AT91C_SPI1_CSR.access=memorymapped
 AT91C_SPI1_CSR.address=0xFFFE4030
 AT91C_SPI1_CSR.width=32
 AT91C_SPI1_CSR.byteEndian=little
-# ========== Register definition for PDC_SPI0 peripheral ========== 
+# ========== Register definition for PDC_SPI0 peripheral ==========
 AT91C_SPI0_PTCR.name="AT91C_SPI0_PTCR"
 AT91C_SPI0_PTCR.description="PDC Transfer Control Register"
 AT91C_SPI0_PTCR.helpkey="PDC Transfer Control Register"
@@ -1470,7 +1470,7 @@ AT91C_SPI0_TNPR.access=memorymapped
 AT91C_SPI0_TNPR.address=0xFFFE0118
 AT91C_SPI0_TNPR.width=32
 AT91C_SPI0_TNPR.byteEndian=little
-# ========== Register definition for SPI0 peripheral ========== 
+# ========== Register definition for SPI0 peripheral ==========
 AT91C_SPI0_IER.name="AT91C_SPI0_IER"
 AT91C_SPI0_IER.description="Interrupt Enable Register"
 AT91C_SPI0_IER.helpkey="Interrupt Enable Register"
@@ -1547,7 +1547,7 @@ AT91C_SPI0_CSR.access=memorymapped
 AT91C_SPI0_CSR.address=0xFFFE0030
 AT91C_SPI0_CSR.width=32
 AT91C_SPI0_CSR.byteEndian=little
-# ========== Register definition for PDC_US1 peripheral ========== 
+# ========== Register definition for PDC_US1 peripheral ==========
 AT91C_US1_RNCR.name="AT91C_US1_RNCR"
 AT91C_US1_RNCR.description="Receive Next Counter Register"
 AT91C_US1_RNCR.helpkey="Receive Next Counter Register"
@@ -1622,7 +1622,7 @@ AT91C_US1_TPR.access=memorymapped
 AT91C_US1_TPR.address=0xFFFC4108
 AT91C_US1_TPR.width=32
 AT91C_US1_TPR.byteEndian=little
-# ========== Register definition for US1 peripheral ========== 
+# ========== Register definition for US1 peripheral ==========
 AT91C_US1_IF.name="AT91C_US1_IF"
 AT91C_US1_IF.description="IRDA_FILTER Register"
 AT91C_US1_IF.helpkey="IRDA_FILTER Register"
@@ -1737,7 +1737,7 @@ AT91C_US1_MR.access=memorymapped
 AT91C_US1_MR.address=0xFFFC4004
 AT91C_US1_MR.width=32
 AT91C_US1_MR.byteEndian=little
-# ========== Register definition for PDC_US0 peripheral ========== 
+# ========== Register definition for PDC_US0 peripheral ==========
 AT91C_US0_TNPR.name="AT91C_US0_TNPR"
 AT91C_US0_TNPR.description="Transmit Next Pointer Register"
 AT91C_US0_TNPR.helpkey="Transmit Next Pointer Register"
@@ -1812,7 +1812,7 @@ AT91C_US0_RNCR.access=memorymapped
 AT91C_US0_RNCR.address=0xFFFC0114
 AT91C_US0_RNCR.width=32
 AT91C_US0_RNCR.byteEndian=little
-# ========== Register definition for US0 peripheral ========== 
+# ========== Register definition for US0 peripheral ==========
 AT91C_US0_BRGR.name="AT91C_US0_BRGR"
 AT91C_US0_BRGR.description="Baud Rate Generator Register"
 AT91C_US0_BRGR.helpkey="Baud Rate Generator Register"
@@ -1927,7 +1927,7 @@ AT91C_US0_IER.byteEndian=little
 AT91C_US0_IER.type=enum
 AT91C_US0_IER.enum.0.name=*** Write only ***
 AT91C_US0_IER.enum.1.name=Error
-# ========== Register definition for PDC_SSC peripheral ========== 
+# ========== Register definition for PDC_SSC peripheral ==========
 AT91C_SSC_TNCR.name="AT91C_SSC_TNCR"
 AT91C_SSC_TNCR.description="Transmit Next Counter Register"
 AT91C_SSC_TNCR.helpkey="Transmit Next Counter Register"
@@ -2002,7 +2002,7 @@ AT91C_SSC_PTSR.address=0xFFFD4124
 AT91C_SSC_PTSR.width=32
 AT91C_SSC_PTSR.byteEndian=little
 AT91C_SSC_PTSR.permission.write=none
-# ========== Register definition for SSC peripheral ========== 
+# ========== Register definition for SSC peripheral ==========
 AT91C_SSC_RHR.name="AT91C_SSC_RHR"
 AT91C_SSC_RHR.description="Receive Holding Register"
 AT91C_SSC_RHR.helpkey="Receive Holding Register"
@@ -2117,7 +2117,7 @@ AT91C_SSC_RFMR.access=memorymapped
 AT91C_SSC_RFMR.address=0xFFFD4014
 AT91C_SSC_RFMR.width=32
 AT91C_SSC_RFMR.byteEndian=little
-# ========== Register definition for TWI peripheral ========== 
+# ========== Register definition for TWI peripheral ==========
 AT91C_TWI_IER.name="AT91C_TWI_IER"
 AT91C_TWI_IER.description="Interrupt Enable Register"
 AT91C_TWI_IER.helpkey="Interrupt Enable Register"
@@ -2203,7 +2203,7 @@ AT91C_TWI_RHR.address=0xFFFB8030
 AT91C_TWI_RHR.width=32
 AT91C_TWI_RHR.byteEndian=little
 AT91C_TWI_RHR.permission.write=none
-# ========== Register definition for PWMC_CH3 peripheral ========== 
+# ========== Register definition for PWMC_CH3 peripheral ==========
 AT91C_PWMC_CH3_CUPDR.name="AT91C_PWMC_CH3_CUPDR"
 AT91C_PWMC_CH3_CUPDR.description="Channel Update Register"
 AT91C_PWMC_CH3_CUPDR.helpkey="Channel Update Register"
@@ -2253,7 +2253,7 @@ AT91C_PWMC_CH3_CMR.access=memorymapped
 AT91C_PWMC_CH3_CMR.address=0xFFFCC260
 AT91C_PWMC_CH3_CMR.width=32
 AT91C_PWMC_CH3_CMR.byteEndian=little
-# ========== Register definition for PWMC_CH2 peripheral ========== 
+# ========== Register definition for PWMC_CH2 peripheral ==========
 AT91C_PWMC_CH2_Reserved.name="AT91C_PWMC_CH2_Reserved"
 AT91C_PWMC_CH2_Reserved.description="Reserved"
 AT91C_PWMC_CH2_Reserved.helpkey="Reserved"
@@ -2303,7 +2303,7 @@ AT91C_PWMC_CH2_CDTYR.access=memorymapped
 AT91C_PWMC_CH2_CDTYR.address=0xFFFCC244
 AT91C_PWMC_CH2_CDTYR.width=32
 AT91C_PWMC_CH2_CDTYR.byteEndian=little
-# ========== Register definition for PWMC_CH1 peripheral ========== 
+# ========== Register definition for PWMC_CH1 peripheral ==========
 AT91C_PWMC_CH1_Reserved.name="AT91C_PWMC_CH1_Reserved"
 AT91C_PWMC_CH1_Reserved.description="Reserved"
 AT91C_PWMC_CH1_Reserved.helpkey="Reserved"
@@ -2353,7 +2353,7 @@ AT91C_PWMC_CH1_CMR.access=memorymapped
 AT91C_PWMC_CH1_CMR.address=0xFFFCC220
 AT91C_PWMC_CH1_CMR.width=32
 AT91C_PWMC_CH1_CMR.byteEndian=little
-# ========== Register definition for PWMC_CH0 peripheral ========== 
+# ========== Register definition for PWMC_CH0 peripheral ==========
 AT91C_PWMC_CH0_Reserved.name="AT91C_PWMC_CH0_Reserved"
 AT91C_PWMC_CH0_Reserved.description="Reserved"
 AT91C_PWMC_CH0_Reserved.helpkey="Reserved"
@@ -2403,7 +2403,7 @@ AT91C_PWMC_CH0_CCNTR.address=0xFFFCC20C
 AT91C_PWMC_CH0_CCNTR.width=32
 AT91C_PWMC_CH0_CCNTR.byteEndian=little
 AT91C_PWMC_CH0_CCNTR.permission.write=none
-# ========== Register definition for PWMC peripheral ========== 
+# ========== Register definition for PWMC peripheral ==========
 AT91C_PWMC_IDR.name="AT91C_PWMC_IDR"
 AT91C_PWMC_IDR.description="PWMC Interrupt Disable Register"
 AT91C_PWMC_IDR.helpkey="PWMC Interrupt Disable Register"
@@ -2483,7 +2483,7 @@ AT91C_PWMC_ENA.byteEndian=little
 AT91C_PWMC_ENA.type=enum
 AT91C_PWMC_ENA.enum.0.name=*** Write only ***
 AT91C_PWMC_ENA.enum.1.name=Error
-# ========== Register definition for UDP peripheral ========== 
+# ========== Register definition for UDP peripheral ==========
 AT91C_UDP_IMR.name="AT91C_UDP_IMR"
 AT91C_UDP_IMR.description="Interrupt Mask Register"
 AT91C_UDP_IMR.helpkey="Interrupt Mask Register"
@@ -2579,7 +2579,7 @@ AT91C_UDP_IER.byteEndian=little
 AT91C_UDP_IER.type=enum
 AT91C_UDP_IER.enum.0.name=*** Write only ***
 AT91C_UDP_IER.enum.1.name=Error
-# ========== Register definition for TC0 peripheral ========== 
+# ========== Register definition for TC0 peripheral ==========
 AT91C_TC0_SR.name="AT91C_TC0_SR"
 AT91C_TC0_SR.description="Status Register"
 AT91C_TC0_SR.helpkey="Status Register"
@@ -2661,7 +2661,7 @@ AT91C_TC0_IMR.address=0xFFFA002C
 AT91C_TC0_IMR.width=32
 AT91C_TC0_IMR.byteEndian=little
 AT91C_TC0_IMR.permission.write=none
-# ========== Register definition for TC1 peripheral ========== 
+# ========== Register definition for TC1 peripheral ==========
 AT91C_TC1_RB.name="AT91C_TC1_RB"
 AT91C_TC1_RB.description="Register B"
 AT91C_TC1_RB.helpkey="Register B"
@@ -2743,7 +2743,7 @@ AT91C_TC1_CV.access=memorymapped
 AT91C_TC1_CV.address=0xFFFA0050
 AT91C_TC1_CV.width=32
 AT91C_TC1_CV.byteEndian=little
-# ========== Register definition for TC2 peripheral ========== 
+# ========== Register definition for TC2 peripheral ==========
 AT91C_TC2_CMR.name="AT91C_TC2_CMR"
 AT91C_TC2_CMR.description="Channel Mode Register (Capture Mode / Waveform Mode)"
 AT91C_TC2_CMR.helpkey="Channel Mode Register (Capture Mode / Waveform Mode)"
@@ -2825,7 +2825,7 @@ AT91C_TC2_SR.address=0xFFFA00A0
 AT91C_TC2_SR.width=32
 AT91C_TC2_SR.byteEndian=little
 AT91C_TC2_SR.permission.write=none
-# ========== Register definition for TCB peripheral ========== 
+# ========== Register definition for TCB peripheral ==========
 AT91C_TCB_BMR.name="AT91C_TCB_BMR"
 AT91C_TCB_BMR.description="TC Block Mode Register"
 AT91C_TCB_BMR.helpkey="TC Block Mode Register"
@@ -2843,7 +2843,7 @@ AT91C_TCB_BCR.byteEndian=little
 AT91C_TCB_BCR.type=enum
 AT91C_TCB_BCR.enum.0.name=*** Write only ***
 AT91C_TCB_BCR.enum.1.name=Error
-# ========== Register definition for CAN_MB0 peripheral ========== 
+# ========== Register definition for CAN_MB0 peripheral ==========
 AT91C_CAN_MB0_MDL.name="AT91C_CAN_MB0_MDL"
 AT91C_CAN_MB0_MDL.description="MailBox Data Low Register"
 AT91C_CAN_MB0_MDL.helpkey="MailBox Data Low Register"
@@ -2905,7 +2905,7 @@ AT91C_CAN_MB0_MMR.access=memorymapped
 AT91C_CAN_MB0_MMR.address=0xFFFD0200
 AT91C_CAN_MB0_MMR.width=32
 AT91C_CAN_MB0_MMR.byteEndian=little
-# ========== Register definition for CAN_MB1 peripheral ========== 
+# ========== Register definition for CAN_MB1 peripheral ==========
 AT91C_CAN_MB1_MDL.name="AT91C_CAN_MB1_MDL"
 AT91C_CAN_MB1_MDL.description="MailBox Data Low Register"
 AT91C_CAN_MB1_MDL.helpkey="MailBox Data Low Register"
@@ -2967,7 +2967,7 @@ AT91C_CAN_MB1_MFID.address=0xFFFD022C
 AT91C_CAN_MB1_MFID.width=32
 AT91C_CAN_MB1_MFID.byteEndian=little
 AT91C_CAN_MB1_MFID.permission.write=none
-# ========== Register definition for CAN_MB2 peripheral ========== 
+# ========== Register definition for CAN_MB2 peripheral ==========
 AT91C_CAN_MB2_MCR.name="AT91C_CAN_MB2_MCR"
 AT91C_CAN_MB2_MCR.description="MailBox Control Register"
 AT91C_CAN_MB2_MCR.helpkey="MailBox Control Register"
@@ -3029,7 +3029,7 @@ AT91C_CAN_MB2_MSR.address=0xFFFD0250
 AT91C_CAN_MB2_MSR.width=32
 AT91C_CAN_MB2_MSR.byteEndian=little
 AT91C_CAN_MB2_MSR.permission.write=none
-# ========== Register definition for CAN_MB3 peripheral ========== 
+# ========== Register definition for CAN_MB3 peripheral ==========
 AT91C_CAN_MB3_MFID.name="AT91C_CAN_MB3_MFID"
 AT91C_CAN_MB3_MFID.description="MailBox Family ID Register"
 AT91C_CAN_MB3_MFID.helpkey="MailBox Family ID Register"
@@ -3091,7 +3091,7 @@ AT91C_CAN_MB3_MDH.access=memorymapped
 AT91C_CAN_MB3_MDH.address=0xFFFD0278
 AT91C_CAN_MB3_MDH.width=32
 AT91C_CAN_MB3_MDH.byteEndian=little
-# ========== Register definition for CAN_MB4 peripheral ========== 
+# ========== Register definition for CAN_MB4 peripheral ==========
 AT91C_CAN_MB4_MID.name="AT91C_CAN_MB4_MID"
 AT91C_CAN_MB4_MID.description="MailBox ID Register"
 AT91C_CAN_MB4_MID.helpkey="MailBox ID Register"
@@ -3153,7 +3153,7 @@ AT91C_CAN_MB4_MAM.access=memorymapped
 AT91C_CAN_MB4_MAM.address=0xFFFD0284
 AT91C_CAN_MB4_MAM.width=32
 AT91C_CAN_MB4_MAM.byteEndian=little
-# ========== Register definition for CAN_MB5 peripheral ========== 
+# ========== Register definition for CAN_MB5 peripheral ==========
 AT91C_CAN_MB5_MSR.name="AT91C_CAN_MB5_MSR"
 AT91C_CAN_MB5_MSR.description="MailBox Status Register"
 AT91C_CAN_MB5_MSR.helpkey="MailBox Status Register"
@@ -3215,7 +3215,7 @@ AT91C_CAN_MB5_MAM.access=memorymapped
 AT91C_CAN_MB5_MAM.address=0xFFFD02A4
 AT91C_CAN_MB5_MAM.width=32
 AT91C_CAN_MB5_MAM.byteEndian=little
-# ========== Register definition for CAN_MB6 peripheral ========== 
+# ========== Register definition for CAN_MB6 peripheral ==========
 AT91C_CAN_MB6_MFID.name="AT91C_CAN_MB6_MFID"
 AT91C_CAN_MB6_MFID.description="MailBox Family ID Register"
 AT91C_CAN_MB6_MFID.helpkey="MailBox Family ID Register"
@@ -3277,7 +3277,7 @@ AT91C_CAN_MB6_MMR.access=memorymapped
 AT91C_CAN_MB6_MMR.address=0xFFFD02C0
 AT91C_CAN_MB6_MMR.width=32
 AT91C_CAN_MB6_MMR.byteEndian=little
-# ========== Register definition for CAN_MB7 peripheral ========== 
+# ========== Register definition for CAN_MB7 peripheral ==========
 AT91C_CAN_MB7_MCR.name="AT91C_CAN_MB7_MCR"
 AT91C_CAN_MB7_MCR.description="MailBox Control Register"
 AT91C_CAN_MB7_MCR.helpkey="MailBox Control Register"
@@ -3339,7 +3339,7 @@ AT91C_CAN_MB7_MSR.address=0xFFFD02F0
 AT91C_CAN_MB7_MSR.width=32
 AT91C_CAN_MB7_MSR.byteEndian=little
 AT91C_CAN_MB7_MSR.permission.write=none
-# ========== Register definition for CAN peripheral ========== 
+# ========== Register definition for CAN peripheral ==========
 AT91C_CAN_TCR.name="AT91C_CAN_TCR"
 AT91C_CAN_TCR.description="Transfer Command Register"
 AT91C_CAN_TCR.helpkey="Transfer Command Register"
@@ -3442,7 +3442,7 @@ AT91C_CAN_VR.address=0xFFFD00FC
 AT91C_CAN_VR.width=32
 AT91C_CAN_VR.byteEndian=little
 AT91C_CAN_VR.permission.write=none
-# ========== Register definition for EMAC peripheral ========== 
+# ========== Register definition for EMAC peripheral ==========
 AT91C_EMAC_ISR.name="AT91C_EMAC_ISR"
 AT91C_EMAC_ISR.description="Interrupt Status Register"
 AT91C_EMAC_ISR.helpkey="Interrupt Status Register"
@@ -3795,7 +3795,7 @@ AT91C_EMAC_STE.access=memorymapped
 AT91C_EMAC_STE.address=0xFFFDC084
 AT91C_EMAC_STE.width=32
 AT91C_EMAC_STE.byteEndian=little
-# ========== Register definition for PDC_ADC peripheral ========== 
+# ========== Register definition for PDC_ADC peripheral ==========
 AT91C_ADC_PTSR.name="AT91C_ADC_PTSR"
 AT91C_ADC_PTSR.description="PDC Transfer Status Register"
 AT91C_ADC_PTSR.helpkey="PDC Transfer Status Register"
@@ -3870,7 +3870,7 @@ AT91C_ADC_RCR.access=memorymapped
 AT91C_ADC_RCR.address=0xFFFD8104
 AT91C_ADC_RCR.width=32
 AT91C_ADC_RCR.byteEndian=little
-# ========== Register definition for ADC peripheral ========== 
+# ========== Register definition for ADC peripheral ==========
 AT91C_ADC_CDR2.name="AT91C_ADC_CDR2"
 AT91C_ADC_CDR2.description="ADC Channel Data Register 2"
 AT91C_ADC_CDR2.helpkey="ADC Channel Data Register 2"
@@ -4024,10 +4024,10 @@ AT91C_ADC_IMR.address=0xFFFD802C
 AT91C_ADC_IMR.width=32
 AT91C_ADC_IMR.byteEndian=little
 AT91C_ADC_IMR.permission.write=none
-# ========== Group definition for SYS peripheral ========== 
+# ========== Group definition for SYS peripheral ==========
 group.SYS.description="ATMEL SYS Registers"
 group.SYS.helpkey="ATMEL SYS Registers"
-# ========== Group definition for AIC peripheral ========== 
+# ========== Group definition for AIC peripheral ==========
 group.AIC.description="ATMEL AIC Registers"
 group.AIC.helpkey="ATMEL AIC Registers"
 group.AIC.register.0=AT91C_AIC_IVR
@@ -4048,7 +4048,7 @@ group.AIC.register.14=AT91C_AIC_FFDR
 group.AIC.register.15=AT91C_AIC_CISR
 group.AIC.register.16=AT91C_AIC_IDCR
 group.AIC.register.17=AT91C_AIC_SPU
-# ========== Group definition for PDC_DBGU peripheral ========== 
+# ========== Group definition for PDC_DBGU peripheral ==========
 group.PDC_DBGU.description="ATMEL PDC_DBGU Registers"
 group.PDC_DBGU.helpkey="ATMEL PDC_DBGU Registers"
 group.PDC_DBGU.register.0=AT91C_DBGU_TCR
@@ -4061,7 +4061,7 @@ group.PDC_DBGU.register.6=AT91C_DBGU_RNCR
 group.PDC_DBGU.register.7=AT91C_DBGU_PTCR
 group.PDC_DBGU.register.8=AT91C_DBGU_PTSR
 group.PDC_DBGU.register.9=AT91C_DBGU_TNCR
-# ========== Group definition for DBGU peripheral ========== 
+# ========== Group definition for DBGU peripheral ==========
 group.DBGU.description="ATMEL DBGU Registers"
 group.DBGU.helpkey="ATMEL DBGU Registers"
 group.DBGU.register.0=AT91C_DBGU_EXID
@@ -4076,7 +4076,7 @@ group.DBGU.register.8=AT91C_DBGU_FNTR
 group.DBGU.register.9=AT91C_DBGU_THR
 group.DBGU.register.10=AT91C_DBGU_RHR
 group.DBGU.register.11=AT91C_DBGU_IER
-# ========== Group definition for PIOA peripheral ========== 
+# ========== Group definition for PIOA peripheral ==========
 group.PIOA.description="ATMEL PIOA Registers"
 group.PIOA.helpkey="ATMEL PIOA Registers"
 group.PIOA.register.0=AT91C_PIOA_ODR
@@ -4108,7 +4108,7 @@ group.PIOA.register.25=AT91C_PIOA_PDR
 group.PIOA.register.26=AT91C_PIOA_IFSR
 group.PIOA.register.27=AT91C_PIOA_OER
 group.PIOA.register.28=AT91C_PIOA_PSR
-# ========== Group definition for PIOB peripheral ========== 
+# ========== Group definition for PIOB peripheral ==========
 group.PIOB.description="ATMEL PIOB Registers"
 group.PIOB.helpkey="ATMEL PIOB Registers"
 group.PIOB.register.0=AT91C_PIOB_OWDR
@@ -4140,13 +4140,13 @@ group.PIOB.register.25=AT91C_PIOB_BSR
 group.PIOB.register.26=AT91C_PIOB_MDDR
 group.PIOB.register.27=AT91C_PIOB_OER
 group.PIOB.register.28=AT91C_PIOB_PER
-# ========== Group definition for CKGR peripheral ========== 
+# ========== Group definition for CKGR peripheral ==========
 group.CKGR.description="ATMEL CKGR Registers"
 group.CKGR.helpkey="ATMEL CKGR Registers"
 group.CKGR.register.0=AT91C_CKGR_MOR
 group.CKGR.register.1=AT91C_CKGR_PLLR
 group.CKGR.register.2=AT91C_CKGR_MCFR
-# ========== Group definition for PMC peripheral ========== 
+# ========== Group definition for PMC peripheral ==========
 group.PMC.description="ATMEL PMC Registers"
 group.PMC.helpkey="ATMEL PMC Registers"
 group.PMC.register.0=AT91C_PMC_IDR
@@ -4164,37 +4164,37 @@ group.PMC.register.11=AT91C_PMC_SCER
 group.PMC.register.12=AT91C_PMC_IMR
 group.PMC.register.13=AT91C_PMC_IER
 group.PMC.register.14=AT91C_PMC_SR
-# ========== Group definition for RSTC peripheral ========== 
+# ========== Group definition for RSTC peripheral ==========
 group.RSTC.description="ATMEL RSTC Registers"
 group.RSTC.helpkey="ATMEL RSTC Registers"
 group.RSTC.register.0=AT91C_RSTC_RCR
 group.RSTC.register.1=AT91C_RSTC_RMR
 group.RSTC.register.2=AT91C_RSTC_RSR
-# ========== Group definition for RTTC peripheral ========== 
+# ========== Group definition for RTTC peripheral ==========
 group.RTTC.description="ATMEL RTTC Registers"
 group.RTTC.helpkey="ATMEL RTTC Registers"
 group.RTTC.register.0=AT91C_RTTC_RTSR
 group.RTTC.register.1=AT91C_RTTC_RTMR
 group.RTTC.register.2=AT91C_RTTC_RTVR
 group.RTTC.register.3=AT91C_RTTC_RTAR
-# ========== Group definition for PITC peripheral ========== 
+# ========== Group definition for PITC peripheral ==========
 group.PITC.description="ATMEL PITC Registers"
 group.PITC.helpkey="ATMEL PITC Registers"
 group.PITC.register.0=AT91C_PITC_PIVR
 group.PITC.register.1=AT91C_PITC_PISR
 group.PITC.register.2=AT91C_PITC_PIIR
 group.PITC.register.3=AT91C_PITC_PIMR
-# ========== Group definition for WDTC peripheral ========== 
+# ========== Group definition for WDTC peripheral ==========
 group.WDTC.description="ATMEL WDTC Registers"
 group.WDTC.helpkey="ATMEL WDTC Registers"
 group.WDTC.register.0=AT91C_WDTC_WDCR
 group.WDTC.register.1=AT91C_WDTC_WDSR
 group.WDTC.register.2=AT91C_WDTC_WDMR
-# ========== Group definition for VREG peripheral ========== 
+# ========== Group definition for VREG peripheral ==========
 group.VREG.description="ATMEL VREG Registers"
 group.VREG.helpkey="ATMEL VREG Registers"
 group.VREG.register.0=AT91C_VREG_MR
-# ========== Group definition for MC peripheral ========== 
+# ========== Group definition for MC peripheral ==========
 group.MC.description="ATMEL MC Registers"
 group.MC.helpkey="ATMEL MC Registers"
 group.MC.register.0=AT91C_MC_ASR
@@ -4203,7 +4203,7 @@ group.MC.register.2=AT91C_MC_FCR
 group.MC.register.3=AT91C_MC_AASR
 group.MC.register.4=AT91C_MC_FSR
 group.MC.register.5=AT91C_MC_FMR
-# ========== Group definition for PDC_SPI1 peripheral ========== 
+# ========== Group definition for PDC_SPI1 peripheral ==========
 group.PDC_SPI1.description="ATMEL PDC_SPI1 Registers"
 group.PDC_SPI1.helpkey="ATMEL PDC_SPI1 Registers"
 group.PDC_SPI1.register.0=AT91C_SPI1_PTCR
@@ -4216,7 +4216,7 @@ group.PDC_SPI1.register.6=AT91C_SPI1_RCR
 group.PDC_SPI1.register.7=AT91C_SPI1_RNPR
 group.PDC_SPI1.register.8=AT91C_SPI1_RNCR
 group.PDC_SPI1.register.9=AT91C_SPI1_PTSR
-# ========== Group definition for SPI1 peripheral ========== 
+# ========== Group definition for SPI1 peripheral ==========
 group.SPI1.description="ATMEL SPI1 Registers"
 group.SPI1.helpkey="ATMEL SPI1 Registers"
 group.SPI1.register.0=AT91C_SPI1_IMR
@@ -4228,7 +4228,7 @@ group.SPI1.register.5=AT91C_SPI1_SR
 group.SPI1.register.6=AT91C_SPI1_TDR
 group.SPI1.register.7=AT91C_SPI1_CR
 group.SPI1.register.8=AT91C_SPI1_CSR
-# ========== Group definition for PDC_SPI0 peripheral ========== 
+# ========== Group definition for PDC_SPI0 peripheral ==========
 group.PDC_SPI0.description="ATMEL PDC_SPI0 Registers"
 group.PDC_SPI0.helpkey="ATMEL PDC_SPI0 Registers"
 group.PDC_SPI0.register.0=AT91C_SPI0_PTCR
@@ -4241,7 +4241,7 @@ group.PDC_SPI0.register.6=AT91C_SPI0_RPR
 group.PDC_SPI0.register.7=AT91C_SPI0_TNCR
 group.PDC_SPI0.register.8=AT91C_SPI0_RNCR
 group.PDC_SPI0.register.9=AT91C_SPI0_TNPR
-# ========== Group definition for SPI0 peripheral ========== 
+# ========== Group definition for SPI0 peripheral ==========
 group.SPI0.description="ATMEL SPI0 Registers"
 group.SPI0.helpkey="ATMEL SPI0 Registers"
 group.SPI0.register.0=AT91C_SPI0_IER
@@ -4253,7 +4253,7 @@ group.SPI0.register.5=AT91C_SPI0_IMR
 group.SPI0.register.6=AT91C_SPI0_TDR
 group.SPI0.register.7=AT91C_SPI0_RDR
 group.SPI0.register.8=AT91C_SPI0_CSR
-# ========== Group definition for PDC_US1 peripheral ========== 
+# ========== Group definition for PDC_US1 peripheral ==========
 group.PDC_US1.description="ATMEL PDC_US1 Registers"
 group.PDC_US1.helpkey="ATMEL PDC_US1 Registers"
 group.PDC_US1.register.0=AT91C_US1_RNCR
@@ -4266,7 +4266,7 @@ group.PDC_US1.register.6=AT91C_US1_RNPR
 group.PDC_US1.register.7=AT91C_US1_RPR
 group.PDC_US1.register.8=AT91C_US1_TNCR
 group.PDC_US1.register.9=AT91C_US1_TPR
-# ========== Group definition for US1 peripheral ========== 
+# ========== Group definition for US1 peripheral ==========
 group.US1.description="ATMEL US1 Registers"
 group.US1.helpkey="ATMEL US1 Registers"
 group.US1.register.0=AT91C_US1_IF
@@ -4283,7 +4283,7 @@ group.US1.register.10=AT91C_US1_IMR
 group.US1.register.11=AT91C_US1_FIDI
 group.US1.register.12=AT91C_US1_CR
 group.US1.register.13=AT91C_US1_MR
-# ========== Group definition for PDC_US0 peripheral ========== 
+# ========== Group definition for PDC_US0 peripheral ==========
 group.PDC_US0.description="ATMEL PDC_US0 Registers"
 group.PDC_US0.helpkey="ATMEL PDC_US0 Registers"
 group.PDC_US0.register.0=AT91C_US0_TNPR
@@ -4296,7 +4296,7 @@ group.PDC_US0.register.6=AT91C_US0_TPR
 group.PDC_US0.register.7=AT91C_US0_RCR
 group.PDC_US0.register.8=AT91C_US0_RPR
 group.PDC_US0.register.9=AT91C_US0_RNCR
-# ========== Group definition for US0 peripheral ========== 
+# ========== Group definition for US0 peripheral ==========
 group.US0.description="ATMEL US0 Registers"
 group.US0.helpkey="ATMEL US0 Registers"
 group.US0.register.0=AT91C_US0_BRGR
@@ -4313,7 +4313,7 @@ group.US0.register.10=AT91C_US0_IDR
 group.US0.register.11=AT91C_US0_THR
 group.US0.register.12=AT91C_US0_IF
 group.US0.register.13=AT91C_US0_IER
-# ========== Group definition for PDC_SSC peripheral ========== 
+# ========== Group definition for PDC_SSC peripheral ==========
 group.PDC_SSC.description="ATMEL PDC_SSC Registers"
 group.PDC_SSC.helpkey="ATMEL PDC_SSC Registers"
 group.PDC_SSC.register.0=AT91C_SSC_TNCR
@@ -4326,7 +4326,7 @@ group.PDC_SSC.register.6=AT91C_SSC_RCR
 group.PDC_SSC.register.7=AT91C_SSC_RNPR
 group.PDC_SSC.register.8=AT91C_SSC_TNPR
 group.PDC_SSC.register.9=AT91C_SSC_PTSR
-# ========== Group definition for SSC peripheral ========== 
+# ========== Group definition for SSC peripheral ==========
 group.SSC.description="ATMEL SSC Registers"
 group.SSC.helpkey="ATMEL SSC Registers"
 group.SSC.register.0=AT91C_SSC_RHR
@@ -4343,7 +4343,7 @@ group.SSC.register.10=AT91C_SSC_TCMR
 group.SSC.register.11=AT91C_SSC_CR
 group.SSC.register.12=AT91C_SSC_IMR
 group.SSC.register.13=AT91C_SSC_RFMR
-# ========== Group definition for TWI peripheral ========== 
+# ========== Group definition for TWI peripheral ==========
 group.TWI.description="ATMEL TWI Registers"
 group.TWI.helpkey="ATMEL TWI Registers"
 group.TWI.register.0=AT91C_TWI_IER
@@ -4356,7 +4356,7 @@ group.TWI.register.6=AT91C_TWI_IADR
 group.TWI.register.7=AT91C_TWI_MMR
 group.TWI.register.8=AT91C_TWI_CWGR
 group.TWI.register.9=AT91C_TWI_RHR
-# ========== Group definition for PWMC_CH3 peripheral ========== 
+# ========== Group definition for PWMC_CH3 peripheral ==========
 group.PWMC_CH3.description="ATMEL PWMC_CH3 Registers"
 group.PWMC_CH3.helpkey="ATMEL PWMC_CH3 Registers"
 group.PWMC_CH3.register.0=AT91C_PWMC_CH3_CUPDR
@@ -4365,7 +4365,7 @@ group.PWMC_CH3.register.2=AT91C_PWMC_CH3_CPRDR
 group.PWMC_CH3.register.3=AT91C_PWMC_CH3_CDTYR
 group.PWMC_CH3.register.4=AT91C_PWMC_CH3_CCNTR
 group.PWMC_CH3.register.5=AT91C_PWMC_CH3_CMR
-# ========== Group definition for PWMC_CH2 peripheral ========== 
+# ========== Group definition for PWMC_CH2 peripheral ==========
 group.PWMC_CH2.description="ATMEL PWMC_CH2 Registers"
 group.PWMC_CH2.helpkey="ATMEL PWMC_CH2 Registers"
 group.PWMC_CH2.register.0=AT91C_PWMC_CH2_Reserved
@@ -4374,7 +4374,7 @@ group.PWMC_CH2.register.2=AT91C_PWMC_CH2_CCNTR
 group.PWMC_CH2.register.3=AT91C_PWMC_CH2_CPRDR
 group.PWMC_CH2.register.4=AT91C_PWMC_CH2_CUPDR
 group.PWMC_CH2.register.5=AT91C_PWMC_CH2_CDTYR
-# ========== Group definition for PWMC_CH1 peripheral ========== 
+# ========== Group definition for PWMC_CH1 peripheral ==========
 group.PWMC_CH1.description="ATMEL PWMC_CH1 Registers"
 group.PWMC_CH1.helpkey="ATMEL PWMC_CH1 Registers"
 group.PWMC_CH1.register.0=AT91C_PWMC_CH1_Reserved
@@ -4383,7 +4383,7 @@ group.PWMC_CH1.register.2=AT91C_PWMC_CH1_CPRDR
 group.PWMC_CH1.register.3=AT91C_PWMC_CH1_CCNTR
 group.PWMC_CH1.register.4=AT91C_PWMC_CH1_CDTYR
 group.PWMC_CH1.register.5=AT91C_PWMC_CH1_CMR
-# ========== Group definition for PWMC_CH0 peripheral ========== 
+# ========== Group definition for PWMC_CH0 peripheral ==========
 group.PWMC_CH0.description="ATMEL PWMC_CH0 Registers"
 group.PWMC_CH0.helpkey="ATMEL PWMC_CH0 Registers"
 group.PWMC_CH0.register.0=AT91C_PWMC_CH0_Reserved
@@ -4392,7 +4392,7 @@ group.PWMC_CH0.register.2=AT91C_PWMC_CH0_CDTYR
 group.PWMC_CH0.register.3=AT91C_PWMC_CH0_CMR
 group.PWMC_CH0.register.4=AT91C_PWMC_CH0_CUPDR
 group.PWMC_CH0.register.5=AT91C_PWMC_CH0_CCNTR
-# ========== Group definition for PWMC peripheral ========== 
+# ========== Group definition for PWMC peripheral ==========
 group.PWMC.description="ATMEL PWMC Registers"
 group.PWMC.helpkey="ATMEL PWMC Registers"
 group.PWMC.register.0=AT91C_PWMC_IDR
@@ -4404,7 +4404,7 @@ group.PWMC.register.5=AT91C_PWMC_SR
 group.PWMC.register.6=AT91C_PWMC_IMR
 group.PWMC.register.7=AT91C_PWMC_MR
 group.PWMC.register.8=AT91C_PWMC_ENA
-# ========== Group definition for UDP peripheral ========== 
+# ========== Group definition for UDP peripheral ==========
 group.UDP.description="ATMEL UDP Registers"
 group.UDP.helpkey="ATMEL UDP Registers"
 group.UDP.register.0=AT91C_UDP_IMR
@@ -4419,7 +4419,7 @@ group.UDP.register.8=AT91C_UDP_RSTEP
 group.UDP.register.9=AT91C_UDP_TXVC
 group.UDP.register.10=AT91C_UDP_GLBSTATE
 group.UDP.register.11=AT91C_UDP_IER
-# ========== Group definition for TC0 peripheral ========== 
+# ========== Group definition for TC0 peripheral ==========
 group.TC0.description="ATMEL TC0 Registers"
 group.TC0.helpkey="ATMEL TC0 Registers"
 group.TC0.register.0=AT91C_TC0_SR
@@ -4432,7 +4432,7 @@ group.TC0.register.6=AT91C_TC0_RA
 group.TC0.register.7=AT91C_TC0_IDR
 group.TC0.register.8=AT91C_TC0_CV
 group.TC0.register.9=AT91C_TC0_IMR
-# ========== Group definition for TC1 peripheral ========== 
+# ========== Group definition for TC1 peripheral ==========
 group.TC1.description="ATMEL TC1 Registers"
 group.TC1.helpkey="ATMEL TC1 Registers"
 group.TC1.register.0=AT91C_TC1_RB
@@ -4445,7 +4445,7 @@ group.TC1.register.6=AT91C_TC1_RA
 group.TC1.register.7=AT91C_TC1_RC
 group.TC1.register.8=AT91C_TC1_IMR
 group.TC1.register.9=AT91C_TC1_CV
-# ========== Group definition for TC2 peripheral ========== 
+# ========== Group definition for TC2 peripheral ==========
 group.TC2.description="ATMEL TC2 Registers"
 group.TC2.helpkey="ATMEL TC2 Registers"
 group.TC2.register.0=AT91C_TC2_CMR
@@ -4458,12 +4458,12 @@ group.TC2.register.6=AT91C_TC2_IMR
 group.TC2.register.7=AT91C_TC2_RC
 group.TC2.register.8=AT91C_TC2_IER
 group.TC2.register.9=AT91C_TC2_SR
-# ========== Group definition for TCB peripheral ========== 
+# ========== Group definition for TCB peripheral ==========
 group.TCB.description="ATMEL TCB Registers"
 group.TCB.helpkey="ATMEL TCB Registers"
 group.TCB.register.0=AT91C_TCB_BMR
 group.TCB.register.1=AT91C_TCB_BCR
-# ========== Group definition for CAN_MB0 peripheral ========== 
+# ========== Group definition for CAN_MB0 peripheral ==========
 group.CAN_MB0.description="ATMEL CAN_MB0 Registers"
 group.CAN_MB0.helpkey="ATMEL CAN_MB0 Registers"
 group.CAN_MB0.register.0=AT91C_CAN_MB0_MDL
@@ -4474,7 +4474,7 @@ group.CAN_MB0.register.4=AT91C_CAN_MB0_MSR
 group.CAN_MB0.register.5=AT91C_CAN_MB0_MFID
 group.CAN_MB0.register.6=AT91C_CAN_MB0_MDH
 group.CAN_MB0.register.7=AT91C_CAN_MB0_MMR
-# ========== Group definition for CAN_MB1 peripheral ========== 
+# ========== Group definition for CAN_MB1 peripheral ==========
 group.CAN_MB1.description="ATMEL CAN_MB1 Registers"
 group.CAN_MB1.helpkey="ATMEL CAN_MB1 Registers"
 group.CAN_MB1.register.0=AT91C_CAN_MB1_MDL
@@ -4485,7 +4485,7 @@ group.CAN_MB1.register.4=AT91C_CAN_MB1_MAM
 group.CAN_MB1.register.5=AT91C_CAN_MB1_MDH
 group.CAN_MB1.register.6=AT91C_CAN_MB1_MCR
 group.CAN_MB1.register.7=AT91C_CAN_MB1_MFID
-# ========== Group definition for CAN_MB2 peripheral ========== 
+# ========== Group definition for CAN_MB2 peripheral ==========
 group.CAN_MB2.description="ATMEL CAN_MB2 Registers"
 group.CAN_MB2.helpkey="ATMEL CAN_MB2 Registers"
 group.CAN_MB2.register.0=AT91C_CAN_MB2_MCR
@@ -4496,7 +4496,7 @@ group.CAN_MB2.register.4=AT91C_CAN_MB2_MMR
 group.CAN_MB2.register.5=AT91C_CAN_MB2_MAM
 group.CAN_MB2.register.6=AT91C_CAN_MB2_MFID
 group.CAN_MB2.register.7=AT91C_CAN_MB2_MSR
-# ========== Group definition for CAN_MB3 peripheral ========== 
+# ========== Group definition for CAN_MB3 peripheral ==========
 group.CAN_MB3.description="ATMEL CAN_MB3 Registers"
 group.CAN_MB3.helpkey="ATMEL CAN_MB3 Registers"
 group.CAN_MB3.register.0=AT91C_CAN_MB3_MFID
@@ -4507,7 +4507,7 @@ group.CAN_MB3.register.4=AT91C_CAN_MB3_MMR
 group.CAN_MB3.register.5=AT91C_CAN_MB3_MSR
 group.CAN_MB3.register.6=AT91C_CAN_MB3_MDL
 group.CAN_MB3.register.7=AT91C_CAN_MB3_MDH
-# ========== Group definition for CAN_MB4 peripheral ========== 
+# ========== Group definition for CAN_MB4 peripheral ==========
 group.CAN_MB4.description="ATMEL CAN_MB4 Registers"
 group.CAN_MB4.helpkey="ATMEL CAN_MB4 Registers"
 group.CAN_MB4.register.0=AT91C_CAN_MB4_MID
@@ -4518,7 +4518,7 @@ group.CAN_MB4.register.4=AT91C_CAN_MB4_MSR
 group.CAN_MB4.register.5=AT91C_CAN_MB4_MCR
 group.CAN_MB4.register.6=AT91C_CAN_MB4_MDL
 group.CAN_MB4.register.7=AT91C_CAN_MB4_MAM
-# ========== Group definition for CAN_MB5 peripheral ========== 
+# ========== Group definition for CAN_MB5 peripheral ==========
 group.CAN_MB5.description="ATMEL CAN_MB5 Registers"
 group.CAN_MB5.helpkey="ATMEL CAN_MB5 Registers"
 group.CAN_MB5.register.0=AT91C_CAN_MB5_MSR
@@ -4529,7 +4529,7 @@ group.CAN_MB5.register.4=AT91C_CAN_MB5_MID
 group.CAN_MB5.register.5=AT91C_CAN_MB5_MMR
 group.CAN_MB5.register.6=AT91C_CAN_MB5_MDL
 group.CAN_MB5.register.7=AT91C_CAN_MB5_MAM
-# ========== Group definition for CAN_MB6 peripheral ========== 
+# ========== Group definition for CAN_MB6 peripheral ==========
 group.CAN_MB6.description="ATMEL CAN_MB6 Registers"
 group.CAN_MB6.helpkey="ATMEL CAN_MB6 Registers"
 group.CAN_MB6.register.0=AT91C_CAN_MB6_MFID
@@ -4540,7 +4540,7 @@ group.CAN_MB6.register.4=AT91C_CAN_MB6_MDL
 group.CAN_MB6.register.5=AT91C_CAN_MB6_MCR
 group.CAN_MB6.register.6=AT91C_CAN_MB6_MDH
 group.CAN_MB6.register.7=AT91C_CAN_MB6_MMR
-# ========== Group definition for CAN_MB7 peripheral ========== 
+# ========== Group definition for CAN_MB7 peripheral ==========
 group.CAN_MB7.description="ATMEL CAN_MB7 Registers"
 group.CAN_MB7.helpkey="ATMEL CAN_MB7 Registers"
 group.CAN_MB7.register.0=AT91C_CAN_MB7_MCR
@@ -4551,7 +4551,7 @@ group.CAN_MB7.register.4=AT91C_CAN_MB7_MID
 group.CAN_MB7.register.5=AT91C_CAN_MB7_MMR
 group.CAN_MB7.register.6=AT91C_CAN_MB7_MAM
 group.CAN_MB7.register.7=AT91C_CAN_MB7_MSR
-# ========== Group definition for CAN peripheral ========== 
+# ========== Group definition for CAN peripheral ==========
 group.CAN.description="ATMEL CAN Registers"
 group.CAN.helpkey="ATMEL CAN Registers"
 group.CAN.register.0=AT91C_CAN_TCR
@@ -4566,7 +4566,7 @@ group.CAN.register.8=AT91C_CAN_TIM
 group.CAN.register.9=AT91C_CAN_SR
 group.CAN.register.10=AT91C_CAN_BR
 group.CAN.register.11=AT91C_CAN_VR
-# ========== Group definition for EMAC peripheral ========== 
+# ========== Group definition for EMAC peripheral ==========
 group.EMAC.description="ATMEL EMAC Registers"
 group.EMAC.helpkey="ATMEL EMAC Registers"
 group.EMAC.register.0=AT91C_EMAC_ISR
@@ -4618,7 +4618,7 @@ group.EMAC.register.45=AT91C_EMAC_CSE
 group.EMAC.register.46=AT91C_EMAC_SA3H
 group.EMAC.register.47=AT91C_EMAC_RRE
 group.EMAC.register.48=AT91C_EMAC_STE
-# ========== Group definition for PDC_ADC peripheral ========== 
+# ========== Group definition for PDC_ADC peripheral ==========
 group.PDC_ADC.description="ATMEL PDC_ADC Registers"
 group.PDC_ADC.helpkey="ATMEL PDC_ADC Registers"
 group.PDC_ADC.register.0=AT91C_ADC_PTSR
@@ -4631,7 +4631,7 @@ group.PDC_ADC.register.6=AT91C_ADC_RPR
 group.PDC_ADC.register.7=AT91C_ADC_TCR
 group.PDC_ADC.register.8=AT91C_ADC_TPR
 group.PDC_ADC.register.9=AT91C_ADC_RCR
-# ========== Group definition for ADC peripheral ========== 
+# ========== Group definition for ADC peripheral ==========
 group.ADC.description="ATMEL ADC Registers"
 group.ADC.helpkey="ATMEL ADC Registers"
 group.ADC.register.0=AT91C_ADC_CDR2
@@ -4654,7 +4654,7 @@ group.ADC.register.16=AT91C_ADC_MR
 group.ADC.register.17=AT91C_ADC_IMR
 group.AT91SAM7X256.description="ATMEL AT91SAM7X256 Registers"
 group.AT91SAM7X256.helpkey="ATMEL AT91SAM7X256 Registers"
-group.AT91SAM7X256.topLevelIndex=100 
+group.AT91SAM7X256.topLevelIndex=100
 group.AT91SAM7X256.group.0=SYS
 group.AT91SAM7X256.group.1=AIC
 group.AT91SAM7X256.group.2=PDC_DBGU

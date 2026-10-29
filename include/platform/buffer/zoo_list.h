@@ -257,7 +257,7 @@ extern "C"
      */
     void* zoo_list_remove_if(ZOO_LIST_HANDLE list,
                                            ZOO_BOOL (*compare)(const void* data, const void* target),
-                                           const void* target);                                            
+                                           const void* target);
     /**
      * @brief Searches for an element in a linked list that matches a given condition.
      *

@@ -23,6 +23,12 @@
 
 #define SERVICE_INDEX_BUCKET_COUNT 257
 
+/**
+ * @brief Registration index entry used to locate services by name.
+ *
+ * The name bucket map stores a lightweight entry that points back to the live
+ * service instance, allowing O(1)-style lookup under a consistent hash bucket.
+ */
 typedef struct ZOO_SMB_SERVICE_INDEX_ENTRY_STRUCT
 {
     char name[MAX_SERVICE_NAME_LENGTH];
@@ -31,6 +37,9 @@ typedef struct ZOO_SMB_SERVICE_INDEX_ENTRY_STRUCT
 
 /**
  * @brief Internal structure for service manager.
+ *
+ * The manager keeps service lists per type and a name-indexed registry for fast
+ * lookups, observer notifications, and lifecycle synchronization.
  */
 typedef struct ZOO_SMB_SERVICE_MANAGER_STRUCT
 {
@@ -310,13 +319,13 @@ static ZOO_ERROR_TYPE notify_service_observers(
 ZOO_ERROR_TYPE init_broadcast_service(ZOO_SMB_SERVICE_MANAGER_HANDLE manager, const ZOO_SMB_CONFIG_STRUCT* config)
 {
     ZOO_SMB_SERVICE_STRUCT* service = zoo_smb_create_service(
-        ZOO_SMB_SERVICE_TYPE_DISCOVERY, 
+        ZOO_SMB_SERVICE_TYPE_DISCOVERY,
         "Discovery", "discovery/service",
-         config->broadcast.address, 
-         config->broadcast.port, 
-         NULL, 
-         0, 
-         ZOO_SMB_TRANSPORT_TYPE_UDP_BROADCAST, 
+         config->broadcast.address,
+         config->broadcast.port,
+         NULL,
+         0,
+         ZOO_SMB_TRANSPORT_TYPE_UDP_BROADCAST,
          config->broadcast.interval_ms);
     if (service)
     {
@@ -508,14 +517,14 @@ ZOO_SMB_SERVICE_HANDLE zoo_smb_service_manager_make_service(
         int service_port = zoo_smb_find_available_port(manager->config->local_machine.port_min, manager->config->local_machine.port_max);
         const char* service_address = manager->config->local_machine.address;
         service = zoo_smb_create_service(
-            service_type, 
-            node->target, 
-            node->topic, 
-            service_address, 
-            service_port, 
-            multicast_address, 
+            service_type,
+            node->target,
+            node->topic,
+            service_address,
+            service_port,
+            multicast_address,
             multicast_port,
-            node->transport_type, 
+            node->transport_type,
             manager->config->broadcast.interval_ms);
         if (service)
         {

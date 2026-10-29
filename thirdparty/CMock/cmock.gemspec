@@ -23,7 +23,7 @@ CMock is a mocking framework for C unit testing. It accepts header files and gen
     "mailing_list_uri"  => "https://groups.google.com/forum/#!categories/throwtheswitch/cmock",
     "source_code_uri"   => "https://github.com/ThrowTheSwitch/CMock"
   }
-  
+
   s.required_ruby_version = ">= 3.0.0"
 
   s.files      += Dir['**/*']

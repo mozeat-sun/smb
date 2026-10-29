@@ -31,25 +31,36 @@ extern "C"
 #include "zoo_list.h"
 #include <stdint.h>
 
+/**
+ * @brief Maximum number of service-change observers that may be installed.
+ */
 #define MAX_SERVICE_OBSERVER_SIZE 64
 
+    /**
+     * @typedef ZOO_SMB_SERVICE_OBSERVER_HANDLE
+     * @brief Opaque handle to a service observer registration.
+     *
+     * A service observer receives notifications whenever SMB service discovery
+     * updates affect the set of known or online services.
+     */
     typedef struct ZOO_SMB_SERVICE_OBSERVER_STRUCT* ZOO_SMB_SERVICE_OBSERVER_HANDLE;
 
     /**
-     * @brief Service discovery callback function type
-     * @param service_info Pointer to discovered service information
-     * @param user_data User data pointer
-     * @return void
+     * @brief Callback invoked when an SMB service record changes state or visibility.
+     *
+     * @param service Service record associated with the change.
+     * @param user_data Caller-provided context for the observer.
      */
     typedef void (*ZOO_SMB_ON_SERVICE_CHANGE_CB)(
         const ZOO_SMB_SERVICE_HANDLE service,
         void* user_data);
 
     /**
-     * @brief Structure representing an SMB service observer.
+     * @struct ZOO_SMB_SERVICE_OBSERVER_STRUCT
+     * @brief Registration record for SMB service change notifications.
      *
-     * This structure holds a callback function and associated user data
-     * for observing SMB service discovery events.
+     * The structure binds a callback and client context so the discovery runtime
+     * can notify interested parties of registry churn or service liveness changes.
      */
     typedef struct ZOO_SMB_SERVICE_OBSERVER_STRUCT
     {

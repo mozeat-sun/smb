@@ -596,7 +596,7 @@ void zoo_list_destroy(ZOO_LIST_HANDLE list)
  * @return ZOO_BOOL true if list is full or invalid, false otherwise
  *
  * This function performs a thread-safe check of the list's full status.
- * Returns true if the list has reached its maximum capacity or if the 
+ * Returns true if the list has reached its maximum capacity or if the
  * list handle is invalid. The operation is protected by mutex locking.
  */
 ZOO_BOOL zoo_list_full(ZOO_LIST_HANDLE list)

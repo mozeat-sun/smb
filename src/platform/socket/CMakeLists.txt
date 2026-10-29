@@ -78,7 +78,7 @@ set(ZOO_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../.." CACHE PATH "ZOO framework ro
 # Platform headers
 set(ZOO_PLATFORM_INCLUDE "${ZOO_ROOT}/include/platform")
 
-# Utility headers  
+# Utility headers
 set(ZOO_UTIL_INCLUDE "${ZOO_ROOT}/include/platform/util")
 
 # Check if platform headers exist
@@ -155,7 +155,7 @@ add_library(zoo_socket INTERFACE)
 
 # Set include directories for static and shared libraries
 foreach(target zoo_socket_static zoo_socket_shared)
-    target_include_directories(${target} 
+    target_include_directories(${target}
         PUBLIC
             $<BUILD_INTERFACE:${ZOO_ROOT}/include/platform/socket>
             $<BUILD_INTERFACE:${ZOO_PLATFORM_INCLUDE}>
@@ -204,7 +204,7 @@ if(ZOO_HAS_POSIX_SOCKETS)
             target_link_libraries(${target} PUBLIC pthread)
         endforeach()
     endif()
-    
+
     if(WIN32)
         foreach(target zoo_socket_static zoo_socket_shared)
             target_link_libraries(${target} PUBLIC ws2_32 wsock32)

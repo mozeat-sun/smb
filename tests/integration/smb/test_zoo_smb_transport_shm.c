@@ -300,7 +300,7 @@ void test_multiple_registration(void) {
  */
 int main(void) {
     UNITY_BEGIN();
-    
+
     RUN_TEST(test_initialization);
     RUN_TEST(test_invalid_parameters);
     RUN_TEST(test_error_conditions);
@@ -309,6 +309,6 @@ int main(void) {
     RUN_TEST(test_config_validation);
     RUN_TEST(test_shm_key_generation);
     RUN_TEST(test_multiple_registration);
-    
+
     return UNITY_END();
 }

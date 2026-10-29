@@ -25,6 +25,12 @@ extern "C"
 #include <stdio.h>
 #include <stdbool.h>
 
+    /**
+     * @brief Reason code for dropping an inbound message.
+     *
+     * These values help the routing engine classify load-shed and validation
+     * failures so operators can diagnose congestion or malformed traffic.
+     */
     typedef enum
     {
         ZOO_SMB_INGRESS_DROP_NONE = 0,
@@ -35,6 +41,12 @@ extern "C"
         ZOO_SMB_INGRESS_DROP_INVALID_PARAM
     } ZOO_SMB_INGRESS_DROP_REASON_ENUM;
 
+    /**
+     * @brief Ingress telemetry snapshot for the routing engine.
+     *
+     * The counters expose message throughput, queue pressure, and the reason split
+     * behind drops or backpressure events.
+     */
     typedef struct
     {
         uint64_t ingress_received;
@@ -51,6 +63,10 @@ extern "C"
         ZOO_BOOL ingress_backpressure_active;
     } ZOO_SMB_ROUTING_ENGINE_METRICS_STRUCT;
 
+    /**
+     * @typedef ZOO_SMB_ROUTING_ENGINE_HANDLE
+     * @brief Opaque handle to an SMB routing engine instance.
+     */
     typedef struct ZOO_SMB_ROUTING_ENGINE_STRUCT* ZOO_SMB_ROUTING_ENGINE_HANDLE;
 
     /**
@@ -87,14 +103,14 @@ extern "C"
      */
     void zoo_smb_routing_engine_set_rule_manager(ZOO_SMB_ROUTING_ENGINE_HANDLE engine,
                                                  ZOO_SMB_RULE_MANAGER_HANDLE rule_manager);
-                                                 
+
     /**
      * @brief Sets the service manager for the specified SMB routing engine.
      *
      * This function associates a service manager with the given SMB routing engine handle.
      *
      * @param engine The handle to the SMB routing engine instance.
-     * 
+     *
      * @note The service manager must be properly initialized before calling this function.
      */
     void zoo_smb_routing_engine_set_service_manager(ZOO_SMB_ROUTING_ENGINE_HANDLE engine,

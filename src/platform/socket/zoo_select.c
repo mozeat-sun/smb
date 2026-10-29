@@ -30,7 +30,7 @@
 
 /**
  * @brief Internal implementation of the socket set structure
- * 
+ *
  * This structure contains the actual data for a socket set, including
  * platform-specific handles like epoll file descriptors. It is kept
  * internal to the implementation file to hide platform details from the API.
@@ -55,16 +55,16 @@ struct ZOO_SOCKET_SET_IMPL_STRUCT
 
 /**
  * @brief Convert platform-specific errno to ZOO error code
- * 
+ *
  * This function maps standard POSIX error codes to ZOO framework error codes,
  * providing a unified error handling interface across different platforms.
- * 
+ *
  * @param error_code The platform-specific error code (typically from errno)
  * @return Corresponding ZOO error code
- * 
+ *
  * @details Error code mappings:
  *   - EBADF (Bad file descriptor) -> ZOO_ERROR_INVALID_PARAM
- *   - EINTR (Interrupted system call) -> ZOO_ERROR_TIMEOUT  
+ *   - EINTR (Interrupted system call) -> ZOO_ERROR_TIMEOUT
  *   - EINVAL (Invalid argument) -> ZOO_ERROR_INVALID_PARAM
  *   - ENOMEM (Out of memory) -> ZOO_ERROR_OUT_OF_MEMORY
  *   - All others -> ZOO_ERROR_GENERAL
@@ -88,15 +88,15 @@ static ZOO_ERROR_TYPE platform_to_zoo_error(int error_code)
 
 /**
  * @brief Find the index of a socket within a socket set
- * 
+ *
  * This helper function searches for a specific socket within a socket set
  * and returns its index position. Used internally for socket set operations
  * like removal and status checking.
- * 
+ *
  * @param socket_set Pointer to the socket set to search in
  * @param socket_info Pointer to the socket to find
  * @return Index of the socket (0-based) if found, -1 if not found or invalid parameters
- * 
+ *
  * @details
  * - Performs linear search through the socket array
  * - Uses pointer comparison to identify the socket
@@ -123,13 +123,13 @@ static int find_socket_index(const ZOO_SOCKET_SET_STRUCT *socket_set,
 #if ZOO_USE_EPOLL
 /**
  * @brief Initialize epoll for a socket set
- * 
+ *
  * Creates an epoll file descriptor and sets up the socket set for epoll operations.
  * This provides better scalability than select() for large numbers of sockets.
- * 
+ *
  * @param socket_set Pointer to the socket set to initialize epoll for
  * @return ZOO_OK on success, error code on failure
- * 
+ *
  * @details
  * - Creates epoll instance with epoll_create1()
  * - Sets epoll_initialized flag to true
@@ -157,10 +157,10 @@ static ZOO_ERROR_TYPE init_epoll(ZOO_SOCKET_SET_STRUCT *socket_set)
 
 /**
  * @brief Add a socket to epoll monitoring
- * 
+ *
  * Adds a socket to the epoll instance for monitoring specified events.
  * This is called internally when sockets are added to an epoll-enabled set.
- * 
+ *
  * @param socket_set Pointer to the socket set with epoll
  * @param socket_info Pointer to the socket to add
  * @param events Events to monitor (EPOLLIN, EPOLLOUT, etc.)
@@ -196,9 +196,9 @@ static ZOO_ERROR_TYPE add_socket_to_epoll(ZOO_SOCKET_SET_STRUCT *socket_set,
 
 /**
  * @brief Remove a socket from epoll monitoring
- * 
+ *
  * Removes a socket from the epoll instance when it's removed from the socket set.
- * 
+ *
  * @param socket_set Pointer to the socket set with epoll
  * @param socket_info Pointer to the socket to remove
  * @return ZOO_OK on success, error code on failure
@@ -224,10 +224,10 @@ static ZOO_ERROR_TYPE remove_socket_from_epoll(ZOO_SOCKET_SET_STRUCT *socket_set
 
 /**
  * @brief Cleanup epoll resources for a socket set
- * 
+ *
  * Closes the epoll file descriptor and resets epoll state.
  * Called when socket set is cleared or destroyed.
- * 
+ *
  * @param socket_set Pointer to the socket set to cleanup
  */
 static void cleanup_epoll(ZOO_SOCKET_SET_STRUCT *socket_set)
@@ -255,19 +255,19 @@ static void cleanup_epoll(ZOO_SOCKET_SET_STRUCT *socket_set)
 
 /**
  * @brief Initialize a socket set structure for monitoring operations
- * 
+ *
  * This function prepares a socket set for use by clearing all fields and
  * setting initial values. Must be called before adding sockets to the set.
- * 
+ *
  * @param socket_set Pointer to the socket set structure to initialize
  * @return ZOO_OK on success, ZOO_ERROR_INVALID_PARAM if socket_set is NULL
- * 
+ *
  * @details
  * - Zeros out the entire structure using memset
  * - Sets count to 0 (no sockets initially)
  * - Sets max_fd to -1 (invalid file descriptor)
  * - Clears all readiness flags
- * 
+ *
  * @note This function must be called before using any other socket set operations
  */
 ZOO_ERROR_TYPE zoo_socket_set_init(ZOO_SOCKET_SET_STRUCT *socket_set)
@@ -293,23 +293,23 @@ ZOO_ERROR_TYPE zoo_socket_set_init(ZOO_SOCKET_SET_STRUCT *socket_set)
 
 /**
  * @brief Add a socket to the monitoring set
- * 
+ *
  * This function adds a socket to the socket set for monitoring during select
  * operations. The socket will be included in future select calls on this set.
- * 
+ *
  * @param socket_set Pointer to the socket set to add the socket to
  * @param socket_info Pointer to the socket to add
  * @return ZOO_OK on success, error code on failure
  * @retval ZOO_ERROR_INVALID_PARAM if any parameter is NULL
  * @retval ZOO_ERROR_OUT_OF_MEMORY if socket set is full (ZOO_SELECT_MAX_SOCKETS limit)
  * @retval ZOO_OK if socket is already in set (duplicate add is not an error)
- * 
+ *
  * @details
  * - Checks for duplicate sockets before adding
  * - Updates the max_fd field for POSIX select optimization
  * - Initializes readiness flags to false for the new socket
  * - Increments the socket count
- * 
+ *
  * @note Socket set capacity is limited to ZOO_SELECT_MAX_SOCKETS (1024 by default)
  */
 ZOO_ERROR_TYPE zoo_socket_set_add(ZOO_SOCKET_SET_STRUCT *socket_set,
@@ -363,23 +363,23 @@ ZOO_ERROR_TYPE zoo_socket_set_add(ZOO_SOCKET_SET_STRUCT *socket_set,
 
 /**
  * @brief Remove a socket from the monitoring set
- * 
+ *
  * This function removes a specific socket from the socket set, so it will
  * no longer be monitored in future select operations on this set.
- * 
+ *
  * @param socket_set Pointer to the socket set to remove the socket from
  * @param socket_info Pointer to the socket to remove
  * @return ZOO_OK on success, error code on failure
  * @retval ZOO_ERROR_INVALID_PARAM if any parameter is NULL
  * @retval ZOO_ERROR_NOT_FOUND if socket is not in the set
- * 
+ *
  * @details
  * - Finds the socket using linear search
  * - Shifts remaining elements to fill the gap (maintains array compactness)
  * - Recalculates max_fd by scanning all remaining sockets
  * - Decrements socket count
  * - Preserves readiness flags for remaining sockets
- * 
+ *
  * @performance O(n) operation due to array shifting and max_fd recalculation
  */
 ZOO_ERROR_TYPE zoo_socket_set_remove(ZOO_SOCKET_SET_STRUCT *socket_set,
@@ -433,19 +433,19 @@ ZOO_ERROR_TYPE zoo_socket_set_remove(ZOO_SOCKET_SET_STRUCT *socket_set,
 
 /**
  * @brief Clear all sockets from the monitoring set
- * 
+ *
  * This function removes all sockets from the socket set and resets it to
  * the initial empty state, equivalent to calling zoo_socket_set_init().
- * 
+ *
  * @param socket_set Pointer to the socket set to clear
  * @return ZOO_OK on success, ZOO_ERROR_INVALID_PARAM if socket_set is NULL
- * 
+ *
  * @details
  * - Resets count to 0
  * - Sets max_fd to -1 (invalid)
  * - Zeros out all socket pointers and readiness flags
  * - More efficient than removing sockets one by one
- * 
+ *
  * @note After this operation, the socket set is ready for reuse
  */
 ZOO_ERROR_TYPE zoo_socket_set_clear(ZOO_SOCKET_SET_STRUCT *socket_set)
@@ -473,18 +473,18 @@ ZOO_ERROR_TYPE zoo_socket_set_clear(ZOO_SOCKET_SET_STRUCT *socket_set)
 
 /**
  * @brief Get the number of sockets currently in the socket set
- * 
+ *
  * This function returns the current count of sockets in the socket set.
  * Useful for checking set capacity and iterating through sockets.
- * 
+ *
  * @param socket_set Pointer to the socket set to query
  * @return Number of sockets in the set, or 0 if socket_set is NULL
- * 
+ *
  * @details
  * - Safe to call with NULL pointer (returns 0)
  * - Count reflects active sockets, not capacity
  * - Maximum possible value is ZOO_SELECT_MAX_SOCKETS
- * 
+ *
  * @note This is a constant-time O(1) operation
  */
 size_t zoo_socket_set_count(const ZOO_SOCKET_SET_STRUCT *socket_set)
@@ -503,13 +503,13 @@ size_t zoo_socket_set_count(const ZOO_SOCKET_SET_STRUCT *socket_set)
 
 /**
  * @brief Monitor multiple sockets for I/O readiness using platform-optimal mechanisms
- * 
+ *
  * This is the core select function that monitors multiple socket sets for different
  * types of I/O readiness events. It uses the most efficient mechanism available on
  * the current platform (POSIX select() or lwIP select()).
- * 
+ *
  * @param read_set Pointer to socket set to monitor for read readiness (can be NULL)
- * @param write_set Pointer to socket set to monitor for write readiness (can be NULL)  
+ * @param write_set Pointer to socket set to monitor for write readiness (can be NULL)
  * @param error_set Pointer to socket set to monitor for error conditions (can be NULL)
  * @param timeout_ms Timeout in milliseconds (-1 = infinite, 0 = immediate return)
  * @param result Pointer to result structure to fill with statistics (can be NULL)
@@ -517,12 +517,12 @@ size_t zoo_socket_set_count(const ZOO_SOCKET_SET_STRUCT *socket_set)
  * @retval ZOO_ERROR_INVALID_PARAM if all socket sets are NULL
  * @retval ZOO_ERROR_TIMEOUT if timeout occurred with no ready sockets
  * @retval Platform-specific error codes for system failures
- * 
+ *
  * @details
  * Platform Implementations:
  * - POSIX: Uses select() system call with fd_set structures
  * - lwIP: Uses lwip_select() with similar semantics
- * 
+ *
  * Operation:
  * 1. Clears all readiness flags in the socket sets
  * 2. Builds platform-specific file descriptor sets
@@ -530,7 +530,7 @@ size_t zoo_socket_set_count(const ZOO_SOCKET_SET_STRUCT *socket_set)
  * 4. Calls platform select function
  * 5. Updates readiness flags based on results
  * 6. Fills result structure with statistics
- * 
+ *
  * @note At least one socket set must be non-NULL
  * @warning Readiness flags are cleared before each call - check them immediately after
  */
@@ -574,13 +574,13 @@ ZOO_ERROR_TYPE zoo_socket_select_multiple(ZOO_SOCKET_SET_STRUCT *read_set,
     struct epoll_event events[ZOO_EPOLL_MAX_EVENTS];
     int timeout_epoll = timeout_ms;
     int ready_count = 0;
-    
+
     // We need to use one of the socket sets for epoll operations
     // Priority: read_set > write_set > error_set
-    ZOO_SOCKET_SET_STRUCT *primary_set = read_set ? read_set : 
+    ZOO_SOCKET_SET_STRUCT *primary_set = read_set ? read_set :
                                          (write_set ? write_set : error_set);
     struct ZOO_SOCKET_SET_IMPL_STRUCT *primary_impl = (struct ZOO_SOCKET_SET_IMPL_STRUCT *)primary_set;
-    
+
     if (!primary_impl->epoll_initialized)
     {
         // Initialize epoll if not already done
@@ -590,13 +590,13 @@ ZOO_ERROR_TYPE zoo_socket_select_multiple(ZOO_SOCKET_SET_STRUCT *read_set,
             // Fall back to select() if epoll initialization fails
             goto use_select_fallback;
         }
-        
+
         // Add all sockets from all sets to epoll
         if (read_impl && read_impl != primary_impl)
         {
             for (size_t i = 0; i < read_impl->count; i++)
             {
-                add_socket_to_epoll(primary_set, read_impl->sockets[i], 
+                add_socket_to_epoll(primary_set, read_impl->sockets[i],
                                    EPOLLIN | EPOLLOUT | EPOLLERR | EPOLLHUP);
             }
         }
@@ -604,7 +604,7 @@ ZOO_ERROR_TYPE zoo_socket_select_multiple(ZOO_SOCKET_SET_STRUCT *read_set,
         {
             for (size_t i = 0; i < write_impl->count; i++)
             {
-                add_socket_to_epoll(primary_set, write_impl->sockets[i], 
+                add_socket_to_epoll(primary_set, write_impl->sockets[i],
                                    EPOLLIN | EPOLLOUT | EPOLLERR | EPOLLHUP);
             }
         }
@@ -612,14 +612,14 @@ ZOO_ERROR_TYPE zoo_socket_select_multiple(ZOO_SOCKET_SET_STRUCT *read_set,
         {
             for (size_t i = 0; i < error_impl->count; i++)
             {
-                add_socket_to_epoll(primary_set, error_impl->sockets[i], 
+                add_socket_to_epoll(primary_set, error_impl->sockets[i],
                                    EPOLLIN | EPOLLOUT | EPOLLERR | EPOLLHUP);
             }
         }
     }
 
     ready_count = epoll_wait(primary_impl->epoll_fd, events, ZOO_EPOLL_MAX_EVENTS, timeout_epoll);
-    
+
     if (ready_count < 0)
     {
         return platform_to_zoo_error(errno);
@@ -632,12 +632,12 @@ ZOO_ERROR_TYPE zoo_socket_select_multiple(ZOO_SOCKET_SET_STRUCT *read_set,
 
     // Process epoll events and update socket sets
     size_t total_ready = 0;
-    
+
     for (int i = 0; i < ready_count; i++)
     {
         ZOO_SOCKET_INFO_STRUCT *socket_info = (ZOO_SOCKET_INFO_STRUCT *)events[i].data.ptr;
         uint32_t epoll_events = events[i].events;
-        
+
         // Check read readiness
         if ((epoll_events & EPOLLIN) && read_impl)
         {
@@ -649,7 +649,7 @@ ZOO_ERROR_TYPE zoo_socket_select_multiple(ZOO_SOCKET_SET_STRUCT *read_set,
                 if (result) result->read_ready_count++;
             }
         }
-        
+
         // Check write readiness
         if ((epoll_events & EPOLLOUT) && write_impl)
         {
@@ -661,7 +661,7 @@ ZOO_ERROR_TYPE zoo_socket_select_multiple(ZOO_SOCKET_SET_STRUCT *read_set,
                 if (result) result->write_ready_count++;
             }
         }
-        
+
         // Check error conditions
         if ((epoll_events & (EPOLLERR | EPOLLHUP)) && error_impl)
         {
@@ -674,7 +674,7 @@ ZOO_ERROR_TYPE zoo_socket_select_multiple(ZOO_SOCKET_SET_STRUCT *read_set,
             }
         }
     }
-    
+
     if (result) result->ready_count = total_ready;
     return ZOO_OK;
 
@@ -935,20 +935,20 @@ use_select_fallback:
 
 /**
  * @brief Check if a specific socket in a set is ready for reading
- * 
+ *
  * This function checks the read readiness flag for a specific socket within
  * a socket set that was previously used in a select operation.
- * 
+ *
  * @param socket_set Pointer to socket set that was used in select operation
  * @param socket_info Pointer to the socket to check
  * @return true if socket is ready for reading, false otherwise
- * 
+ *
  * @details
  * - Must be called after zoo_socket_select_multiple()
  * - Returns false for NULL parameters or socket not in set
  * - Readiness is based on the last select operation
  * - Thread-safe for read-only access
- * 
+ *
  * @note Readiness flags are cleared on each new select operation
  */
 bool zoo_socket_set_is_read_ready(const ZOO_SOCKET_SET_STRUCT *socket_set,
@@ -964,20 +964,20 @@ bool zoo_socket_set_is_read_ready(const ZOO_SOCKET_SET_STRUCT *socket_set,
 
 /**
  * @brief Check if a specific socket in a set is ready for writing
- * 
+ *
  * This function checks the write readiness flag for a specific socket within
  * a socket set that was previously used in a select operation.
- * 
+ *
  * @param socket_set Pointer to socket set that was used in select operation
  * @param socket_info Pointer to the socket to check
  * @return true if socket is ready for writing, false otherwise
- * 
+ *
  * @details
  * - Must be called after zoo_socket_select_multiple()
  * - Returns false for NULL parameters or socket not in set
  * - Readiness is based on the last select operation
  * - Write readiness typically means send buffer has space
- * 
+ *
  * @note For most sockets, write readiness is usually true unless buffer is full
  */
 bool zoo_socket_set_is_write_ready(const ZOO_SOCKET_SET_STRUCT *socket_set,
@@ -993,20 +993,20 @@ bool zoo_socket_set_is_write_ready(const ZOO_SOCKET_SET_STRUCT *socket_set,
 
 /**
  * @brief Check if a specific socket in a set has an error condition
- * 
+ *
  * This function checks the error flag for a specific socket within
  * a socket set that was previously used in a select operation.
- * 
+ *
  * @param socket_set Pointer to socket set that was used in select operation
  * @param socket_info Pointer to the socket to check
  * @return true if socket has an error condition, false otherwise
- * 
+ *
  * @details
  * - Must be called after zoo_socket_select_multiple()
  * - Returns false for NULL parameters or socket not in set
  * - Error conditions include connection reset, network unreachable, etc.
  * - Should be checked before attempting I/O operations
- * 
+ *
  * @note Error conditions usually indicate the socket should be closed
  */
 bool zoo_socket_set_has_error(const ZOO_SOCKET_SET_STRUCT *socket_set,
@@ -1026,11 +1026,11 @@ bool zoo_socket_set_has_error(const ZOO_SOCKET_SET_STRUCT *socket_set,
 
 /**
  * @brief Wait for specific events on a single socket (convenience function)
- * 
+ *
  * This convenience function monitors a single socket for the specified events
  * without requiring manual socket set management. It's a simplified interface
  * for the common case of monitoring one socket.
- * 
+ *
  * @param socket_info Pointer to the socket to monitor
  * @param events Bitmask of events to monitor (ZOO_SELECT_EVENT_READ, etc.)
  * @param timeout_ms Timeout in milliseconds (-1 = infinite, 0 = immediate)
@@ -1038,20 +1038,20 @@ bool zoo_socket_set_has_error(const ZOO_SOCKET_SET_STRUCT *socket_set,
  * @return ZOO_OK on success, error code on failure
  * @retval ZOO_ERROR_INVALID_PARAM if socket_info is NULL
  * @retval ZOO_ERROR_TIMEOUT if timeout occurred with no ready events
- * 
+ *
  * @details
  * Operation:
  * 1. Creates temporary socket sets based on requested events
  * 2. Adds the socket to appropriate sets
  * 3. Calls zoo_socket_select_multiple()
  * 4. Returns which events are ready via ready_events parameter
- * 
+ *
  * Event Flags:
  * - ZOO_SELECT_EVENT_READ: Monitor for read readiness
- * - ZOO_SELECT_EVENT_WRITE: Monitor for write readiness  
+ * - ZOO_SELECT_EVENT_WRITE: Monitor for write readiness
  * - ZOO_SELECT_EVENT_ERROR: Monitor for error conditions
  * - ZOO_SELECT_EVENT_ALL: Monitor for all events
- * 
+ *
  * @note More efficient than zoo_socket_select_multiple() for single sockets
  */
 ZOO_ERROR_TYPE zoo_socket_wait_for_events(ZOO_SOCKET_INFO_STRUCT *socket_info,
@@ -1118,21 +1118,21 @@ ZOO_ERROR_TYPE zoo_socket_wait_for_events(ZOO_SOCKET_INFO_STRUCT *socket_info,
 
 /**
  * @brief Check if a socket is immediately ready for reading (non-blocking)
- * 
+ *
  * This convenience function performs an immediate (timeout=0) check to see
  * if a socket is ready for reading without blocking the caller.
- * 
+ *
  * @param socket_info Pointer to the socket to check
  * @param is_ready Pointer to bool to receive the readiness result
  * @return ZOO_OK on success, error code on failure
  * @retval ZOO_ERROR_INVALID_PARAM if any parameter is NULL
- * 
+ *
  * @details
  * - Uses zoo_socket_wait_for_events() with 0 timeout internally
  * - Converts ZOO_ERROR_TIMEOUT to false readiness (not an error)
  * - Suitable for polling-style I/O checking
  * - Does not block the calling thread
- * 
+ *
  * @note This is equivalent to calling zoo_socket_wait_for_events() with
  *       ZOO_SELECT_EVENT_READ and timeout_ms=0
  */
@@ -1163,21 +1163,21 @@ ZOO_ERROR_TYPE zoo_socket_is_read_ready(ZOO_SOCKET_INFO_STRUCT *socket_info,
 
 /**
  * @brief Check if a socket is immediately ready for writing (non-blocking)
- * 
+ *
  * This convenience function performs an immediate (timeout=0) check to see
  * if a socket is ready for writing without blocking the caller.
- * 
+ *
  * @param socket_info Pointer to the socket to check
  * @param is_ready Pointer to bool to receive the readiness result
  * @return ZOO_OK on success, error code on failure
  * @retval ZOO_ERROR_INVALID_PARAM if any parameter is NULL
- * 
+ *
  * @details
  * - Uses zoo_socket_wait_for_events() with 0 timeout internally
  * - Converts ZOO_ERROR_TIMEOUT to false readiness (not an error)
  * - Write readiness typically means the send buffer has space
  * - Suitable for checking before non-blocking send operations
- * 
+ *
  * @note Most sockets are ready for writing unless the send buffer is full
  *       or the connection is closed/broken
  */
@@ -1208,21 +1208,21 @@ ZOO_ERROR_TYPE zoo_socket_is_write_ready(ZOO_SOCKET_INFO_STRUCT *socket_info,
 
 /**
  * @brief Check if a socket has error conditions pending (non-blocking)
- * 
+ *
  * This convenience function performs an immediate (timeout=0) check to see
  * if a socket has any error conditions or exceptional events pending.
- * 
+ *
  * @param socket_info Pointer to the socket to check
  * @param has_error Pointer to bool to receive the error status result
  * @return ZOO_OK on success, error code on failure
  * @retval ZOO_ERROR_INVALID_PARAM if any parameter is NULL
- * 
+ *
  * @details
  * - Uses zoo_socket_wait_for_events() with 0 timeout internally
  * - Converts ZOO_ERROR_TIMEOUT to false error status (not an error)
  * - Error conditions include connection failures, socket closure, etc.
  * - Suitable for checking socket health before operations
- * 
+ *
  * @note Error events may include out-of-band data on some platforms
  *       in addition to actual socket errors
  */
@@ -1252,22 +1252,22 @@ ZOO_ERROR_TYPE zoo_socket_has_error(ZOO_SOCKET_INFO_STRUCT *socket_info,
 }
 
 // ==============================================================================
-// PLATFORM-SPECIFIC UTILITIES  
+// PLATFORM-SPECIFIC UTILITIES
 // ==============================================================================
 
 /**
  * @brief Check if epoll is available and being used
- * 
+ *
  * This function returns whether the current platform supports and is using
  * epoll for socket operations. This is determined at compile time.
- * 
+ *
  * @return true if epoll is available and enabled, false otherwise
- * 
+ *
  * @details
  * - Returns true on Linux systems with ZOO_USE_EPOLL defined
  * - Returns false on other platforms or when epoll support is disabled
  * - This is a compile-time constant for performance
- * 
+ *
  * @note Useful for diagnostics, performance tuning, and testing
  */
 bool zoo_socket_epoll_available(void)
@@ -1294,13 +1294,13 @@ bool zoo_socket_epoll_available(void)
  * @param index Pointer to index variable (will be initialized to 0)
  * @return Pointer to the first ready ZOO_SOCKET_INFO_STRUCT in the set,
  *         or NULL if no sockets are ready or parameters are invalid
- * 
+ *
  * @details
  * - Sets *index to 0 and calls zoo_socket_set_get_next_ready()
  * - A socket is considered "ready" if any of its flags are set:
  *   read_ready, write_ready, or error_ready
  * - Must be called after a successful select operation
- * 
+ *
  * @note The index parameter is required and will be modified by this function
  *       to track iteration state for subsequent calls to get_next_ready()
  */
@@ -1320,21 +1320,21 @@ ZOO_SOCKET_INFO_STRUCT *zoo_socket_set_get_first_ready(const ZOO_SOCKET_SET_STRU
  * This function continues iteration through ready sockets in a socket set.
  * Use after zoo_socket_set_get_first_ready() to get subsequent ready sockets.
  *
- * @param socket_set Pointer to the socket set to iterate through  
+ * @param socket_set Pointer to the socket set to iterate through
  * @param index Pointer to index variable (updated by this function)
  * @return Pointer to the next ready ZOO_SOCKET_INFO_STRUCT in the set,
  *         or NULL if no more ready sockets or parameters are invalid
- * 
- * @details  
+ *
+ * @details
  * - Continues from the current *index position
  * - Increments *index for each socket checked
  * - A socket is considered "ready" if any of its flags are set:
  *   read_ready, write_ready, or error_ready
  * - Returns NULL when all sockets have been checked
- * 
+ *
  * @note The index parameter tracks iteration state and is modified by this
  *       function. Do not modify index between calls during iteration.
- * 
+ *
  * @example
  * @code
  * size_t index;
@@ -1359,8 +1359,8 @@ ZOO_SOCKET_INFO_STRUCT *zoo_socket_set_get_next_ready(const ZOO_SOCKET_SET_STRUC
         (*index)++;
 
         // Check if this socket is ready for any operation
-        if (set_impl->read_ready[current] || 
-            set_impl->write_ready[current] || 
+        if (set_impl->read_ready[current] ||
+            set_impl->write_ready[current] ||
             set_impl->error_ready[current])
         {
             return set_impl->sockets[current];

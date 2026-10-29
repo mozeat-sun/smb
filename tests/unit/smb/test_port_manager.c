@@ -27,7 +27,7 @@ static size_t allocated_capacity = 0;
 #ifndef MIN_TRANSPORT_PORT
 #define MIN_TRANSPORT_PORT 8000
 #endif
-#ifndef MAX_TRANSPORT_PORT  
+#ifndef MAX_TRANSPORT_PORT
 #define MAX_TRANSPORT_PORT 9000
 #endif
 
@@ -45,7 +45,7 @@ void tearDown(void)
     for (size_t i = 0; i < allocated_count; i++) {
         zoo_smb_release_port_resources(allocated_ports[i]);
     }
-    
+
     if (allocated_ports) {
         free(allocated_ports);
         allocated_ports = NULL;
@@ -76,7 +76,7 @@ void test_multiple_port_allocation(void)
 {
     const int PORT_COUNT = 5;
     int ports[PORT_COUNT];
-    
+
     // Allocate multiple ports
     for (int i = 0; i < PORT_COUNT; i++) {
         int port = zoo_smb_find_available_port(MIN_TRANSPORT_PORT, MAX_TRANSPORT_PORT);
@@ -85,7 +85,7 @@ void test_multiple_port_allocation(void)
         ports[i] = port;
         add_allocated_port(port);
     }
-    
+
     // Verify all ports are unique
     for (int i = 0; i < PORT_COUNT; i++) {
         for (int j = i + 1; j < PORT_COUNT; j++) {
@@ -99,7 +99,7 @@ void test_invalid_range_handling(void)
     // Test invalid port range
     int port = zoo_smb_find_available_port(MAX_TRANSPORT_PORT, MIN_TRANSPORT_PORT);
     TEST_ASSERT_EQUAL_INT(-1, port);
-    
+
     // Test out of bounds range
     port = zoo_smb_find_available_port(0, 100);
     TEST_ASSERT_EQUAL_INT(-1, port);
@@ -109,7 +109,7 @@ void test_port_resource_management(void)
 {
     int port = zoo_smb_find_available_port(MIN_TRANSPORT_PORT, MAX_TRANSPORT_PORT);
     TEST_ASSERT_GREATER_OR_EQUAL_INT(MIN_TRANSPORT_PORT, port);
-    
+
     // Test releasing port resources (void function)
     zoo_smb_release_port_resources(port);
     // No return value to check for void function
@@ -123,8 +123,8 @@ void test_port_range_boundary(void)
         TEST_ASSERT_EQUAL_INT(MIN_TRANSPORT_PORT, port);
         add_allocated_port(port);
     }
-    
-    // Test maximum port boundary  
+
+    // Test maximum port boundary
     port = zoo_smb_find_available_port(MAX_TRANSPORT_PORT, MAX_TRANSPORT_PORT);
     if (port != -1) {
         TEST_ASSERT_EQUAL_INT(MAX_TRANSPORT_PORT, port);
@@ -135,12 +135,12 @@ void test_port_range_boundary(void)
 int main(void)
 {
     UNITY_BEGIN();
-    
+
     RUN_TEST(test_find_and_release_port);
     RUN_TEST(test_multiple_port_allocation);
     RUN_TEST(test_invalid_range_handling);
     RUN_TEST(test_port_resource_management);
     RUN_TEST(test_port_range_boundary);
-    
+
     return UNITY_END();
 }

@@ -57,10 +57,10 @@ void tearDown(void) {}
 int main(void)
 {
     UNITY_BEGIN();
-    
+
     RUN_TEST(test_error_string_not_null);
     RUN_TEST(test_set_and_get_last_error);
     RUN_TEST(test_all_error_codes_have_string);
-    
+
     return UNITY_END();
 }

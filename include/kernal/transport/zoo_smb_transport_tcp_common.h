@@ -87,7 +87,7 @@ extern "C"
         int conn_fd;                         /**< Active connection file descriptor */
         ZOO_SOCKET_INFO_STRUCT socket_info;  /**< Current connection socket information */
 
-        // Network configuration  
+        // Network configuration
         struct sockaddr_in addr;             /**< Legacy IPv4 endpoint address */
         ZOO_SOCKADDR_UNION server_addr;      /**< Network address information */
         ZOO_BOOL is_server;                  /**< Server/client mode flag */
@@ -122,7 +122,7 @@ extern "C"
     ZOO_BOOL tcp_set_nonblocking(ZOO_SOCKET_INFO_STRUCT* socket_info);
 
     /**
-     * @brief Configure socket keep-alive options  
+     * @brief Configure socket keep-alive options
      * @param socket_info ZOO socket information structure
      * @return ZOO_SMB_OK on success, error code on failure
      */
@@ -140,7 +140,7 @@ extern "C"
     /**
      * @brief Remove socket from epoll monitoring
      * @param epoll_fd Epoll instance file descriptor
-     * @param socket_info ZOO socket information structure  
+     * @param socket_info ZOO socket information structure
      * @return ZOO_SMB_OK on success, error code on failure
      */
     ZOO_ERROR_TYPE tcp_remove_epoll_monitoring(int epoll_fd, int sock_fd);

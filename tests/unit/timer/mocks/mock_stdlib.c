@@ -34,18 +34,18 @@ void* malloc(size_t size)
     if (mock_malloc_should_fail) {
         return NULL;
     }
-    
+
     // Simple allocation from pool
     if (mock_memory_offset + size >= MOCK_MEMORY_POOL_SIZE) {
         return NULL; // Out of memory
     }
-    
+
     void* ptr = &mock_memory_pool[mock_memory_offset];
     mock_memory_offset += size;
-    
+
     // Align to 8-byte boundary
     mock_memory_offset = (mock_memory_offset + 7) & ~7;
-    
+
     return ptr;
 }
 

@@ -15,7 +15,7 @@
 ;- File Name           : AT91SAM7X256.h
 ;- Object              : AT91SAM7X256 definitions
 ;- Generated           : AT91 SW Application Group  11/02/2005 (15:17:24)
-;- 
+;-
 ;- CVS Reference       : /AT91SAM7X256.pl/1.14/Tue Sep 13 15:06:52 2005//
 ;- CVS Reference       : /SYS_SAM7X.pl/1.3/Tue Feb  1 17:01:43 2005//
 ;- CVS Reference       : /MC_SAM7X.pl/1.2/Fri May 20 14:13:04 2005//
@@ -71,7 +71,7 @@ AIC_DCR         #  4 ;- Debug Control Register (Protect)
 AIC_FFER        #  4 ;- Fast Forcing Enable Register
 AIC_FFDR        #  4 ;- Fast Forcing Disable Register
 AIC_FFSR        #  4 ;- Fast Forcing Status Register
-;- -------- AIC_SMR : (AIC Offset: 0x0) Control Register -------- 
+;- -------- AIC_SMR : (AIC Offset: 0x0) Control Register --------
 AT91C_AIC_PRIOR           EQU (0x7:SHL:0) ;- (AIC) Priority Level
 AT91C_AIC_PRIOR_LOWEST    EQU (0x0) ;- (AIC) Lowest priority level
 AT91C_AIC_PRIOR_HIGHEST   EQU (0x7) ;- (AIC) Highest priority level
@@ -82,10 +82,10 @@ AT91C_AIC_SRCTYPE_INT_POSITIVE_EDGE EQU (0x1:SHL:5) ;- (AIC) Internal Sources Co
 AT91C_AIC_SRCTYPE_EXT_NEGATIVE_EDGE EQU (0x1:SHL:5) ;- (AIC) External Sources Code Label Negative Edge triggered
 AT91C_AIC_SRCTYPE_HIGH_LEVEL EQU (0x2:SHL:5) ;- (AIC) Internal Or External Sources Code Label High-level Sensitive
 AT91C_AIC_SRCTYPE_POSITIVE_EDGE EQU (0x3:SHL:5) ;- (AIC) Internal Or External Sources Code Label Positive Edge triggered
-;- -------- AIC_CISR : (AIC Offset: 0x114) AIC Core Interrupt Status Register -------- 
+;- -------- AIC_CISR : (AIC Offset: 0x114) AIC Core Interrupt Status Register --------
 AT91C_AIC_NFIQ            EQU (0x1:SHL:0) ;- (AIC) NFIQ Status
 AT91C_AIC_NIRQ            EQU (0x1:SHL:1) ;- (AIC) NIRQ Status
-;- -------- AIC_DCR : (AIC Offset: 0x138) AIC Debug Control Register (Protect) -------- 
+;- -------- AIC_DCR : (AIC Offset: 0x138) AIC Debug Control Register (Protect) --------
 AT91C_AIC_DCR_PROT        EQU (0x1:SHL:0) ;- (AIC) Protection Mode
 AT91C_AIC_DCR_GMSK        EQU (0x1:SHL:1) ;- (AIC) General Mask
 
@@ -103,12 +103,12 @@ PDC_TNPR        #  4 ;- Transmit Next Pointer Register
 PDC_TNCR        #  4 ;- Transmit Next Counter Register
 PDC_PTCR        #  4 ;- PDC Transfer Control Register
 PDC_PTSR        #  4 ;- PDC Transfer Status Register
-;- -------- PDC_PTCR : (PDC Offset: 0x20) PDC Transfer Control Register -------- 
+;- -------- PDC_PTCR : (PDC Offset: 0x20) PDC Transfer Control Register --------
 AT91C_PDC_RXTEN           EQU (0x1:SHL:0) ;- (PDC) Receiver Transfer Enable
 AT91C_PDC_RXTDIS          EQU (0x1:SHL:1) ;- (PDC) Receiver Transfer Disable
 AT91C_PDC_TXTEN           EQU (0x1:SHL:8) ;- (PDC) Transmitter Transfer Enable
 AT91C_PDC_TXTDIS          EQU (0x1:SHL:9) ;- (PDC) Transmitter Transfer Disable
-;- -------- PDC_PTSR : (PDC Offset: 0x24) PDC Transfer Status Register -------- 
+;- -------- PDC_PTSR : (PDC Offset: 0x24) PDC Transfer Status Register --------
 
 ;- *****************************************************************************
 ;-              SOFTWARE API DEFINITION  FOR Debug Unit
@@ -138,7 +138,7 @@ DBGU_TNPR       #  4 ;- Transmit Next Pointer Register
 DBGU_TNCR       #  4 ;- Transmit Next Counter Register
 DBGU_PTCR       #  4 ;- PDC Transfer Control Register
 DBGU_PTSR       #  4 ;- PDC Transfer Status Register
-;- -------- DBGU_CR : (DBGU Offset: 0x0) Debug Unit Control Register -------- 
+;- -------- DBGU_CR : (DBGU Offset: 0x0) Debug Unit Control Register --------
 AT91C_US_RSTRX            EQU (0x1:SHL:2) ;- (DBGU) Reset Receiver
 AT91C_US_RSTTX            EQU (0x1:SHL:3) ;- (DBGU) Reset Transmitter
 AT91C_US_RXEN             EQU (0x1:SHL:4) ;- (DBGU) Receiver Enable
@@ -146,7 +146,7 @@ AT91C_US_RXDIS            EQU (0x1:SHL:5) ;- (DBGU) Receiver Disable
 AT91C_US_TXEN             EQU (0x1:SHL:6) ;- (DBGU) Transmitter Enable
 AT91C_US_TXDIS            EQU (0x1:SHL:7) ;- (DBGU) Transmitter Disable
 AT91C_US_RSTSTA           EQU (0x1:SHL:8) ;- (DBGU) Reset Status Bits
-;- -------- DBGU_MR : (DBGU Offset: 0x4) Debug Unit Mode Register -------- 
+;- -------- DBGU_MR : (DBGU Offset: 0x4) Debug Unit Mode Register --------
 AT91C_US_PAR              EQU (0x7:SHL:9) ;- (DBGU) Parity type
 AT91C_US_PAR_EVEN         EQU (0x0:SHL:9) ;- (DBGU) Even Parity
 AT91C_US_PAR_ODD          EQU (0x1:SHL:9) ;- (DBGU) Odd Parity
@@ -159,7 +159,7 @@ AT91C_US_CHMODE_NORMAL    EQU (0x0:SHL:14) ;- (DBGU) Normal Mode: The USART chan
 AT91C_US_CHMODE_AUTO      EQU (0x1:SHL:14) ;- (DBGU) Automatic Echo: Receiver Data Input is connected to the TXD pin.
 AT91C_US_CHMODE_LOCAL     EQU (0x2:SHL:14) ;- (DBGU) Local Loopback: Transmitter Output Signal is connected to Receiver Input Signal.
 AT91C_US_CHMODE_REMOTE    EQU (0x3:SHL:14) ;- (DBGU) Remote Loopback: RXD pin is internally connected to TXD pin.
-;- -------- DBGU_IER : (DBGU Offset: 0x8) Debug Unit Interrupt Enable Register -------- 
+;- -------- DBGU_IER : (DBGU Offset: 0x8) Debug Unit Interrupt Enable Register --------
 AT91C_US_RXRDY            EQU (0x1:SHL:0) ;- (DBGU) RXRDY Interrupt
 AT91C_US_TXRDY            EQU (0x1:SHL:1) ;- (DBGU) TXRDY Interrupt
 AT91C_US_ENDRX            EQU (0x1:SHL:3) ;- (DBGU) End of Receive Transfer Interrupt
@@ -172,10 +172,10 @@ AT91C_US_TXBUFE           EQU (0x1:SHL:11) ;- (DBGU) TXBUFE Interrupt
 AT91C_US_RXBUFF           EQU (0x1:SHL:12) ;- (DBGU) RXBUFF Interrupt
 AT91C_US_COMM_TX          EQU (0x1:SHL:30) ;- (DBGU) COMM_TX Interrupt
 AT91C_US_COMM_RX          EQU (0x1:SHL:31) ;- (DBGU) COMM_RX Interrupt
-;- -------- DBGU_IDR : (DBGU Offset: 0xc) Debug Unit Interrupt Disable Register -------- 
-;- -------- DBGU_IMR : (DBGU Offset: 0x10) Debug Unit Interrupt Mask Register -------- 
-;- -------- DBGU_CSR : (DBGU Offset: 0x14) Debug Unit Channel Status Register -------- 
-;- -------- DBGU_FNTR : (DBGU Offset: 0x48) Debug Unit FORCE_NTRST Register -------- 
+;- -------- DBGU_IDR : (DBGU Offset: 0xc) Debug Unit Interrupt Disable Register --------
+;- -------- DBGU_IMR : (DBGU Offset: 0x10) Debug Unit Interrupt Mask Register --------
+;- -------- DBGU_CSR : (DBGU Offset: 0x14) Debug Unit Channel Status Register --------
+;- -------- DBGU_FNTR : (DBGU Offset: 0x48) Debug Unit FORCE_NTRST Register --------
 AT91C_US_FORCE_NTRST      EQU (0x1:SHL:0) ;- (DBGU) Force NTRST in JTAG
 
 ;- *****************************************************************************
@@ -226,14 +226,14 @@ CKGR_MOR        #  4 ;- Main Oscillator Register
 CKGR_MCFR       #  4 ;- Main Clock  Frequency Register
                 #  4 ;- Reserved
 CKGR_PLLR       #  4 ;- PLL Register
-;- -------- CKGR_MOR : (CKGR Offset: 0x0) Main Oscillator Register -------- 
+;- -------- CKGR_MOR : (CKGR Offset: 0x0) Main Oscillator Register --------
 AT91C_CKGR_MOSCEN         EQU (0x1:SHL:0) ;- (CKGR) Main Oscillator Enable
 AT91C_CKGR_OSCBYPASS      EQU (0x1:SHL:1) ;- (CKGR) Main Oscillator Bypass
 AT91C_CKGR_OSCOUNT        EQU (0xFF:SHL:8) ;- (CKGR) Main Oscillator Start-up Time
-;- -------- CKGR_MCFR : (CKGR Offset: 0x4) Main Clock Frequency Register -------- 
+;- -------- CKGR_MCFR : (CKGR Offset: 0x4) Main Clock Frequency Register --------
 AT91C_CKGR_MAINF          EQU (0xFFFF:SHL:0) ;- (CKGR) Main Clock Frequency
 AT91C_CKGR_MAINRDY        EQU (0x1:SHL:16) ;- (CKGR) Main Clock Ready
-;- -------- CKGR_PLLR : (CKGR Offset: 0xc) PLL B Register -------- 
+;- -------- CKGR_PLLR : (CKGR Offset: 0xc) PLL B Register --------
 AT91C_CKGR_DIV            EQU (0xFF:SHL:0) ;- (CKGR) Divider Selected
 AT91C_CKGR_DIV_0          EQU (0x0) ;- (CKGR) Divider output is 0
 AT91C_CKGR_DIV_BYPASS     EQU (0x1) ;- (CKGR) Divider is bypassed
@@ -273,19 +273,19 @@ PMC_IER         #  4 ;- Interrupt Enable Register
 PMC_IDR         #  4 ;- Interrupt Disable Register
 PMC_SR          #  4 ;- Status Register
 PMC_IMR         #  4 ;- Interrupt Mask Register
-;- -------- PMC_SCER : (PMC Offset: 0x0) System Clock Enable Register -------- 
+;- -------- PMC_SCER : (PMC Offset: 0x0) System Clock Enable Register --------
 AT91C_PMC_PCK             EQU (0x1:SHL:0) ;- (PMC) Processor Clock
 AT91C_PMC_UDP             EQU (0x1:SHL:7) ;- (PMC) USB Device Port Clock
 AT91C_PMC_PCK0            EQU (0x1:SHL:8) ;- (PMC) Programmable Clock Output
 AT91C_PMC_PCK1            EQU (0x1:SHL:9) ;- (PMC) Programmable Clock Output
 AT91C_PMC_PCK2            EQU (0x1:SHL:10) ;- (PMC) Programmable Clock Output
 AT91C_PMC_PCK3            EQU (0x1:SHL:11) ;- (PMC) Programmable Clock Output
-;- -------- PMC_SCDR : (PMC Offset: 0x4) System Clock Disable Register -------- 
-;- -------- PMC_SCSR : (PMC Offset: 0x8) System Clock Status Register -------- 
-;- -------- CKGR_MOR : (PMC Offset: 0x20) Main Oscillator Register -------- 
-;- -------- CKGR_MCFR : (PMC Offset: 0x24) Main Clock Frequency Register -------- 
-;- -------- CKGR_PLLR : (PMC Offset: 0x2c) PLL B Register -------- 
-;- -------- PMC_MCKR : (PMC Offset: 0x30) Master Clock Register -------- 
+;- -------- PMC_SCDR : (PMC Offset: 0x4) System Clock Disable Register --------
+;- -------- PMC_SCSR : (PMC Offset: 0x8) System Clock Status Register --------
+;- -------- CKGR_MOR : (PMC Offset: 0x20) Main Oscillator Register --------
+;- -------- CKGR_MCFR : (PMC Offset: 0x24) Main Clock Frequency Register --------
+;- -------- CKGR_PLLR : (PMC Offset: 0x2c) PLL B Register --------
+;- -------- PMC_MCKR : (PMC Offset: 0x30) Master Clock Register --------
 AT91C_PMC_CSS             EQU (0x3:SHL:0) ;- (PMC) Programmable Clock Selection
 AT91C_PMC_CSS_SLOW_CLK    EQU (0x0) ;- (PMC) Slow Clock is selected
 AT91C_PMC_CSS_MAIN_CLK    EQU (0x1) ;- (PMC) Main Clock is selected
@@ -298,8 +298,8 @@ AT91C_PMC_PRES_CLK_8      EQU (0x3:SHL:2) ;- (PMC) Selected clock divided by 8
 AT91C_PMC_PRES_CLK_16     EQU (0x4:SHL:2) ;- (PMC) Selected clock divided by 16
 AT91C_PMC_PRES_CLK_32     EQU (0x5:SHL:2) ;- (PMC) Selected clock divided by 32
 AT91C_PMC_PRES_CLK_64     EQU (0x6:SHL:2) ;- (PMC) Selected clock divided by 64
-;- -------- PMC_PCKR : (PMC Offset: 0x40) Programmable Clock Register -------- 
-;- -------- PMC_IER : (PMC Offset: 0x60) PMC Interrupt Enable Register -------- 
+;- -------- PMC_PCKR : (PMC Offset: 0x40) Programmable Clock Register --------
+;- -------- PMC_IER : (PMC Offset: 0x60) PMC Interrupt Enable Register --------
 AT91C_PMC_MOSCS           EQU (0x1:SHL:0) ;- (PMC) MOSC Status/Enable/Disable/Mask
 AT91C_PMC_LOCK            EQU (0x1:SHL:2) ;- (PMC) PLL Status/Enable/Disable/Mask
 AT91C_PMC_MCKRDY          EQU (0x1:SHL:3) ;- (PMC) MCK_RDY Status/Enable/Disable/Mask
@@ -307,9 +307,9 @@ AT91C_PMC_PCK0RDY         EQU (0x1:SHL:8) ;- (PMC) PCK0_RDY Status/Enable/Disabl
 AT91C_PMC_PCK1RDY         EQU (0x1:SHL:9) ;- (PMC) PCK1_RDY Status/Enable/Disable/Mask
 AT91C_PMC_PCK2RDY         EQU (0x1:SHL:10) ;- (PMC) PCK2_RDY Status/Enable/Disable/Mask
 AT91C_PMC_PCK3RDY         EQU (0x1:SHL:11) ;- (PMC) PCK3_RDY Status/Enable/Disable/Mask
-;- -------- PMC_IDR : (PMC Offset: 0x64) PMC Interrupt Disable Register -------- 
-;- -------- PMC_SR : (PMC Offset: 0x68) PMC Status Register -------- 
-;- -------- PMC_IMR : (PMC Offset: 0x6c) PMC Interrupt Mask Register -------- 
+;- -------- PMC_IDR : (PMC Offset: 0x64) PMC Interrupt Disable Register --------
+;- -------- PMC_SR : (PMC Offset: 0x68) PMC Status Register --------
+;- -------- PMC_IMR : (PMC Offset: 0x6c) PMC Interrupt Mask Register --------
 
 ;- *****************************************************************************
 ;-              SOFTWARE API DEFINITION  FOR Reset Controller Interface
@@ -318,12 +318,12 @@ AT91C_PMC_PCK3RDY         EQU (0x1:SHL:11) ;- (PMC) PCK3_RDY Status/Enable/Disab
 RSTC_RCR        #  4 ;- Reset Control Register
 RSTC_RSR        #  4 ;- Reset Status Register
 RSTC_RMR        #  4 ;- Reset Mode Register
-;- -------- RSTC_RCR : (RSTC Offset: 0x0) Reset Control Register -------- 
+;- -------- RSTC_RCR : (RSTC Offset: 0x0) Reset Control Register --------
 AT91C_RSTC_PROCRST        EQU (0x1:SHL:0) ;- (RSTC) Processor Reset
 AT91C_RSTC_PERRST         EQU (0x1:SHL:2) ;- (RSTC) Peripheral Reset
 AT91C_RSTC_EXTRST         EQU (0x1:SHL:3) ;- (RSTC) External Reset
 AT91C_RSTC_KEY            EQU (0xFF:SHL:24) ;- (RSTC) Password
-;- -------- RSTC_RSR : (RSTC Offset: 0x4) Reset Status Register -------- 
+;- -------- RSTC_RSR : (RSTC Offset: 0x4) Reset Status Register --------
 AT91C_RSTC_URSTS          EQU (0x1:SHL:0) ;- (RSTC) User Reset Status
 AT91C_RSTC_BODSTS         EQU (0x1:SHL:1) ;- (RSTC) Brownout Detection Status
 AT91C_RSTC_RSTTYP         EQU (0x7:SHL:8) ;- (RSTC) Reset Type
@@ -335,7 +335,7 @@ AT91C_RSTC_RSTTYP_USER    EQU (0x4:SHL:8) ;- (RSTC) User Reset. NRST pin detecte
 AT91C_RSTC_RSTTYP_BROWNOUT EQU (0x5:SHL:8) ;- (RSTC) Brownout Reset occured.
 AT91C_RSTC_NRSTL          EQU (0x1:SHL:16) ;- (RSTC) NRST pin level
 AT91C_RSTC_SRCMP          EQU (0x1:SHL:17) ;- (RSTC) Software Reset Command in Progress.
-;- -------- RSTC_RMR : (RSTC Offset: 0x8) Reset Mode Register -------- 
+;- -------- RSTC_RMR : (RSTC Offset: 0x8) Reset Mode Register --------
 AT91C_RSTC_URSTEN         EQU (0x1:SHL:0) ;- (RSTC) User Reset Enable
 AT91C_RSTC_URSTIEN        EQU (0x1:SHL:4) ;- (RSTC) User Reset Interrupt Enable
 AT91C_RSTC_ERSTL          EQU (0xF:SHL:8) ;- (RSTC) User Reset Length
@@ -349,16 +349,16 @@ RTTC_RTMR       #  4 ;- Real-time Mode Register
 RTTC_RTAR       #  4 ;- Real-time Alarm Register
 RTTC_RTVR       #  4 ;- Real-time Value Register
 RTTC_RTSR       #  4 ;- Real-time Status Register
-;- -------- RTTC_RTMR : (RTTC Offset: 0x0) Real-time Mode Register -------- 
+;- -------- RTTC_RTMR : (RTTC Offset: 0x0) Real-time Mode Register --------
 AT91C_RTTC_RTPRES         EQU (0xFFFF:SHL:0) ;- (RTTC) Real-time Timer Prescaler Value
 AT91C_RTTC_ALMIEN         EQU (0x1:SHL:16) ;- (RTTC) Alarm Interrupt Enable
 AT91C_RTTC_RTTINCIEN      EQU (0x1:SHL:17) ;- (RTTC) Real Time Timer Increment Interrupt Enable
 AT91C_RTTC_RTTRST         EQU (0x1:SHL:18) ;- (RTTC) Real Time Timer Restart
-;- -------- RTTC_RTAR : (RTTC Offset: 0x4) Real-time Alarm Register -------- 
+;- -------- RTTC_RTAR : (RTTC Offset: 0x4) Real-time Alarm Register --------
 AT91C_RTTC_ALMV           EQU (0x0:SHL:0) ;- (RTTC) Alarm Value
-;- -------- RTTC_RTVR : (RTTC Offset: 0x8) Current Real-time Value Register -------- 
+;- -------- RTTC_RTVR : (RTTC Offset: 0x8) Current Real-time Value Register --------
 AT91C_RTTC_CRTV           EQU (0x0:SHL:0) ;- (RTTC) Current Real-time Value
-;- -------- RTTC_RTSR : (RTTC Offset: 0xc) Real-time Status Register -------- 
+;- -------- RTTC_RTSR : (RTTC Offset: 0xc) Real-time Status Register --------
 AT91C_RTTC_ALMS           EQU (0x1:SHL:0) ;- (RTTC) Real-time Alarm Status
 AT91C_RTTC_RTTINC         EQU (0x1:SHL:1) ;- (RTTC) Real-time Timer Increment
 
@@ -370,16 +370,16 @@ PITC_PIMR       #  4 ;- Period Interval Mode Register
 PITC_PISR       #  4 ;- Period Interval Status Register
 PITC_PIVR       #  4 ;- Period Interval Value Register
 PITC_PIIR       #  4 ;- Period Interval Image Register
-;- -------- PITC_PIMR : (PITC Offset: 0x0) Periodic Interval Mode Register -------- 
+;- -------- PITC_PIMR : (PITC Offset: 0x0) Periodic Interval Mode Register --------
 AT91C_PITC_PIV            EQU (0xFFFFF:SHL:0) ;- (PITC) Periodic Interval Value
 AT91C_PITC_PITEN          EQU (0x1:SHL:24) ;- (PITC) Periodic Interval Timer Enabled
 AT91C_PITC_PITIEN         EQU (0x1:SHL:25) ;- (PITC) Periodic Interval Timer Interrupt Enable
-;- -------- PITC_PISR : (PITC Offset: 0x4) Periodic Interval Status Register -------- 
+;- -------- PITC_PISR : (PITC Offset: 0x4) Periodic Interval Status Register --------
 AT91C_PITC_PITS           EQU (0x1:SHL:0) ;- (PITC) Periodic Interval Timer Status
-;- -------- PITC_PIVR : (PITC Offset: 0x8) Periodic Interval Value Register -------- 
+;- -------- PITC_PIVR : (PITC Offset: 0x8) Periodic Interval Value Register --------
 AT91C_PITC_CPIV           EQU (0xFFFFF:SHL:0) ;- (PITC) Current Periodic Interval Value
 AT91C_PITC_PICNT          EQU (0xFFF:SHL:20) ;- (PITC) Periodic Interval Counter
-;- -------- PITC_PIIR : (PITC Offset: 0xc) Periodic Interval Image Register -------- 
+;- -------- PITC_PIIR : (PITC Offset: 0xc) Periodic Interval Image Register --------
 
 ;- *****************************************************************************
 ;-              SOFTWARE API DEFINITION  FOR Watchdog Timer Controller Interface
@@ -388,10 +388,10 @@ AT91C_PITC_PICNT          EQU (0xFFF:SHL:20) ;- (PITC) Periodic Interval Counter
 WDTC_WDCR       #  4 ;- Watchdog Control Register
 WDTC_WDMR       #  4 ;- Watchdog Mode Register
 WDTC_WDSR       #  4 ;- Watchdog Status Register
-;- -------- WDTC_WDCR : (WDTC Offset: 0x0) Periodic Interval Image Register -------- 
+;- -------- WDTC_WDCR : (WDTC Offset: 0x0) Periodic Interval Image Register --------
 AT91C_WDTC_WDRSTT         EQU (0x1:SHL:0) ;- (WDTC) Watchdog Restart
 AT91C_WDTC_KEY            EQU (0xFF:SHL:24) ;- (WDTC) Watchdog KEY Password
-;- -------- WDTC_WDMR : (WDTC Offset: 0x4) Watchdog Mode Register -------- 
+;- -------- WDTC_WDMR : (WDTC Offset: 0x4) Watchdog Mode Register --------
 AT91C_WDTC_WDV            EQU (0xFFF:SHL:0) ;- (WDTC) Watchdog Timer Restart
 AT91C_WDTC_WDFIEN         EQU (0x1:SHL:12) ;- (WDTC) Watchdog Fault Interrupt Enable
 AT91C_WDTC_WDRSTEN        EQU (0x1:SHL:13) ;- (WDTC) Watchdog Reset Enable
@@ -400,7 +400,7 @@ AT91C_WDTC_WDDIS          EQU (0x1:SHL:15) ;- (WDTC) Watchdog Disable
 AT91C_WDTC_WDD            EQU (0xFFF:SHL:16) ;- (WDTC) Watchdog Delta Value
 AT91C_WDTC_WDDBGHLT       EQU (0x1:SHL:28) ;- (WDTC) Watchdog Debug Halt
 AT91C_WDTC_WDIDLEHLT      EQU (0x1:SHL:29) ;- (WDTC) Watchdog Idle Halt
-;- -------- WDTC_WDSR : (WDTC Offset: 0x8) Watchdog Status Register -------- 
+;- -------- WDTC_WDSR : (WDTC Offset: 0x8) Watchdog Status Register --------
 AT91C_WDTC_WDUNF          EQU (0x1:SHL:0) ;- (WDTC) Watchdog Underflow
 AT91C_WDTC_WDERR          EQU (0x1:SHL:1) ;- (WDTC) Watchdog Error
 
@@ -409,7 +409,7 @@ AT91C_WDTC_WDERR          EQU (0x1:SHL:1) ;- (WDTC) Watchdog Error
 ;- *****************************************************************************
                 ^ 0 ;- AT91S_VREG
 VREG_MR         #  4 ;- Voltage Regulator Mode Register
-;- -------- VREG_MR : (VREG Offset: 0x0) Voltage Regulator Mode Register -------- 
+;- -------- VREG_MR : (VREG Offset: 0x0) Voltage Regulator Mode Register --------
 AT91C_VREG_PSTDBY         EQU (0x1:SHL:0) ;- (VREG) Voltage Regulator Power Standby Mode
 
 ;- *****************************************************************************
@@ -423,9 +423,9 @@ MC_AASR         #  4 ;- MC Abort Address Status Register
 MC_FMR          #  4 ;- MC Flash Mode Register
 MC_FCR          #  4 ;- MC Flash Command Register
 MC_FSR          #  4 ;- MC Flash Status Register
-;- -------- MC_RCR : (MC Offset: 0x0) MC Remap Control Register -------- 
+;- -------- MC_RCR : (MC Offset: 0x0) MC Remap Control Register --------
 AT91C_MC_RCB              EQU (0x1:SHL:0) ;- (MC) Remap Command Bit
-;- -------- MC_ASR : (MC Offset: 0x4) MC Abort Status Register -------- 
+;- -------- MC_ASR : (MC Offset: 0x4) MC Abort Status Register --------
 AT91C_MC_UNDADD           EQU (0x1:SHL:0) ;- (MC) Undefined Addess Abort Status
 AT91C_MC_MISADD           EQU (0x1:SHL:1) ;- (MC) Misaligned Addess Abort Status
 AT91C_MC_ABTSZ            EQU (0x3:SHL:8) ;- (MC) Abort Size Status
@@ -440,7 +440,7 @@ AT91C_MC_MST0             EQU (0x1:SHL:16) ;- (MC) Master 0 Abort Source
 AT91C_MC_MST1             EQU (0x1:SHL:17) ;- (MC) Master 1 Abort Source
 AT91C_MC_SVMST0           EQU (0x1:SHL:24) ;- (MC) Saved Master 0 Abort Source
 AT91C_MC_SVMST1           EQU (0x1:SHL:25) ;- (MC) Saved Master 1 Abort Source
-;- -------- MC_FMR : (MC Offset: 0x60) MC Flash Mode Register -------- 
+;- -------- MC_FMR : (MC Offset: 0x60) MC Flash Mode Register --------
 AT91C_MC_FRDY             EQU (0x1:SHL:0) ;- (MC) Flash Ready
 AT91C_MC_LOCKE            EQU (0x1:SHL:2) ;- (MC) Lock Error
 AT91C_MC_PROGE            EQU (0x1:SHL:3) ;- (MC) Programming Error
@@ -451,7 +451,7 @@ AT91C_MC_FWS_1FWS         EQU (0x1:SHL:8) ;- (MC) 2 cycles for Read, 3 for Write
 AT91C_MC_FWS_2FWS         EQU (0x2:SHL:8) ;- (MC) 3 cycles for Read, 4 for Write operations
 AT91C_MC_FWS_3FWS         EQU (0x3:SHL:8) ;- (MC) 4 cycles for Read, 4 for Write operations
 AT91C_MC_FMCN             EQU (0xFF:SHL:16) ;- (MC) Flash Microsecond Cycle Number
-;- -------- MC_FCR : (MC Offset: 0x64) MC Flash Command Register -------- 
+;- -------- MC_FCR : (MC Offset: 0x64) MC Flash Command Register --------
 AT91C_MC_FCMD             EQU (0xF:SHL:0) ;- (MC) Flash Command
 AT91C_MC_FCMD_START_PROG  EQU (0x1) ;- (MC) Starts the programming of th epage specified by PAGEN.
 AT91C_MC_FCMD_LOCK        EQU (0x2) ;- (MC) Starts a lock sequence of the sector defined by the bits 4 to 7 of the field PAGEN.
@@ -463,7 +463,7 @@ AT91C_MC_FCMD_CLR_GP_NVM  EQU (0xD) ;- (MC) Clear General Purpose NVM bits.
 AT91C_MC_FCMD_SET_SECURITY EQU (0xF) ;- (MC) Set Security Bit.
 AT91C_MC_PAGEN            EQU (0x3FF:SHL:8) ;- (MC) Page Number
 AT91C_MC_KEY              EQU (0xFF:SHL:24) ;- (MC) Writing Protect Key
-;- -------- MC_FSR : (MC Offset: 0x68) MC Flash Command Register -------- 
+;- -------- MC_FSR : (MC Offset: 0x68) MC Flash Command Register --------
 AT91C_MC_SECURITY         EQU (0x1:SHL:4) ;- (MC) Security Bit Status
 AT91C_MC_GPNVM0           EQU (0x1:SHL:8) ;- (MC) Sector 0 Lock Status
 AT91C_MC_GPNVM1           EQU (0x1:SHL:9) ;- (MC) Sector 1 Lock Status
@@ -515,12 +515,12 @@ SPI_TNPR        #  4 ;- Transmit Next Pointer Register
 SPI_TNCR        #  4 ;- Transmit Next Counter Register
 SPI_PTCR        #  4 ;- PDC Transfer Control Register
 SPI_PTSR        #  4 ;- PDC Transfer Status Register
-;- -------- SPI_CR : (SPI Offset: 0x0) SPI Control Register -------- 
+;- -------- SPI_CR : (SPI Offset: 0x0) SPI Control Register --------
 AT91C_SPI_SPIEN           EQU (0x1:SHL:0) ;- (SPI) SPI Enable
 AT91C_SPI_SPIDIS          EQU (0x1:SHL:1) ;- (SPI) SPI Disable
 AT91C_SPI_SWRST           EQU (0x1:SHL:7) ;- (SPI) SPI Software reset
 AT91C_SPI_LASTXFER        EQU (0x1:SHL:24) ;- (SPI) SPI Last Transfer
-;- -------- SPI_MR : (SPI Offset: 0x4) SPI Mode Register -------- 
+;- -------- SPI_MR : (SPI Offset: 0x4) SPI Mode Register --------
 AT91C_SPI_MSTR            EQU (0x1:SHL:0) ;- (SPI) Master/Slave Mode
 AT91C_SPI_PS              EQU (0x1:SHL:1) ;- (SPI) Peripheral Select
 AT91C_SPI_PS_FIXED        EQU (0x0:SHL:1) ;- (SPI) Fixed Peripheral Select
@@ -531,13 +531,13 @@ AT91C_SPI_MODFDIS         EQU (0x1:SHL:4) ;- (SPI) Mode Fault Detection
 AT91C_SPI_LLB             EQU (0x1:SHL:7) ;- (SPI) Clock Selection
 AT91C_SPI_PCS             EQU (0xF:SHL:16) ;- (SPI) Peripheral Chip Select
 AT91C_SPI_DLYBCS          EQU (0xFF:SHL:24) ;- (SPI) Delay Between Chip Selects
-;- -------- SPI_RDR : (SPI Offset: 0x8) Receive Data Register -------- 
+;- -------- SPI_RDR : (SPI Offset: 0x8) Receive Data Register --------
 AT91C_SPI_RD              EQU (0xFFFF:SHL:0) ;- (SPI) Receive Data
 AT91C_SPI_RPCS            EQU (0xF:SHL:16) ;- (SPI) Peripheral Chip Select Status
-;- -------- SPI_TDR : (SPI Offset: 0xc) Transmit Data Register -------- 
+;- -------- SPI_TDR : (SPI Offset: 0xc) Transmit Data Register --------
 AT91C_SPI_TD              EQU (0xFFFF:SHL:0) ;- (SPI) Transmit Data
 AT91C_SPI_TPCS            EQU (0xF:SHL:16) ;- (SPI) Peripheral Chip Select Status
-;- -------- SPI_SR : (SPI Offset: 0x10) Status Register -------- 
+;- -------- SPI_SR : (SPI Offset: 0x10) Status Register --------
 AT91C_SPI_RDRF            EQU (0x1:SHL:0) ;- (SPI) Receive Data Register Full
 AT91C_SPI_TDRE            EQU (0x1:SHL:1) ;- (SPI) Transmit Data Register Empty
 AT91C_SPI_MODF            EQU (0x1:SHL:2) ;- (SPI) Mode Fault Error
@@ -549,10 +549,10 @@ AT91C_SPI_TXBUFE          EQU (0x1:SHL:7) ;- (SPI) TXBUFE Interrupt
 AT91C_SPI_NSSR            EQU (0x1:SHL:8) ;- (SPI) NSSR Interrupt
 AT91C_SPI_TXEMPTY         EQU (0x1:SHL:9) ;- (SPI) TXEMPTY Interrupt
 AT91C_SPI_SPIENS          EQU (0x1:SHL:16) ;- (SPI) Enable Status
-;- -------- SPI_IER : (SPI Offset: 0x14) Interrupt Enable Register -------- 
-;- -------- SPI_IDR : (SPI Offset: 0x18) Interrupt Disable Register -------- 
-;- -------- SPI_IMR : (SPI Offset: 0x1c) Interrupt Mask Register -------- 
-;- -------- SPI_CSR : (SPI Offset: 0x30) Chip Select Register -------- 
+;- -------- SPI_IER : (SPI Offset: 0x14) Interrupt Enable Register --------
+;- -------- SPI_IDR : (SPI Offset: 0x18) Interrupt Disable Register --------
+;- -------- SPI_IMR : (SPI Offset: 0x1c) Interrupt Mask Register --------
+;- -------- SPI_CSR : (SPI Offset: 0x30) Chip Select Register --------
 AT91C_SPI_CPOL            EQU (0x1:SHL:0) ;- (SPI) Clock Polarity
 AT91C_SPI_NCPHA           EQU (0x1:SHL:1) ;- (SPI) Clock Phase
 AT91C_SPI_CSAAT           EQU (0x1:SHL:3) ;- (SPI) Chip Select Active After Transfer
@@ -601,7 +601,7 @@ US_TNPR         #  4 ;- Transmit Next Pointer Register
 US_TNCR         #  4 ;- Transmit Next Counter Register
 US_PTCR         #  4 ;- PDC Transfer Control Register
 US_PTSR         #  4 ;- PDC Transfer Status Register
-;- -------- US_CR : (USART Offset: 0x0) Debug Unit Control Register -------- 
+;- -------- US_CR : (USART Offset: 0x0) Debug Unit Control Register --------
 AT91C_US_STTBRK           EQU (0x1:SHL:9) ;- (USART) Start Break
 AT91C_US_STPBRK           EQU (0x1:SHL:10) ;- (USART) Stop Break
 AT91C_US_STTTO            EQU (0x1:SHL:11) ;- (USART) Start Time-out
@@ -613,7 +613,7 @@ AT91C_US_DTREN            EQU (0x1:SHL:16) ;- (USART) Data Terminal ready Enable
 AT91C_US_DTRDIS           EQU (0x1:SHL:17) ;- (USART) Data Terminal ready Disable
 AT91C_US_RTSEN            EQU (0x1:SHL:18) ;- (USART) Request to Send enable
 AT91C_US_RTSDIS           EQU (0x1:SHL:19) ;- (USART) Request to Send Disable
-;- -------- US_MR : (USART Offset: 0x4) Debug Unit Mode Register -------- 
+;- -------- US_MR : (USART Offset: 0x4) Debug Unit Mode Register --------
 AT91C_US_USMODE           EQU (0xF:SHL:0) ;- (USART) Usart mode
 AT91C_US_USMODE_NORMAL    EQU (0x0) ;- (USART) Normal
 AT91C_US_USMODE_RS485     EQU (0x1) ;- (USART) RS485
@@ -646,7 +646,7 @@ AT91C_US_INACK            EQU (0x1:SHL:20) ;- (USART) Inhibit Non Acknowledge
 AT91C_US_DSNACK           EQU (0x1:SHL:21) ;- (USART) Disable Successive NACK
 AT91C_US_MAX_ITER         EQU (0x1:SHL:24) ;- (USART) Number of Repetitions
 AT91C_US_FILTER           EQU (0x1:SHL:28) ;- (USART) Receive Line Filter
-;- -------- US_IER : (USART Offset: 0x8) Debug Unit Interrupt Enable Register -------- 
+;- -------- US_IER : (USART Offset: 0x8) Debug Unit Interrupt Enable Register --------
 AT91C_US_RXBRK            EQU (0x1:SHL:2) ;- (USART) Break Received/End of Break
 AT91C_US_TIMEOUT          EQU (0x1:SHL:8) ;- (USART) Receiver Time-out
 AT91C_US_ITERATION        EQU (0x1:SHL:10) ;- (USART) Max number of Repetitions Reached
@@ -655,9 +655,9 @@ AT91C_US_RIIC             EQU (0x1:SHL:16) ;- (USART) Ring INdicator Input Chang
 AT91C_US_DSRIC            EQU (0x1:SHL:17) ;- (USART) Data Set Ready Input Change Flag
 AT91C_US_DCDIC            EQU (0x1:SHL:18) ;- (USART) Data Carrier Flag
 AT91C_US_CTSIC            EQU (0x1:SHL:19) ;- (USART) Clear To Send Input Change Flag
-;- -------- US_IDR : (USART Offset: 0xc) Debug Unit Interrupt Disable Register -------- 
-;- -------- US_IMR : (USART Offset: 0x10) Debug Unit Interrupt Mask Register -------- 
-;- -------- US_CSR : (USART Offset: 0x14) Debug Unit Channel Status Register -------- 
+;- -------- US_IDR : (USART Offset: 0xc) Debug Unit Interrupt Disable Register --------
+;- -------- US_IMR : (USART Offset: 0x10) Debug Unit Interrupt Mask Register --------
+;- -------- US_CSR : (USART Offset: 0x14) Debug Unit Channel Status Register --------
 AT91C_US_RI               EQU (0x1:SHL:20) ;- (USART) Image of RI Input
 AT91C_US_DSR              EQU (0x1:SHL:21) ;- (USART) Image of DSR Input
 AT91C_US_DCD              EQU (0x1:SHL:22) ;- (USART) Image of DCD Input
@@ -695,13 +695,13 @@ SSC_TNPR        #  4 ;- Transmit Next Pointer Register
 SSC_TNCR        #  4 ;- Transmit Next Counter Register
 SSC_PTCR        #  4 ;- PDC Transfer Control Register
 SSC_PTSR        #  4 ;- PDC Transfer Status Register
-;- -------- SSC_CR : (SSC Offset: 0x0) SSC Control Register -------- 
+;- -------- SSC_CR : (SSC Offset: 0x0) SSC Control Register --------
 AT91C_SSC_RXEN            EQU (0x1:SHL:0) ;- (SSC) Receive Enable
 AT91C_SSC_RXDIS           EQU (0x1:SHL:1) ;- (SSC) Receive Disable
 AT91C_SSC_TXEN            EQU (0x1:SHL:8) ;- (SSC) Transmit Enable
 AT91C_SSC_TXDIS           EQU (0x1:SHL:9) ;- (SSC) Transmit Disable
 AT91C_SSC_SWRST           EQU (0x1:SHL:15) ;- (SSC) Software Reset
-;- -------- SSC_RCMR : (SSC Offset: 0x10) SSC Receive Clock Mode Register -------- 
+;- -------- SSC_RCMR : (SSC Offset: 0x10) SSC Receive Clock Mode Register --------
 AT91C_SSC_CKS             EQU (0x3:SHL:0) ;- (SSC) Receive/Transmit Clock Selection
 AT91C_SSC_CKS_DIV         EQU (0x0) ;- (SSC) Divided Clock
 AT91C_SSC_CKS_TK          EQU (0x1) ;- (SSC) TK Clock signal
@@ -728,7 +728,7 @@ AT91C_SSC_START_0         EQU (0x8:SHL:8) ;- (SSC) Compare 0
 AT91C_SSC_STOP            EQU (0x1:SHL:12) ;- (SSC) Receive Stop Selection
 AT91C_SSC_STTDLY          EQU (0xFF:SHL:16) ;- (SSC) Receive/Transmit Start Delay
 AT91C_SSC_PERIOD          EQU (0xFF:SHL:24) ;- (SSC) Receive/Transmit Period Divider Selection
-;- -------- SSC_RFMR : (SSC Offset: 0x14) SSC Receive Frame Mode Register -------- 
+;- -------- SSC_RFMR : (SSC Offset: 0x14) SSC Receive Frame Mode Register --------
 AT91C_SSC_DATLEN          EQU (0x1F:SHL:0) ;- (SSC) Data Length
 AT91C_SSC_LOOP            EQU (0x1:SHL:5) ;- (SSC) Loop Mode
 AT91C_SSC_MSBF            EQU (0x1:SHL:7) ;- (SSC) Most Significant Bit First
@@ -742,11 +742,11 @@ AT91C_SSC_FSOS_LOW        EQU (0x3:SHL:20) ;- (SSC) Selected Receive/Transmit Fr
 AT91C_SSC_FSOS_HIGH       EQU (0x4:SHL:20) ;- (SSC) Selected Receive/Transmit Frame Sync Signal: Driver High during data transfer
 AT91C_SSC_FSOS_TOGGLE     EQU (0x5:SHL:20) ;- (SSC) Selected Receive/Transmit Frame Sync Signal: Toggling at each start of data transfer
 AT91C_SSC_FSEDGE          EQU (0x1:SHL:24) ;- (SSC) Frame Sync Edge Detection
-;- -------- SSC_TCMR : (SSC Offset: 0x18) SSC Transmit Clock Mode Register -------- 
-;- -------- SSC_TFMR : (SSC Offset: 0x1c) SSC Transmit Frame Mode Register -------- 
+;- -------- SSC_TCMR : (SSC Offset: 0x18) SSC Transmit Clock Mode Register --------
+;- -------- SSC_TFMR : (SSC Offset: 0x1c) SSC Transmit Frame Mode Register --------
 AT91C_SSC_DATDEF          EQU (0x1:SHL:5) ;- (SSC) Data Default Value
 AT91C_SSC_FSDEN           EQU (0x1:SHL:23) ;- (SSC) Frame Sync Data Enable
-;- -------- SSC_SR : (SSC Offset: 0x40) SSC Status Register -------- 
+;- -------- SSC_SR : (SSC Offset: 0x40) SSC Status Register --------
 AT91C_SSC_TXRDY           EQU (0x1:SHL:0) ;- (SSC) Transmit Ready
 AT91C_SSC_TXEMPTY         EQU (0x1:SHL:1) ;- (SSC) Transmit Empty
 AT91C_SSC_ENDTX           EQU (0x1:SHL:2) ;- (SSC) End Of Transmission
@@ -761,9 +761,9 @@ AT91C_SSC_TXSYN           EQU (0x1:SHL:10) ;- (SSC) Transmit Sync
 AT91C_SSC_RXSYN           EQU (0x1:SHL:11) ;- (SSC) Receive Sync
 AT91C_SSC_TXENA           EQU (0x1:SHL:16) ;- (SSC) Transmit Enable
 AT91C_SSC_RXENA           EQU (0x1:SHL:17) ;- (SSC) Receive Enable
-;- -------- SSC_IER : (SSC Offset: 0x44) SSC Interrupt Enable Register -------- 
-;- -------- SSC_IDR : (SSC Offset: 0x48) SSC Interrupt Disable Register -------- 
-;- -------- SSC_IMR : (SSC Offset: 0x4c) SSC Interrupt Mask Register -------- 
+;- -------- SSC_IER : (SSC Offset: 0x44) SSC Interrupt Enable Register --------
+;- -------- SSC_IDR : (SSC Offset: 0x48) SSC Interrupt Disable Register --------
+;- -------- SSC_IMR : (SSC Offset: 0x4c) SSC Interrupt Mask Register --------
 
 ;- *****************************************************************************
 ;-              SOFTWARE API DEFINITION  FOR Two-wire Interface
@@ -781,13 +781,13 @@ TWI_IDR         #  4 ;- Interrupt Disable Register
 TWI_IMR         #  4 ;- Interrupt Mask Register
 TWI_RHR         #  4 ;- Receive Holding Register
 TWI_THR         #  4 ;- Transmit Holding Register
-;- -------- TWI_CR : (TWI Offset: 0x0) TWI Control Register -------- 
+;- -------- TWI_CR : (TWI Offset: 0x0) TWI Control Register --------
 AT91C_TWI_START           EQU (0x1:SHL:0) ;- (TWI) Send a START Condition
 AT91C_TWI_STOP            EQU (0x1:SHL:1) ;- (TWI) Send a STOP Condition
 AT91C_TWI_MSEN            EQU (0x1:SHL:2) ;- (TWI) TWI Master Transfer Enabled
 AT91C_TWI_MSDIS           EQU (0x1:SHL:3) ;- (TWI) TWI Master Transfer Disabled
 AT91C_TWI_SWRST           EQU (0x1:SHL:7) ;- (TWI) Software Reset
-;- -------- TWI_MMR : (TWI Offset: 0x4) TWI Master Mode Register -------- 
+;- -------- TWI_MMR : (TWI Offset: 0x4) TWI Master Mode Register --------
 AT91C_TWI_IADRSZ          EQU (0x3:SHL:8) ;- (TWI) Internal Device Address Size
 AT91C_TWI_IADRSZ_NO       EQU (0x0:SHL:8) ;- (TWI) No internal device address
 AT91C_TWI_IADRSZ_1_BYTE   EQU (0x1:SHL:8) ;- (TWI) One-byte internal device address
@@ -795,20 +795,20 @@ AT91C_TWI_IADRSZ_2_BYTE   EQU (0x2:SHL:8) ;- (TWI) Two-byte internal device addr
 AT91C_TWI_IADRSZ_3_BYTE   EQU (0x3:SHL:8) ;- (TWI) Three-byte internal device address
 AT91C_TWI_MREAD           EQU (0x1:SHL:12) ;- (TWI) Master Read Direction
 AT91C_TWI_DADR            EQU (0x7F:SHL:16) ;- (TWI) Device Address
-;- -------- TWI_CWGR : (TWI Offset: 0x10) TWI Clock Waveform Generator Register -------- 
+;- -------- TWI_CWGR : (TWI Offset: 0x10) TWI Clock Waveform Generator Register --------
 AT91C_TWI_CLDIV           EQU (0xFF:SHL:0) ;- (TWI) Clock Low Divider
 AT91C_TWI_CHDIV           EQU (0xFF:SHL:8) ;- (TWI) Clock High Divider
 AT91C_TWI_CKDIV           EQU (0x7:SHL:16) ;- (TWI) Clock Divider
-;- -------- TWI_SR : (TWI Offset: 0x20) TWI Status Register -------- 
+;- -------- TWI_SR : (TWI Offset: 0x20) TWI Status Register --------
 AT91C_TWI_TXCOMP          EQU (0x1:SHL:0) ;- (TWI) Transmission Completed
 AT91C_TWI_RXRDY           EQU (0x1:SHL:1) ;- (TWI) Receive holding register ReaDY
 AT91C_TWI_TXRDY           EQU (0x1:SHL:2) ;- (TWI) Transmit holding register ReaDY
 AT91C_TWI_OVRE            EQU (0x1:SHL:6) ;- (TWI) Overrun Error
 AT91C_TWI_UNRE            EQU (0x1:SHL:7) ;- (TWI) Underrun Error
 AT91C_TWI_NACK            EQU (0x1:SHL:8) ;- (TWI) Not Acknowledged
-;- -------- TWI_IER : (TWI Offset: 0x24) TWI Interrupt Enable Register -------- 
-;- -------- TWI_IDR : (TWI Offset: 0x28) TWI Interrupt Disable Register -------- 
-;- -------- TWI_IMR : (TWI Offset: 0x2c) TWI Interrupt Mask Register -------- 
+;- -------- TWI_IER : (TWI Offset: 0x24) TWI Interrupt Enable Register --------
+;- -------- TWI_IDR : (TWI Offset: 0x28) TWI Interrupt Disable Register --------
+;- -------- TWI_IMR : (TWI Offset: 0x2c) TWI Interrupt Mask Register --------
 
 ;- *****************************************************************************
 ;-              SOFTWARE API DEFINITION  FOR PWMC Channel Interface
@@ -820,21 +820,21 @@ PWMC_CPRDR      #  4 ;- Channel Period Register
 PWMC_CCNTR      #  4 ;- Channel Counter Register
 PWMC_CUPDR      #  4 ;- Channel Update Register
 PWMC_Reserved   # 12 ;- Reserved
-;- -------- PWMC_CMR : (PWMC_CH Offset: 0x0) PWMC Channel Mode Register -------- 
+;- -------- PWMC_CMR : (PWMC_CH Offset: 0x0) PWMC Channel Mode Register --------
 AT91C_PWMC_CPRE           EQU (0xF:SHL:0) ;- (PWMC_CH) Channel Pre-scaler : PWMC_CLKx
-AT91C_PWMC_CPRE_MCK       EQU (0x0) ;- (PWMC_CH) 
-AT91C_PWMC_CPRE_MCKA      EQU (0xB) ;- (PWMC_CH) 
-AT91C_PWMC_CPRE_MCKB      EQU (0xC) ;- (PWMC_CH) 
+AT91C_PWMC_CPRE_MCK       EQU (0x0) ;- (PWMC_CH)
+AT91C_PWMC_CPRE_MCKA      EQU (0xB) ;- (PWMC_CH)
+AT91C_PWMC_CPRE_MCKB      EQU (0xC) ;- (PWMC_CH)
 AT91C_PWMC_CALG           EQU (0x1:SHL:8) ;- (PWMC_CH) Channel Alignment
 AT91C_PWMC_CPOL           EQU (0x1:SHL:9) ;- (PWMC_CH) Channel Polarity
 AT91C_PWMC_CPD            EQU (0x1:SHL:10) ;- (PWMC_CH) Channel Update Period
-;- -------- PWMC_CDTYR : (PWMC_CH Offset: 0x4) PWMC Channel Duty Cycle Register -------- 
+;- -------- PWMC_CDTYR : (PWMC_CH Offset: 0x4) PWMC Channel Duty Cycle Register --------
 AT91C_PWMC_CDTY           EQU (0x0:SHL:0) ;- (PWMC_CH) Channel Duty Cycle
-;- -------- PWMC_CPRDR : (PWMC_CH Offset: 0x8) PWMC Channel Period Register -------- 
+;- -------- PWMC_CPRDR : (PWMC_CH Offset: 0x8) PWMC Channel Period Register --------
 AT91C_PWMC_CPRD           EQU (0x0:SHL:0) ;- (PWMC_CH) Channel Period
-;- -------- PWMC_CCNTR : (PWMC_CH Offset: 0xc) PWMC Channel Counter Register -------- 
+;- -------- PWMC_CCNTR : (PWMC_CH Offset: 0xc) PWMC Channel Counter Register --------
 AT91C_PWMC_CCNT           EQU (0x0:SHL:0) ;- (PWMC_CH) Channel Counter
-;- -------- PWMC_CUPDR : (PWMC_CH Offset: 0x10) PWMC Channel Update Register -------- 
+;- -------- PWMC_CUPDR : (PWMC_CH Offset: 0x10) PWMC Channel Update Register --------
 AT91C_PWMC_CUPD           EQU (0x0:SHL:0) ;- (PWMC_CH) Channel Update
 
 ;- *****************************************************************************
@@ -853,24 +853,24 @@ PWMC_ISR        #  4 ;- PWMC Interrupt Status Register
 PWMC_VR         #  4 ;- PWMC Version Register
                 # 256 ;- Reserved
 PWMC_CH         # 96 ;- PWMC Channel
-;- -------- PWMC_MR : (PWMC Offset: 0x0) PWMC Mode Register -------- 
+;- -------- PWMC_MR : (PWMC Offset: 0x0) PWMC Mode Register --------
 AT91C_PWMC_DIVA           EQU (0xFF:SHL:0) ;- (PWMC) CLKA divide factor.
 AT91C_PWMC_PREA           EQU (0xF:SHL:8) ;- (PWMC) Divider Input Clock Prescaler A
-AT91C_PWMC_PREA_MCK       EQU (0x0:SHL:8) ;- (PWMC) 
+AT91C_PWMC_PREA_MCK       EQU (0x0:SHL:8) ;- (PWMC)
 AT91C_PWMC_DIVB           EQU (0xFF:SHL:16) ;- (PWMC) CLKB divide factor.
 AT91C_PWMC_PREB           EQU (0xF:SHL:24) ;- (PWMC) Divider Input Clock Prescaler B
-AT91C_PWMC_PREB_MCK       EQU (0x0:SHL:24) ;- (PWMC) 
-;- -------- PWMC_ENA : (PWMC Offset: 0x4) PWMC Enable Register -------- 
+AT91C_PWMC_PREB_MCK       EQU (0x0:SHL:24) ;- (PWMC)
+;- -------- PWMC_ENA : (PWMC Offset: 0x4) PWMC Enable Register --------
 AT91C_PWMC_CHID0          EQU (0x1:SHL:0) ;- (PWMC) Channel ID 0
 AT91C_PWMC_CHID1          EQU (0x1:SHL:1) ;- (PWMC) Channel ID 1
 AT91C_PWMC_CHID2          EQU (0x1:SHL:2) ;- (PWMC) Channel ID 2
 AT91C_PWMC_CHID3          EQU (0x1:SHL:3) ;- (PWMC) Channel ID 3
-;- -------- PWMC_DIS : (PWMC Offset: 0x8) PWMC Disable Register -------- 
-;- -------- PWMC_SR : (PWMC Offset: 0xc) PWMC Status Register -------- 
-;- -------- PWMC_IER : (PWMC Offset: 0x10) PWMC Interrupt Enable Register -------- 
-;- -------- PWMC_IDR : (PWMC Offset: 0x14) PWMC Interrupt Disable Register -------- 
-;- -------- PWMC_IMR : (PWMC Offset: 0x18) PWMC Interrupt Mask Register -------- 
-;- -------- PWMC_ISR : (PWMC Offset: 0x1c) PWMC Interrupt Status Register -------- 
+;- -------- PWMC_DIS : (PWMC Offset: 0x8) PWMC Disable Register --------
+;- -------- PWMC_SR : (PWMC Offset: 0xc) PWMC Status Register --------
+;- -------- PWMC_IER : (PWMC Offset: 0x10) PWMC Interrupt Enable Register --------
+;- -------- PWMC_IDR : (PWMC Offset: 0x14) PWMC Interrupt Disable Register --------
+;- -------- PWMC_IMR : (PWMC Offset: 0x18) PWMC Interrupt Mask Register --------
+;- -------- PWMC_ISR : (PWMC Offset: 0x1c) PWMC Interrupt Status Register --------
 
 ;- *****************************************************************************
 ;-              SOFTWARE API DEFINITION  FOR USB Device Interface
@@ -893,20 +893,20 @@ UDP_CSR         # 24 ;- Endpoint Control and Status Register
 UDP_FDR         # 24 ;- Endpoint FIFO Data Register
                 # 12 ;- Reserved
 UDP_TXVC        #  4 ;- Transceiver Control Register
-;- -------- UDP_FRM_NUM : (UDP Offset: 0x0) USB Frame Number Register -------- 
+;- -------- UDP_FRM_NUM : (UDP Offset: 0x0) USB Frame Number Register --------
 AT91C_UDP_FRM_NUM         EQU (0x7FF:SHL:0) ;- (UDP) Frame Number as Defined in the Packet Field Formats
 AT91C_UDP_FRM_ERR         EQU (0x1:SHL:16) ;- (UDP) Frame Error
 AT91C_UDP_FRM_OK          EQU (0x1:SHL:17) ;- (UDP) Frame OK
-;- -------- UDP_GLB_STATE : (UDP Offset: 0x4) USB Global State Register -------- 
+;- -------- UDP_GLB_STATE : (UDP Offset: 0x4) USB Global State Register --------
 AT91C_UDP_FADDEN          EQU (0x1:SHL:0) ;- (UDP) Function Address Enable
 AT91C_UDP_CONFG           EQU (0x1:SHL:1) ;- (UDP) Configured
 AT91C_UDP_ESR             EQU (0x1:SHL:2) ;- (UDP) Enable Send Resume
 AT91C_UDP_RSMINPR         EQU (0x1:SHL:3) ;- (UDP) A Resume Has Been Sent to the Host
 AT91C_UDP_RMWUPE          EQU (0x1:SHL:4) ;- (UDP) Remote Wake Up Enable
-;- -------- UDP_FADDR : (UDP Offset: 0x8) USB Function Address Register -------- 
+;- -------- UDP_FADDR : (UDP Offset: 0x8) USB Function Address Register --------
 AT91C_UDP_FADD            EQU (0xFF:SHL:0) ;- (UDP) Function Address Value
 AT91C_UDP_FEN             EQU (0x1:SHL:8) ;- (UDP) Function Enable
-;- -------- UDP_IER : (UDP Offset: 0x10) USB Interrupt Enable Register -------- 
+;- -------- UDP_IER : (UDP Offset: 0x10) USB Interrupt Enable Register --------
 AT91C_UDP_EPINT0          EQU (0x1:SHL:0) ;- (UDP) Endpoint 0 Interrupt
 AT91C_UDP_EPINT1          EQU (0x1:SHL:1) ;- (UDP) Endpoint 0 Interrupt
 AT91C_UDP_EPINT2          EQU (0x1:SHL:2) ;- (UDP) Endpoint 2 Interrupt
@@ -918,19 +918,19 @@ AT91C_UDP_RXRSM           EQU (0x1:SHL:9) ;- (UDP) USB Resume Interrupt
 AT91C_UDP_EXTRSM          EQU (0x1:SHL:10) ;- (UDP) USB External Resume Interrupt
 AT91C_UDP_SOFINT          EQU (0x1:SHL:11) ;- (UDP) USB Start Of frame Interrupt
 AT91C_UDP_WAKEUP          EQU (0x1:SHL:13) ;- (UDP) USB Resume Interrupt
-;- -------- UDP_IDR : (UDP Offset: 0x14) USB Interrupt Disable Register -------- 
-;- -------- UDP_IMR : (UDP Offset: 0x18) USB Interrupt Mask Register -------- 
-;- -------- UDP_ISR : (UDP Offset: 0x1c) USB Interrupt Status Register -------- 
+;- -------- UDP_IDR : (UDP Offset: 0x14) USB Interrupt Disable Register --------
+;- -------- UDP_IMR : (UDP Offset: 0x18) USB Interrupt Mask Register --------
+;- -------- UDP_ISR : (UDP Offset: 0x1c) USB Interrupt Status Register --------
 AT91C_UDP_ENDBUSRES       EQU (0x1:SHL:12) ;- (UDP) USB End Of Bus Reset Interrupt
-;- -------- UDP_ICR : (UDP Offset: 0x20) USB Interrupt Clear Register -------- 
-;- -------- UDP_RST_EP : (UDP Offset: 0x28) USB Reset Endpoint Register -------- 
+;- -------- UDP_ICR : (UDP Offset: 0x20) USB Interrupt Clear Register --------
+;- -------- UDP_RST_EP : (UDP Offset: 0x28) USB Reset Endpoint Register --------
 AT91C_UDP_EP0             EQU (0x1:SHL:0) ;- (UDP) Reset Endpoint 0
 AT91C_UDP_EP1             EQU (0x1:SHL:1) ;- (UDP) Reset Endpoint 1
 AT91C_UDP_EP2             EQU (0x1:SHL:2) ;- (UDP) Reset Endpoint 2
 AT91C_UDP_EP3             EQU (0x1:SHL:3) ;- (UDP) Reset Endpoint 3
 AT91C_UDP_EP4             EQU (0x1:SHL:4) ;- (UDP) Reset Endpoint 4
 AT91C_UDP_EP5             EQU (0x1:SHL:5) ;- (UDP) Reset Endpoint 5
-;- -------- UDP_CSR : (UDP Offset: 0x30) USB Endpoint Control and Status Register -------- 
+;- -------- UDP_CSR : (UDP Offset: 0x30) USB Endpoint Control and Status Register --------
 AT91C_UDP_TXCOMP          EQU (0x1:SHL:0) ;- (UDP) Generates an IN packet with data previously written in the DPR
 AT91C_UDP_RX_DATA_BK0     EQU (0x1:SHL:1) ;- (UDP) Receive Data Bank 0
 AT91C_UDP_RXSETUP         EQU (0x1:SHL:2) ;- (UDP) Sends STALL to the Host (Control endpoints)
@@ -950,8 +950,8 @@ AT91C_UDP_EPTYPE_INT_IN   EQU (0x7:SHL:8) ;- (UDP) Interrupt IN
 AT91C_UDP_DTGLE           EQU (0x1:SHL:11) ;- (UDP) Data Toggle
 AT91C_UDP_EPEDS           EQU (0x1:SHL:15) ;- (UDP) Endpoint Enable Disable
 AT91C_UDP_RXBYTECNT       EQU (0x7FF:SHL:16) ;- (UDP) Number Of Bytes Available in the FIFO
-;- -------- UDP_TXVC : (UDP Offset: 0x74) Transceiver Control Register -------- 
-AT91C_UDP_TXVDIS          EQU (0x1:SHL:8) ;- (UDP) 
+;- -------- UDP_TXVC : (UDP Offset: 0x74) Transceiver Control Register --------
+AT91C_UDP_TXVDIS          EQU (0x1:SHL:8) ;- (UDP)
 AT91C_UDP_PUON            EQU (0x1:SHL:9) ;- (UDP) Pull-up ON
 
 ;- *****************************************************************************
@@ -969,11 +969,11 @@ TC_SR           #  4 ;- Status Register
 TC_IER          #  4 ;- Interrupt Enable Register
 TC_IDR          #  4 ;- Interrupt Disable Register
 TC_IMR          #  4 ;- Interrupt Mask Register
-;- -------- TC_CCR : (TC Offset: 0x0) TC Channel Control Register -------- 
+;- -------- TC_CCR : (TC Offset: 0x0) TC Channel Control Register --------
 AT91C_TC_CLKEN            EQU (0x1:SHL:0) ;- (TC) Counter Clock Enable Command
 AT91C_TC_CLKDIS           EQU (0x1:SHL:1) ;- (TC) Counter Clock Disable Command
 AT91C_TC_SWTRG            EQU (0x1:SHL:2) ;- (TC) Software Trigger Command
-;- -------- TC_CMR : (TC Offset: 0x4) TC Channel Mode Register: Capture Mode / Waveform Mode -------- 
+;- -------- TC_CMR : (TC Offset: 0x4) TC Channel Mode Register: Capture Mode / Waveform Mode --------
 AT91C_TC_CLKS             EQU (0x7:SHL:0) ;- (TC) Clock Selection
 AT91C_TC_CLKS_TIMER_DIV1_CLOCK EQU (0x0) ;- (TC) Clock selected: TIMER_DIV1_CLOCK
 AT91C_TC_CLKS_TIMER_DIV2_CLOCK EQU (0x1) ;- (TC) Clock selected: TIMER_DIV2_CLOCK
@@ -1016,7 +1016,7 @@ AT91C_TC_WAVESEL_UPDOWN   EQU (0x1:SHL:13) ;- (TC) UPDOWN mode without automatic
 AT91C_TC_WAVESEL_UP_AUTO  EQU (0x2:SHL:13) ;- (TC) UP mode with automatic trigger on RC Compare
 AT91C_TC_WAVESEL_UPDOWN_AUTO EQU (0x3:SHL:13) ;- (TC) UPDOWN mode with automatic trigger on RC Compare
 AT91C_TC_CPCTRG           EQU (0x1:SHL:14) ;- (TC) RC Compare Trigger Enable
-AT91C_TC_WAVE             EQU (0x1:SHL:15) ;- (TC) 
+AT91C_TC_WAVE             EQU (0x1:SHL:15) ;- (TC)
 AT91C_TC_ACPA             EQU (0x3:SHL:16) ;- (TC) RA Compare Effect on TIOA
 AT91C_TC_ACPA_NONE        EQU (0x0:SHL:16) ;- (TC) Effect: none
 AT91C_TC_ACPA_SET         EQU (0x1:SHL:16) ;- (TC) Effect: set
@@ -1067,7 +1067,7 @@ AT91C_TC_BSWTRG_NONE      EQU (0x0:SHL:30) ;- (TC) Effect: none
 AT91C_TC_BSWTRG_SET       EQU (0x1:SHL:30) ;- (TC) Effect: set
 AT91C_TC_BSWTRG_CLEAR     EQU (0x2:SHL:30) ;- (TC) Effect: clear
 AT91C_TC_BSWTRG_TOGGLE    EQU (0x3:SHL:30) ;- (TC) Effect: toggle
-;- -------- TC_SR : (TC Offset: 0x20) TC Channel Status Register -------- 
+;- -------- TC_SR : (TC Offset: 0x20) TC Channel Status Register --------
 AT91C_TC_COVFS            EQU (0x1:SHL:0) ;- (TC) Counter Overflow
 AT91C_TC_LOVRS            EQU (0x1:SHL:1) ;- (TC) Load Overrun
 AT91C_TC_CPAS             EQU (0x1:SHL:2) ;- (TC) RA Compare
@@ -1079,9 +1079,9 @@ AT91C_TC_ETRGS            EQU (0x1:SHL:7) ;- (TC) External Trigger
 AT91C_TC_CLKSTA           EQU (0x1:SHL:16) ;- (TC) Clock Enabling
 AT91C_TC_MTIOA            EQU (0x1:SHL:17) ;- (TC) TIOA Mirror
 AT91C_TC_MTIOB            EQU (0x1:SHL:18) ;- (TC) TIOA Mirror
-;- -------- TC_IER : (TC Offset: 0x24) TC Channel Interrupt Enable Register -------- 
-;- -------- TC_IDR : (TC Offset: 0x28) TC Channel Interrupt Disable Register -------- 
-;- -------- TC_IMR : (TC Offset: 0x2c) TC Channel Interrupt Mask Register -------- 
+;- -------- TC_IER : (TC Offset: 0x24) TC Channel Interrupt Enable Register --------
+;- -------- TC_IDR : (TC Offset: 0x28) TC Channel Interrupt Disable Register --------
+;- -------- TC_IMR : (TC Offset: 0x2c) TC Channel Interrupt Mask Register --------
 
 ;- *****************************************************************************
 ;-              SOFTWARE API DEFINITION  FOR Timer Counter Interface
@@ -1095,9 +1095,9 @@ TCB_TC2         # 48 ;- TC Channel 2
                 # 16 ;- Reserved
 TCB_BCR         #  4 ;- TC Block Control Register
 TCB_BMR         #  4 ;- TC Block Mode Register
-;- -------- TCB_BCR : (TCB Offset: 0xc0) TC Block Control Register -------- 
+;- -------- TCB_BCR : (TCB Offset: 0xc0) TC Block Control Register --------
 AT91C_TCB_SYNC            EQU (0x1:SHL:0) ;- (TCB) Synchro Command
-;- -------- TCB_BMR : (TCB Offset: 0xc4) TC Block Mode Register -------- 
+;- -------- TCB_BMR : (TCB Offset: 0xc4) TC Block Mode Register --------
 AT91C_TCB_TC0XC0S         EQU (0x3:SHL:0) ;- (TCB) External Clock Signal 0 Selection
 AT91C_TCB_TC0XC0S_TCLK0   EQU (0x0) ;- (TCB) TCLK0 connected to XC0
 AT91C_TCB_TC0XC0S_NONE    EQU (0x1) ;- (TCB) None signal connected to XC0
@@ -1126,32 +1126,32 @@ CAN_MB_MSR      #  4 ;- MailBox Status Register
 CAN_MB_MDL      #  4 ;- MailBox Data Low Register
 CAN_MB_MDH      #  4 ;- MailBox Data High Register
 CAN_MB_MCR      #  4 ;- MailBox Control Register
-;- -------- CAN_MMR : (CAN_MB Offset: 0x0) CAN Message Mode Register -------- 
+;- -------- CAN_MMR : (CAN_MB Offset: 0x0) CAN Message Mode Register --------
 AT91C_CAN_MTIMEMARK       EQU (0xFFFF:SHL:0) ;- (CAN_MB) Mailbox Timemark
 AT91C_CAN_PRIOR           EQU (0xF:SHL:16) ;- (CAN_MB) Mailbox Priority
 AT91C_CAN_MOT             EQU (0x7:SHL:24) ;- (CAN_MB) Mailbox Object Type
-AT91C_CAN_MOT_DIS         EQU (0x0:SHL:24) ;- (CAN_MB) 
-AT91C_CAN_MOT_RX          EQU (0x1:SHL:24) ;- (CAN_MB) 
-AT91C_CAN_MOT_RXOVERWRITE EQU (0x2:SHL:24) ;- (CAN_MB) 
-AT91C_CAN_MOT_TX          EQU (0x3:SHL:24) ;- (CAN_MB) 
-AT91C_CAN_MOT_CONSUMER    EQU (0x4:SHL:24) ;- (CAN_MB) 
-AT91C_CAN_MOT_PRODUCER    EQU (0x5:SHL:24) ;- (CAN_MB) 
-;- -------- CAN_MAM : (CAN_MB Offset: 0x4) CAN Message Acceptance Mask Register -------- 
+AT91C_CAN_MOT_DIS         EQU (0x0:SHL:24) ;- (CAN_MB)
+AT91C_CAN_MOT_RX          EQU (0x1:SHL:24) ;- (CAN_MB)
+AT91C_CAN_MOT_RXOVERWRITE EQU (0x2:SHL:24) ;- (CAN_MB)
+AT91C_CAN_MOT_TX          EQU (0x3:SHL:24) ;- (CAN_MB)
+AT91C_CAN_MOT_CONSUMER    EQU (0x4:SHL:24) ;- (CAN_MB)
+AT91C_CAN_MOT_PRODUCER    EQU (0x5:SHL:24) ;- (CAN_MB)
+;- -------- CAN_MAM : (CAN_MB Offset: 0x4) CAN Message Acceptance Mask Register --------
 AT91C_CAN_MIDvB           EQU (0x3FFFF:SHL:0) ;- (CAN_MB) Complementary bits for identifier in extended mode
 AT91C_CAN_MIDvA           EQU (0x7FF:SHL:18) ;- (CAN_MB) Identifier for standard frame mode
 AT91C_CAN_MIDE            EQU (0x1:SHL:29) ;- (CAN_MB) Identifier Version
-;- -------- CAN_MID : (CAN_MB Offset: 0x8) CAN Message ID Register -------- 
-;- -------- CAN_MFID : (CAN_MB Offset: 0xc) CAN Message Family ID Register -------- 
-;- -------- CAN_MSR : (CAN_MB Offset: 0x10) CAN Message Status Register -------- 
+;- -------- CAN_MID : (CAN_MB Offset: 0x8) CAN Message ID Register --------
+;- -------- CAN_MFID : (CAN_MB Offset: 0xc) CAN Message Family ID Register --------
+;- -------- CAN_MSR : (CAN_MB Offset: 0x10) CAN Message Status Register --------
 AT91C_CAN_MTIMESTAMP      EQU (0xFFFF:SHL:0) ;- (CAN_MB) Timer Value
 AT91C_CAN_MDLC            EQU (0xF:SHL:16) ;- (CAN_MB) Mailbox Data Length Code
 AT91C_CAN_MRTR            EQU (0x1:SHL:20) ;- (CAN_MB) Mailbox Remote Transmission Request
 AT91C_CAN_MABT            EQU (0x1:SHL:22) ;- (CAN_MB) Mailbox Message Abort
 AT91C_CAN_MRDY            EQU (0x1:SHL:23) ;- (CAN_MB) Mailbox Ready
 AT91C_CAN_MMI             EQU (0x1:SHL:24) ;- (CAN_MB) Mailbox Message Ignored
-;- -------- CAN_MDL : (CAN_MB Offset: 0x14) CAN Message Data Low Register -------- 
-;- -------- CAN_MDH : (CAN_MB Offset: 0x18) CAN Message Data High Register -------- 
-;- -------- CAN_MCR : (CAN_MB Offset: 0x1c) CAN Message Control Register -------- 
+;- -------- CAN_MDL : (CAN_MB Offset: 0x14) CAN Message Data Low Register --------
+;- -------- CAN_MDH : (CAN_MB Offset: 0x18) CAN Message Data High Register --------
+;- -------- CAN_MCR : (CAN_MB Offset: 0x1c) CAN Message Control Register --------
 AT91C_CAN_MACR            EQU (0x1:SHL:22) ;- (CAN_MB) Abort Request for Mailbox
 AT91C_CAN_MTCR            EQU (0x1:SHL:23) ;- (CAN_MB) Mailbox Transfer Command
 
@@ -1189,7 +1189,7 @@ CAN_MB12        # 32 ;- CAN Mailbox 12
 CAN_MB13        # 32 ;- CAN Mailbox 13
 CAN_MB14        # 32 ;- CAN Mailbox 14
 CAN_MB15        # 32 ;- CAN Mailbox 15
-;- -------- CAN_MR : (CAN Offset: 0x0) CAN Mode Register -------- 
+;- -------- CAN_MR : (CAN Offset: 0x0) CAN Mode Register --------
 AT91C_CAN_CANEN           EQU (0x1:SHL:0) ;- (CAN) CAN Controller Enable
 AT91C_CAN_LPM             EQU (0x1:SHL:1) ;- (CAN) Disable/Enable Low Power Mode
 AT91C_CAN_ABM             EQU (0x1:SHL:2) ;- (CAN) Disable/Enable Autobaud/Listen Mode
@@ -1198,7 +1198,7 @@ AT91C_CAN_TEOF            EQU (0x1:SHL:4) ;- (CAN) Time Stamp messages at each e
 AT91C_CAN_TTM             EQU (0x1:SHL:5) ;- (CAN) Disable/Enable Time Trigger Mode
 AT91C_CAN_TIMFRZ          EQU (0x1:SHL:6) ;- (CAN) Enable Timer Freeze
 AT91C_CAN_DRPT            EQU (0x1:SHL:7) ;- (CAN) Disable Repeat
-;- -------- CAN_IER : (CAN Offset: 0x4) CAN Interrupt Enable Register -------- 
+;- -------- CAN_IER : (CAN Offset: 0x4) CAN Interrupt Enable Register --------
 AT91C_CAN_MB0             EQU (0x1:SHL:0) ;- (CAN) Mailbox 0 Flag
 AT91C_CAN_MB1             EQU (0x1:SHL:1) ;- (CAN) Mailbox 1 Flag
 AT91C_CAN_MB2             EQU (0x1:SHL:2) ;- (CAN) Mailbox 2 Flag
@@ -1228,28 +1228,28 @@ AT91C_CAN_SERR            EQU (0x1:SHL:25) ;- (CAN) Stuffing Error
 AT91C_CAN_AERR            EQU (0x1:SHL:26) ;- (CAN) Acknowledgment Error
 AT91C_CAN_FERR            EQU (0x1:SHL:27) ;- (CAN) Form Error
 AT91C_CAN_BERR            EQU (0x1:SHL:28) ;- (CAN) Bit Error
-;- -------- CAN_IDR : (CAN Offset: 0x8) CAN Interrupt Disable Register -------- 
-;- -------- CAN_IMR : (CAN Offset: 0xc) CAN Interrupt Mask Register -------- 
-;- -------- CAN_SR : (CAN Offset: 0x10) CAN Status Register -------- 
+;- -------- CAN_IDR : (CAN Offset: 0x8) CAN Interrupt Disable Register --------
+;- -------- CAN_IMR : (CAN Offset: 0xc) CAN Interrupt Mask Register --------
+;- -------- CAN_SR : (CAN Offset: 0x10) CAN Status Register --------
 AT91C_CAN_RBSY            EQU (0x1:SHL:29) ;- (CAN) Receiver Busy
 AT91C_CAN_TBSY            EQU (0x1:SHL:30) ;- (CAN) Transmitter Busy
 AT91C_CAN_OVLY            EQU (0x1:SHL:31) ;- (CAN) Overload Busy
-;- -------- CAN_BR : (CAN Offset: 0x14) CAN Baudrate Register -------- 
+;- -------- CAN_BR : (CAN Offset: 0x14) CAN Baudrate Register --------
 AT91C_CAN_PHASE2          EQU (0x7:SHL:0) ;- (CAN) Phase 2 segment
 AT91C_CAN_PHASE1          EQU (0x7:SHL:4) ;- (CAN) Phase 1 segment
 AT91C_CAN_PROPAG          EQU (0x7:SHL:8) ;- (CAN) Programmation time segment
 AT91C_CAN_SYNC            EQU (0x3:SHL:12) ;- (CAN) Re-synchronization jump width segment
 AT91C_CAN_BRP             EQU (0x7F:SHL:16) ;- (CAN) Baudrate Prescaler
 AT91C_CAN_SMP             EQU (0x1:SHL:24) ;- (CAN) Sampling mode
-;- -------- CAN_TIM : (CAN Offset: 0x18) CAN Timer Register -------- 
+;- -------- CAN_TIM : (CAN Offset: 0x18) CAN Timer Register --------
 AT91C_CAN_TIMER           EQU (0xFFFF:SHL:0) ;- (CAN) Timer field
-;- -------- CAN_TIMESTP : (CAN Offset: 0x1c) CAN Timestamp Register -------- 
-;- -------- CAN_ECR : (CAN Offset: 0x20) CAN Error Counter Register -------- 
+;- -------- CAN_TIMESTP : (CAN Offset: 0x1c) CAN Timestamp Register --------
+;- -------- CAN_ECR : (CAN Offset: 0x20) CAN Error Counter Register --------
 AT91C_CAN_REC             EQU (0xFF:SHL:0) ;- (CAN) Receive Error Counter
 AT91C_CAN_TEC             EQU (0xFF:SHL:16) ;- (CAN) Transmit Error Counter
-;- -------- CAN_TCR : (CAN Offset: 0x24) CAN Transfer Command Register -------- 
+;- -------- CAN_TCR : (CAN Offset: 0x24) CAN Transfer Command Register --------
 AT91C_CAN_TIMRST          EQU (0x1:SHL:31) ;- (CAN) Timer Reset Field
-;- -------- CAN_ACR : (CAN Offset: 0x28) CAN Abort Command Register -------- 
+;- -------- CAN_ACR : (CAN Offset: 0x28) CAN Abort Command Register --------
 
 ;- *****************************************************************************
 ;-              SOFTWARE API DEFINITION  FOR Ethernet MAC 10/100
@@ -1306,97 +1306,97 @@ EMAC_USRIO      #  4 ;- USER Input/Output Register
 EMAC_WOL        #  4 ;- Wake On LAN Register
                 # 52 ;- Reserved
 EMAC_REV        #  4 ;- Revision Register
-;- -------- EMAC_NCR : (EMAC Offset: 0x0)  -------- 
+;- -------- EMAC_NCR : (EMAC Offset: 0x0)  --------
 AT91C_EMAC_LB             EQU (0x1:SHL:0) ;- (EMAC) Loopback. Optional. When set, loopback signal is at high level.
-AT91C_EMAC_LLB            EQU (0x1:SHL:1) ;- (EMAC) Loopback local. 
-AT91C_EMAC_RE             EQU (0x1:SHL:2) ;- (EMAC) Receive enable. 
-AT91C_EMAC_TE             EQU (0x1:SHL:3) ;- (EMAC) Transmit enable. 
-AT91C_EMAC_MPE            EQU (0x1:SHL:4) ;- (EMAC) Management port enable. 
-AT91C_EMAC_CLRSTAT        EQU (0x1:SHL:5) ;- (EMAC) Clear statistics registers. 
-AT91C_EMAC_INCSTAT        EQU (0x1:SHL:6) ;- (EMAC) Increment statistics registers. 
-AT91C_EMAC_WESTAT         EQU (0x1:SHL:7) ;- (EMAC) Write enable for statistics registers. 
-AT91C_EMAC_BP             EQU (0x1:SHL:8) ;- (EMAC) Back pressure. 
-AT91C_EMAC_TSTART         EQU (0x1:SHL:9) ;- (EMAC) Start Transmission. 
-AT91C_EMAC_THALT          EQU (0x1:SHL:10) ;- (EMAC) Transmission Halt. 
-AT91C_EMAC_TPFR           EQU (0x1:SHL:11) ;- (EMAC) Transmit pause frame 
+AT91C_EMAC_LLB            EQU (0x1:SHL:1) ;- (EMAC) Loopback local.
+AT91C_EMAC_RE             EQU (0x1:SHL:2) ;- (EMAC) Receive enable.
+AT91C_EMAC_TE             EQU (0x1:SHL:3) ;- (EMAC) Transmit enable.
+AT91C_EMAC_MPE            EQU (0x1:SHL:4) ;- (EMAC) Management port enable.
+AT91C_EMAC_CLRSTAT        EQU (0x1:SHL:5) ;- (EMAC) Clear statistics registers.
+AT91C_EMAC_INCSTAT        EQU (0x1:SHL:6) ;- (EMAC) Increment statistics registers.
+AT91C_EMAC_WESTAT         EQU (0x1:SHL:7) ;- (EMAC) Write enable for statistics registers.
+AT91C_EMAC_BP             EQU (0x1:SHL:8) ;- (EMAC) Back pressure.
+AT91C_EMAC_TSTART         EQU (0x1:SHL:9) ;- (EMAC) Start Transmission.
+AT91C_EMAC_THALT          EQU (0x1:SHL:10) ;- (EMAC) Transmission Halt.
+AT91C_EMAC_TPFR           EQU (0x1:SHL:11) ;- (EMAC) Transmit pause frame
 AT91C_EMAC_TZQ            EQU (0x1:SHL:12) ;- (EMAC) Transmit zero quantum pause frame
-;- -------- EMAC_NCFGR : (EMAC Offset: 0x4) Network Configuration Register -------- 
-AT91C_EMAC_SPD            EQU (0x1:SHL:0) ;- (EMAC) Speed. 
-AT91C_EMAC_FD             EQU (0x1:SHL:1) ;- (EMAC) Full duplex. 
-AT91C_EMAC_JFRAME         EQU (0x1:SHL:3) ;- (EMAC) Jumbo Frames. 
-AT91C_EMAC_CAF            EQU (0x1:SHL:4) ;- (EMAC) Copy all frames. 
-AT91C_EMAC_NBC            EQU (0x1:SHL:5) ;- (EMAC) No broadcast. 
+;- -------- EMAC_NCFGR : (EMAC Offset: 0x4) Network Configuration Register --------
+AT91C_EMAC_SPD            EQU (0x1:SHL:0) ;- (EMAC) Speed.
+AT91C_EMAC_FD             EQU (0x1:SHL:1) ;- (EMAC) Full duplex.
+AT91C_EMAC_JFRAME         EQU (0x1:SHL:3) ;- (EMAC) Jumbo Frames.
+AT91C_EMAC_CAF            EQU (0x1:SHL:4) ;- (EMAC) Copy all frames.
+AT91C_EMAC_NBC            EQU (0x1:SHL:5) ;- (EMAC) No broadcast.
 AT91C_EMAC_MTI            EQU (0x1:SHL:6) ;- (EMAC) Multicast hash event enable
-AT91C_EMAC_UNI            EQU (0x1:SHL:7) ;- (EMAC) Unicast hash enable. 
-AT91C_EMAC_BIG            EQU (0x1:SHL:8) ;- (EMAC) Receive 1522 bytes. 
-AT91C_EMAC_EAE            EQU (0x1:SHL:9) ;- (EMAC) External address match enable. 
-AT91C_EMAC_CLK            EQU (0x3:SHL:10) ;- (EMAC) 
+AT91C_EMAC_UNI            EQU (0x1:SHL:7) ;- (EMAC) Unicast hash enable.
+AT91C_EMAC_BIG            EQU (0x1:SHL:8) ;- (EMAC) Receive 1522 bytes.
+AT91C_EMAC_EAE            EQU (0x1:SHL:9) ;- (EMAC) External address match enable.
+AT91C_EMAC_CLK            EQU (0x3:SHL:10) ;- (EMAC)
 AT91C_EMAC_CLK_HCLK_8     EQU (0x0:SHL:10) ;- (EMAC) HCLK divided by 8
 AT91C_EMAC_CLK_HCLK_16    EQU (0x1:SHL:10) ;- (EMAC) HCLK divided by 16
 AT91C_EMAC_CLK_HCLK_32    EQU (0x2:SHL:10) ;- (EMAC) HCLK divided by 32
 AT91C_EMAC_CLK_HCLK_64    EQU (0x3:SHL:10) ;- (EMAC) HCLK divided by 64
-AT91C_EMAC_RTY            EQU (0x1:SHL:12) ;- (EMAC) 
-AT91C_EMAC_PAE            EQU (0x1:SHL:13) ;- (EMAC) 
-AT91C_EMAC_RBOF           EQU (0x3:SHL:14) ;- (EMAC) 
+AT91C_EMAC_RTY            EQU (0x1:SHL:12) ;- (EMAC)
+AT91C_EMAC_PAE            EQU (0x1:SHL:13) ;- (EMAC)
+AT91C_EMAC_RBOF           EQU (0x3:SHL:14) ;- (EMAC)
 AT91C_EMAC_RBOF_OFFSET_0  EQU (0x0:SHL:14) ;- (EMAC) no offset from start of receive buffer
 AT91C_EMAC_RBOF_OFFSET_1  EQU (0x1:SHL:14) ;- (EMAC) one byte offset from start of receive buffer
 AT91C_EMAC_RBOF_OFFSET_2  EQU (0x2:SHL:14) ;- (EMAC) two bytes offset from start of receive buffer
 AT91C_EMAC_RBOF_OFFSET_3  EQU (0x3:SHL:14) ;- (EMAC) three bytes offset from start of receive buffer
 AT91C_EMAC_RLCE           EQU (0x1:SHL:16) ;- (EMAC) Receive Length field Checking Enable
 AT91C_EMAC_DRFCS          EQU (0x1:SHL:17) ;- (EMAC) Discard Receive FCS
-AT91C_EMAC_EFRHD          EQU (0x1:SHL:18) ;- (EMAC) 
+AT91C_EMAC_EFRHD          EQU (0x1:SHL:18) ;- (EMAC)
 AT91C_EMAC_IRXFCS         EQU (0x1:SHL:19) ;- (EMAC) Ignore RX FCS
-;- -------- EMAC_NSR : (EMAC Offset: 0x8) Network Status Register -------- 
-AT91C_EMAC_LINKR          EQU (0x1:SHL:0) ;- (EMAC) 
-AT91C_EMAC_MDIO           EQU (0x1:SHL:1) ;- (EMAC) 
-AT91C_EMAC_IDLE           EQU (0x1:SHL:2) ;- (EMAC) 
-;- -------- EMAC_TSR : (EMAC Offset: 0x14) Transmit Status Register -------- 
-AT91C_EMAC_UBR            EQU (0x1:SHL:0) ;- (EMAC) 
-AT91C_EMAC_COL            EQU (0x1:SHL:1) ;- (EMAC) 
-AT91C_EMAC_RLES           EQU (0x1:SHL:2) ;- (EMAC) 
+;- -------- EMAC_NSR : (EMAC Offset: 0x8) Network Status Register --------
+AT91C_EMAC_LINKR          EQU (0x1:SHL:0) ;- (EMAC)
+AT91C_EMAC_MDIO           EQU (0x1:SHL:1) ;- (EMAC)
+AT91C_EMAC_IDLE           EQU (0x1:SHL:2) ;- (EMAC)
+;- -------- EMAC_TSR : (EMAC Offset: 0x14) Transmit Status Register --------
+AT91C_EMAC_UBR            EQU (0x1:SHL:0) ;- (EMAC)
+AT91C_EMAC_COL            EQU (0x1:SHL:1) ;- (EMAC)
+AT91C_EMAC_RLES           EQU (0x1:SHL:2) ;- (EMAC)
 AT91C_EMAC_TGO            EQU (0x1:SHL:3) ;- (EMAC) Transmit Go
 AT91C_EMAC_BEX            EQU (0x1:SHL:4) ;- (EMAC) Buffers exhausted mid frame
-AT91C_EMAC_COMP           EQU (0x1:SHL:5) ;- (EMAC) 
-AT91C_EMAC_UND            EQU (0x1:SHL:6) ;- (EMAC) 
-;- -------- EMAC_RSR : (EMAC Offset: 0x20) Receive Status Register -------- 
-AT91C_EMAC_BNA            EQU (0x1:SHL:0) ;- (EMAC) 
-AT91C_EMAC_REC            EQU (0x1:SHL:1) ;- (EMAC) 
-AT91C_EMAC_OVR            EQU (0x1:SHL:2) ;- (EMAC) 
-;- -------- EMAC_ISR : (EMAC Offset: 0x24) Interrupt Status Register -------- 
-AT91C_EMAC_MFD            EQU (0x1:SHL:0) ;- (EMAC) 
-AT91C_EMAC_RCOMP          EQU (0x1:SHL:1) ;- (EMAC) 
-AT91C_EMAC_RXUBR          EQU (0x1:SHL:2) ;- (EMAC) 
-AT91C_EMAC_TXUBR          EQU (0x1:SHL:3) ;- (EMAC) 
-AT91C_EMAC_TUNDR          EQU (0x1:SHL:4) ;- (EMAC) 
-AT91C_EMAC_RLEX           EQU (0x1:SHL:5) ;- (EMAC) 
-AT91C_EMAC_TXERR          EQU (0x1:SHL:6) ;- (EMAC) 
-AT91C_EMAC_TCOMP          EQU (0x1:SHL:7) ;- (EMAC) 
-AT91C_EMAC_LINK           EQU (0x1:SHL:9) ;- (EMAC) 
-AT91C_EMAC_ROVR           EQU (0x1:SHL:10) ;- (EMAC) 
-AT91C_EMAC_HRESP          EQU (0x1:SHL:11) ;- (EMAC) 
-AT91C_EMAC_PFRE           EQU (0x1:SHL:12) ;- (EMAC) 
-AT91C_EMAC_PTZ            EQU (0x1:SHL:13) ;- (EMAC) 
-;- -------- EMAC_IER : (EMAC Offset: 0x28) Interrupt Enable Register -------- 
-;- -------- EMAC_IDR : (EMAC Offset: 0x2c) Interrupt Disable Register -------- 
-;- -------- EMAC_IMR : (EMAC Offset: 0x30) Interrupt Mask Register -------- 
-;- -------- EMAC_MAN : (EMAC Offset: 0x34) PHY Maintenance Register -------- 
-AT91C_EMAC_DATA           EQU (0xFFFF:SHL:0) ;- (EMAC) 
-AT91C_EMAC_CODE           EQU (0x3:SHL:16) ;- (EMAC) 
-AT91C_EMAC_REGA           EQU (0x1F:SHL:18) ;- (EMAC) 
-AT91C_EMAC_PHYA           EQU (0x1F:SHL:23) ;- (EMAC) 
-AT91C_EMAC_RW             EQU (0x3:SHL:28) ;- (EMAC) 
-AT91C_EMAC_SOF            EQU (0x3:SHL:30) ;- (EMAC) 
-;- -------- EMAC_USRIO : (EMAC Offset: 0xc0) USER Input Output Register -------- 
+AT91C_EMAC_COMP           EQU (0x1:SHL:5) ;- (EMAC)
+AT91C_EMAC_UND            EQU (0x1:SHL:6) ;- (EMAC)
+;- -------- EMAC_RSR : (EMAC Offset: 0x20) Receive Status Register --------
+AT91C_EMAC_BNA            EQU (0x1:SHL:0) ;- (EMAC)
+AT91C_EMAC_REC            EQU (0x1:SHL:1) ;- (EMAC)
+AT91C_EMAC_OVR            EQU (0x1:SHL:2) ;- (EMAC)
+;- -------- EMAC_ISR : (EMAC Offset: 0x24) Interrupt Status Register --------
+AT91C_EMAC_MFD            EQU (0x1:SHL:0) ;- (EMAC)
+AT91C_EMAC_RCOMP          EQU (0x1:SHL:1) ;- (EMAC)
+AT91C_EMAC_RXUBR          EQU (0x1:SHL:2) ;- (EMAC)
+AT91C_EMAC_TXUBR          EQU (0x1:SHL:3) ;- (EMAC)
+AT91C_EMAC_TUNDR          EQU (0x1:SHL:4) ;- (EMAC)
+AT91C_EMAC_RLEX           EQU (0x1:SHL:5) ;- (EMAC)
+AT91C_EMAC_TXERR          EQU (0x1:SHL:6) ;- (EMAC)
+AT91C_EMAC_TCOMP          EQU (0x1:SHL:7) ;- (EMAC)
+AT91C_EMAC_LINK           EQU (0x1:SHL:9) ;- (EMAC)
+AT91C_EMAC_ROVR           EQU (0x1:SHL:10) ;- (EMAC)
+AT91C_EMAC_HRESP          EQU (0x1:SHL:11) ;- (EMAC)
+AT91C_EMAC_PFRE           EQU (0x1:SHL:12) ;- (EMAC)
+AT91C_EMAC_PTZ            EQU (0x1:SHL:13) ;- (EMAC)
+;- -------- EMAC_IER : (EMAC Offset: 0x28) Interrupt Enable Register --------
+;- -------- EMAC_IDR : (EMAC Offset: 0x2c) Interrupt Disable Register --------
+;- -------- EMAC_IMR : (EMAC Offset: 0x30) Interrupt Mask Register --------
+;- -------- EMAC_MAN : (EMAC Offset: 0x34) PHY Maintenance Register --------
+AT91C_EMAC_DATA           EQU (0xFFFF:SHL:0) ;- (EMAC)
+AT91C_EMAC_CODE           EQU (0x3:SHL:16) ;- (EMAC)
+AT91C_EMAC_REGA           EQU (0x1F:SHL:18) ;- (EMAC)
+AT91C_EMAC_PHYA           EQU (0x1F:SHL:23) ;- (EMAC)
+AT91C_EMAC_RW             EQU (0x3:SHL:28) ;- (EMAC)
+AT91C_EMAC_SOF            EQU (0x3:SHL:30) ;- (EMAC)
+;- -------- EMAC_USRIO : (EMAC Offset: 0xc0) USER Input Output Register --------
 AT91C_EMAC_RMII           EQU (0x1:SHL:0) ;- (EMAC) Reduce MII
 AT91C_EMAC_CLKEN          EQU (0x1:SHL:1) ;- (EMAC) Clock Enable
-;- -------- EMAC_WOL : (EMAC Offset: 0xc4) Wake On LAN Register -------- 
+;- -------- EMAC_WOL : (EMAC Offset: 0xc4) Wake On LAN Register --------
 AT91C_EMAC_IP             EQU (0xFFFF:SHL:0) ;- (EMAC) ARP request IP address
 AT91C_EMAC_MAG            EQU (0x1:SHL:16) ;- (EMAC) Magic packet event enable
 AT91C_EMAC_ARP            EQU (0x1:SHL:17) ;- (EMAC) ARP request event enable
 AT91C_EMAC_SA1            EQU (0x1:SHL:18) ;- (EMAC) Specific address register 1 event enable
-;- -------- EMAC_REV : (EMAC Offset: 0xfc) Revision Register -------- 
-AT91C_EMAC_REVREF         EQU (0xFFFF:SHL:0) ;- (EMAC) 
-AT91C_EMAC_PARTREF        EQU (0xFFFF:SHL:16) ;- (EMAC) 
+;- -------- EMAC_REV : (EMAC Offset: 0xfc) Revision Register --------
+AT91C_EMAC_REVREF         EQU (0xFFFF:SHL:0) ;- (EMAC)
+AT91C_EMAC_PARTREF        EQU (0xFFFF:SHL:16) ;- (EMAC)
 
 ;- *****************************************************************************
 ;-              SOFTWARE API DEFINITION  FOR Analog to Digital Convertor
@@ -1432,10 +1432,10 @@ ADC_TNPR        #  4 ;- Transmit Next Pointer Register
 ADC_TNCR        #  4 ;- Transmit Next Counter Register
 ADC_PTCR        #  4 ;- PDC Transfer Control Register
 ADC_PTSR        #  4 ;- PDC Transfer Status Register
-;- -------- ADC_CR : (ADC Offset: 0x0) ADC Control Register -------- 
+;- -------- ADC_CR : (ADC Offset: 0x0) ADC Control Register --------
 AT91C_ADC_SWRST           EQU (0x1:SHL:0) ;- (ADC) Software Reset
 AT91C_ADC_START           EQU (0x1:SHL:1) ;- (ADC) Start Conversion
-;- -------- ADC_MR : (ADC Offset: 0x4) ADC Mode Register -------- 
+;- -------- ADC_MR : (ADC Offset: 0x4) ADC Mode Register --------
 AT91C_ADC_TRGEN           EQU (0x1:SHL:0) ;- (ADC) Trigger Enable
 AT91C_ADC_TRGEN_DIS       EQU (0x0) ;- (ADC) Hradware triggers are disabled. Starting a conversion is only possible by software
 AT91C_ADC_TRGEN_EN        EQU (0x1) ;- (ADC) Hardware trigger selected by TRGSEL field is enabled.
@@ -1456,7 +1456,7 @@ AT91C_ADC_SLEEP_MODE      EQU (0x1:SHL:5) ;- (ADC) Sleep Mode
 AT91C_ADC_PRESCAL         EQU (0x3F:SHL:8) ;- (ADC) Prescaler rate selection
 AT91C_ADC_STARTUP         EQU (0x1F:SHL:16) ;- (ADC) Startup Time
 AT91C_ADC_SHTIM           EQU (0xF:SHL:24) ;- (ADC) Sample & Hold Time
-;- -------- 	ADC_CHER : (ADC Offset: 0x10) ADC Channel Enable Register -------- 
+;- -------- 	ADC_CHER : (ADC Offset: 0x10) ADC Channel Enable Register --------
 AT91C_ADC_CH0             EQU (0x1:SHL:0) ;- (ADC) Channel 0
 AT91C_ADC_CH1             EQU (0x1:SHL:1) ;- (ADC) Channel 1
 AT91C_ADC_CH2             EQU (0x1:SHL:2) ;- (ADC) Channel 2
@@ -1465,9 +1465,9 @@ AT91C_ADC_CH4             EQU (0x1:SHL:4) ;- (ADC) Channel 4
 AT91C_ADC_CH5             EQU (0x1:SHL:5) ;- (ADC) Channel 5
 AT91C_ADC_CH6             EQU (0x1:SHL:6) ;- (ADC) Channel 6
 AT91C_ADC_CH7             EQU (0x1:SHL:7) ;- (ADC) Channel 7
-;- -------- 	ADC_CHDR : (ADC Offset: 0x14) ADC Channel Disable Register -------- 
-;- -------- 	ADC_CHSR : (ADC Offset: 0x18) ADC Channel Status Register -------- 
-;- -------- ADC_SR : (ADC Offset: 0x1c) ADC Status Register -------- 
+;- -------- 	ADC_CHDR : (ADC Offset: 0x14) ADC Channel Disable Register --------
+;- -------- 	ADC_CHSR : (ADC Offset: 0x18) ADC Channel Status Register --------
+;- -------- ADC_SR : (ADC Offset: 0x1c) ADC Status Register --------
 AT91C_ADC_EOC0            EQU (0x1:SHL:0) ;- (ADC) End of Conversion
 AT91C_ADC_EOC1            EQU (0x1:SHL:1) ;- (ADC) End of Conversion
 AT91C_ADC_EOC2            EQU (0x1:SHL:2) ;- (ADC) End of Conversion
@@ -1488,26 +1488,26 @@ AT91C_ADC_DRDY            EQU (0x1:SHL:16) ;- (ADC) Data Ready
 AT91C_ADC_GOVRE           EQU (0x1:SHL:17) ;- (ADC) General Overrun
 AT91C_ADC_ENDRX           EQU (0x1:SHL:18) ;- (ADC) End of Receiver Transfer
 AT91C_ADC_RXBUFF          EQU (0x1:SHL:19) ;- (ADC) RXBUFF Interrupt
-;- -------- ADC_LCDR : (ADC Offset: 0x20) ADC Last Converted Data Register -------- 
+;- -------- ADC_LCDR : (ADC Offset: 0x20) ADC Last Converted Data Register --------
 AT91C_ADC_LDATA           EQU (0x3FF:SHL:0) ;- (ADC) Last Data Converted
-;- -------- ADC_IER : (ADC Offset: 0x24) ADC Interrupt Enable Register -------- 
-;- -------- ADC_IDR : (ADC Offset: 0x28) ADC Interrupt Disable Register -------- 
-;- -------- ADC_IMR : (ADC Offset: 0x2c) ADC Interrupt Mask Register -------- 
-;- -------- ADC_CDR0 : (ADC Offset: 0x30) ADC Channel Data Register 0 -------- 
+;- -------- ADC_IER : (ADC Offset: 0x24) ADC Interrupt Enable Register --------
+;- -------- ADC_IDR : (ADC Offset: 0x28) ADC Interrupt Disable Register --------
+;- -------- ADC_IMR : (ADC Offset: 0x2c) ADC Interrupt Mask Register --------
+;- -------- ADC_CDR0 : (ADC Offset: 0x30) ADC Channel Data Register 0 --------
 AT91C_ADC_DATA            EQU (0x3FF:SHL:0) ;- (ADC) Converted Data
-;- -------- ADC_CDR1 : (ADC Offset: 0x34) ADC Channel Data Register 1 -------- 
-;- -------- ADC_CDR2 : (ADC Offset: 0x38) ADC Channel Data Register 2 -------- 
-;- -------- ADC_CDR3 : (ADC Offset: 0x3c) ADC Channel Data Register 3 -------- 
-;- -------- ADC_CDR4 : (ADC Offset: 0x40) ADC Channel Data Register 4 -------- 
-;- -------- ADC_CDR5 : (ADC Offset: 0x44) ADC Channel Data Register 5 -------- 
-;- -------- ADC_CDR6 : (ADC Offset: 0x48) ADC Channel Data Register 6 -------- 
-;- -------- ADC_CDR7 : (ADC Offset: 0x4c) ADC Channel Data Register 7 -------- 
+;- -------- ADC_CDR1 : (ADC Offset: 0x34) ADC Channel Data Register 1 --------
+;- -------- ADC_CDR2 : (ADC Offset: 0x38) ADC Channel Data Register 2 --------
+;- -------- ADC_CDR3 : (ADC Offset: 0x3c) ADC Channel Data Register 3 --------
+;- -------- ADC_CDR4 : (ADC Offset: 0x40) ADC Channel Data Register 4 --------
+;- -------- ADC_CDR5 : (ADC Offset: 0x44) ADC Channel Data Register 5 --------
+;- -------- ADC_CDR6 : (ADC Offset: 0x48) ADC Channel Data Register 6 --------
+;- -------- ADC_CDR7 : (ADC Offset: 0x4c) ADC Channel Data Register 7 --------
 
 ;- *****************************************************************************
 ;-               REGISTER ADDRESS DEFINITION FOR AT91SAM7X256
 ;- *****************************************************************************
-;- ========== Register definition for SYS peripheral ========== 
-;- ========== Register definition for AIC peripheral ========== 
+;- ========== Register definition for SYS peripheral ==========
+;- ========== Register definition for AIC peripheral ==========
 AT91C_AIC_IVR             EQU (0xFFFFF100) ;- (AIC) IRQ Vector Register
 AT91C_AIC_SMR             EQU (0xFFFFF000) ;- (AIC) Source Mode Register
 AT91C_AIC_FVR             EQU (0xFFFFF104) ;- (AIC) FIQ Vector Register
@@ -1526,7 +1526,7 @@ AT91C_AIC_FFDR            EQU (0xFFFFF144) ;- (AIC) Fast Forcing Disable Registe
 AT91C_AIC_CISR            EQU (0xFFFFF114) ;- (AIC) Core Interrupt Status Register
 AT91C_AIC_IDCR            EQU (0xFFFFF124) ;- (AIC) Interrupt Disable Command Register
 AT91C_AIC_SPU             EQU (0xFFFFF134) ;- (AIC) Spurious Vector Register
-;- ========== Register definition for PDC_DBGU peripheral ========== 
+;- ========== Register definition for PDC_DBGU peripheral ==========
 AT91C_DBGU_TCR            EQU (0xFFFFF30C) ;- (PDC_DBGU) Transmit Counter Register
 AT91C_DBGU_RNPR           EQU (0xFFFFF310) ;- (PDC_DBGU) Receive Next Pointer Register
 AT91C_DBGU_TNPR           EQU (0xFFFFF318) ;- (PDC_DBGU) Transmit Next Pointer Register
@@ -1537,7 +1537,7 @@ AT91C_DBGU_RNCR           EQU (0xFFFFF314) ;- (PDC_DBGU) Receive Next Counter Re
 AT91C_DBGU_PTCR           EQU (0xFFFFF320) ;- (PDC_DBGU) PDC Transfer Control Register
 AT91C_DBGU_PTSR           EQU (0xFFFFF324) ;- (PDC_DBGU) PDC Transfer Status Register
 AT91C_DBGU_TNCR           EQU (0xFFFFF31C) ;- (PDC_DBGU) Transmit Next Counter Register
-;- ========== Register definition for DBGU peripheral ========== 
+;- ========== Register definition for DBGU peripheral ==========
 AT91C_DBGU_EXID           EQU (0xFFFFF244) ;- (DBGU) Chip ID Extension Register
 AT91C_DBGU_BRGR           EQU (0xFFFFF220) ;- (DBGU) Baud Rate Generator Register
 AT91C_DBGU_IDR            EQU (0xFFFFF20C) ;- (DBGU) Interrupt Disable Register
@@ -1550,7 +1550,7 @@ AT91C_DBGU_FNTR           EQU (0xFFFFF248) ;- (DBGU) Force NTRST Register
 AT91C_DBGU_THR            EQU (0xFFFFF21C) ;- (DBGU) Transmitter Holding Register
 AT91C_DBGU_RHR            EQU (0xFFFFF218) ;- (DBGU) Receiver Holding Register
 AT91C_DBGU_IER            EQU (0xFFFFF208) ;- (DBGU) Interrupt Enable Register
-;- ========== Register definition for PIOA peripheral ========== 
+;- ========== Register definition for PIOA peripheral ==========
 AT91C_PIOA_ODR            EQU (0xFFFFF414) ;- (PIOA) Output Disable Registerr
 AT91C_PIOA_SODR           EQU (0xFFFFF430) ;- (PIOA) Set Output Data Register
 AT91C_PIOA_ISR            EQU (0xFFFFF44C) ;- (PIOA) Interrupt Status Register
@@ -1580,7 +1580,7 @@ AT91C_PIOA_PDR            EQU (0xFFFFF404) ;- (PIOA) PIO Disable Register
 AT91C_PIOA_IFSR           EQU (0xFFFFF428) ;- (PIOA) Input Filter Status Register
 AT91C_PIOA_OER            EQU (0xFFFFF410) ;- (PIOA) Output Enable Register
 AT91C_PIOA_PSR            EQU (0xFFFFF408) ;- (PIOA) PIO Status Register
-;- ========== Register definition for PIOB peripheral ========== 
+;- ========== Register definition for PIOB peripheral ==========
 AT91C_PIOB_OWDR           EQU (0xFFFFF6A4) ;- (PIOB) Output Write Disable Register
 AT91C_PIOB_MDER           EQU (0xFFFFF650) ;- (PIOB) Multi-driver Enable Register
 AT91C_PIOB_PPUSR          EQU (0xFFFFF668) ;- (PIOB) Pull-up Status Register
@@ -1610,11 +1610,11 @@ AT91C_PIOB_BSR            EQU (0xFFFFF674) ;- (PIOB) Select B Register
 AT91C_PIOB_MDDR           EQU (0xFFFFF654) ;- (PIOB) Multi-driver Disable Register
 AT91C_PIOB_OER            EQU (0xFFFFF610) ;- (PIOB) Output Enable Register
 AT91C_PIOB_PER            EQU (0xFFFFF600) ;- (PIOB) PIO Enable Register
-;- ========== Register definition for CKGR peripheral ========== 
+;- ========== Register definition for CKGR peripheral ==========
 AT91C_CKGR_MOR            EQU (0xFFFFFC20) ;- (CKGR) Main Oscillator Register
 AT91C_CKGR_PLLR           EQU (0xFFFFFC2C) ;- (CKGR) PLL Register
 AT91C_CKGR_MCFR           EQU (0xFFFFFC24) ;- (CKGR) Main Clock  Frequency Register
-;- ========== Register definition for PMC peripheral ========== 
+;- ========== Register definition for PMC peripheral ==========
 AT91C_PMC_IDR             EQU (0xFFFFFC64) ;- (PMC) Interrupt Disable Register
 AT91C_PMC_MOR             EQU (0xFFFFFC20) ;- (PMC) Main Oscillator Register
 AT91C_PMC_PLLR            EQU (0xFFFFFC2C) ;- (PMC) PLL Register
@@ -1630,34 +1630,34 @@ AT91C_PMC_SCER            EQU (0xFFFFFC00) ;- (PMC) System Clock Enable Register
 AT91C_PMC_IMR             EQU (0xFFFFFC6C) ;- (PMC) Interrupt Mask Register
 AT91C_PMC_IER             EQU (0xFFFFFC60) ;- (PMC) Interrupt Enable Register
 AT91C_PMC_SR              EQU (0xFFFFFC68) ;- (PMC) Status Register
-;- ========== Register definition for RSTC peripheral ========== 
+;- ========== Register definition for RSTC peripheral ==========
 AT91C_RSTC_RCR            EQU (0xFFFFFD00) ;- (RSTC) Reset Control Register
 AT91C_RSTC_RMR            EQU (0xFFFFFD08) ;- (RSTC) Reset Mode Register
 AT91C_RSTC_RSR            EQU (0xFFFFFD04) ;- (RSTC) Reset Status Register
-;- ========== Register definition for RTTC peripheral ========== 
+;- ========== Register definition for RTTC peripheral ==========
 AT91C_RTTC_RTSR           EQU (0xFFFFFD2C) ;- (RTTC) Real-time Status Register
 AT91C_RTTC_RTMR           EQU (0xFFFFFD20) ;- (RTTC) Real-time Mode Register
 AT91C_RTTC_RTVR           EQU (0xFFFFFD28) ;- (RTTC) Real-time Value Register
 AT91C_RTTC_RTAR           EQU (0xFFFFFD24) ;- (RTTC) Real-time Alarm Register
-;- ========== Register definition for PITC peripheral ========== 
+;- ========== Register definition for PITC peripheral ==========
 AT91C_PITC_PIVR           EQU (0xFFFFFD38) ;- (PITC) Period Interval Value Register
 AT91C_PITC_PISR           EQU (0xFFFFFD34) ;- (PITC) Period Interval Status Register
 AT91C_PITC_PIIR           EQU (0xFFFFFD3C) ;- (PITC) Period Interval Image Register
 AT91C_PITC_PIMR           EQU (0xFFFFFD30) ;- (PITC) Period Interval Mode Register
-;- ========== Register definition for WDTC peripheral ========== 
+;- ========== Register definition for WDTC peripheral ==========
 AT91C_WDTC_WDCR           EQU (0xFFFFFD40) ;- (WDTC) Watchdog Control Register
 AT91C_WDTC_WDSR           EQU (0xFFFFFD48) ;- (WDTC) Watchdog Status Register
 AT91C_WDTC_WDMR           EQU (0xFFFFFD44) ;- (WDTC) Watchdog Mode Register
-;- ========== Register definition for VREG peripheral ========== 
+;- ========== Register definition for VREG peripheral ==========
 AT91C_VREG_MR             EQU (0xFFFFFD60) ;- (VREG) Voltage Regulator Mode Register
-;- ========== Register definition for MC peripheral ========== 
+;- ========== Register definition for MC peripheral ==========
 AT91C_MC_ASR              EQU (0xFFFFFF04) ;- (MC) MC Abort Status Register
 AT91C_MC_RCR              EQU (0xFFFFFF00) ;- (MC) MC Remap Control Register
 AT91C_MC_FCR              EQU (0xFFFFFF64) ;- (MC) MC Flash Command Register
 AT91C_MC_AASR             EQU (0xFFFFFF08) ;- (MC) MC Abort Address Status Register
 AT91C_MC_FSR              EQU (0xFFFFFF68) ;- (MC) MC Flash Status Register
 AT91C_MC_FMR              EQU (0xFFFFFF60) ;- (MC) MC Flash Mode Register
-;- ========== Register definition for PDC_SPI1 peripheral ========== 
+;- ========== Register definition for PDC_SPI1 peripheral ==========
 AT91C_SPI1_PTCR           EQU (0xFFFE4120) ;- (PDC_SPI1) PDC Transfer Control Register
 AT91C_SPI1_RPR            EQU (0xFFFE4100) ;- (PDC_SPI1) Receive Pointer Register
 AT91C_SPI1_TNCR           EQU (0xFFFE411C) ;- (PDC_SPI1) Transmit Next Counter Register
@@ -1668,7 +1668,7 @@ AT91C_SPI1_RCR            EQU (0xFFFE4104) ;- (PDC_SPI1) Receive Counter Registe
 AT91C_SPI1_RNPR           EQU (0xFFFE4110) ;- (PDC_SPI1) Receive Next Pointer Register
 AT91C_SPI1_RNCR           EQU (0xFFFE4114) ;- (PDC_SPI1) Receive Next Counter Register
 AT91C_SPI1_PTSR           EQU (0xFFFE4124) ;- (PDC_SPI1) PDC Transfer Status Register
-;- ========== Register definition for SPI1 peripheral ========== 
+;- ========== Register definition for SPI1 peripheral ==========
 AT91C_SPI1_IMR            EQU (0xFFFE401C) ;- (SPI1) Interrupt Mask Register
 AT91C_SPI1_IER            EQU (0xFFFE4014) ;- (SPI1) Interrupt Enable Register
 AT91C_SPI1_MR             EQU (0xFFFE4004) ;- (SPI1) Mode Register
@@ -1678,7 +1678,7 @@ AT91C_SPI1_SR             EQU (0xFFFE4010) ;- (SPI1) Status Register
 AT91C_SPI1_TDR            EQU (0xFFFE400C) ;- (SPI1) Transmit Data Register
 AT91C_SPI1_CR             EQU (0xFFFE4000) ;- (SPI1) Control Register
 AT91C_SPI1_CSR            EQU (0xFFFE4030) ;- (SPI1) Chip Select Register
-;- ========== Register definition for PDC_SPI0 peripheral ========== 
+;- ========== Register definition for PDC_SPI0 peripheral ==========
 AT91C_SPI0_PTCR           EQU (0xFFFE0120) ;- (PDC_SPI0) PDC Transfer Control Register
 AT91C_SPI0_TPR            EQU (0xFFFE0108) ;- (PDC_SPI0) Transmit Pointer Register
 AT91C_SPI0_TCR            EQU (0xFFFE010C) ;- (PDC_SPI0) Transmit Counter Register
@@ -1689,7 +1689,7 @@ AT91C_SPI0_RPR            EQU (0xFFFE0100) ;- (PDC_SPI0) Receive Pointer Registe
 AT91C_SPI0_TNCR           EQU (0xFFFE011C) ;- (PDC_SPI0) Transmit Next Counter Register
 AT91C_SPI0_RNCR           EQU (0xFFFE0114) ;- (PDC_SPI0) Receive Next Counter Register
 AT91C_SPI0_TNPR           EQU (0xFFFE0118) ;- (PDC_SPI0) Transmit Next Pointer Register
-;- ========== Register definition for SPI0 peripheral ========== 
+;- ========== Register definition for SPI0 peripheral ==========
 AT91C_SPI0_IER            EQU (0xFFFE0014) ;- (SPI0) Interrupt Enable Register
 AT91C_SPI0_SR             EQU (0xFFFE0010) ;- (SPI0) Status Register
 AT91C_SPI0_IDR            EQU (0xFFFE0018) ;- (SPI0) Interrupt Disable Register
@@ -1699,7 +1699,7 @@ AT91C_SPI0_IMR            EQU (0xFFFE001C) ;- (SPI0) Interrupt Mask Register
 AT91C_SPI0_TDR            EQU (0xFFFE000C) ;- (SPI0) Transmit Data Register
 AT91C_SPI0_RDR            EQU (0xFFFE0008) ;- (SPI0) Receive Data Register
 AT91C_SPI0_CSR            EQU (0xFFFE0030) ;- (SPI0) Chip Select Register
-;- ========== Register definition for PDC_US1 peripheral ========== 
+;- ========== Register definition for PDC_US1 peripheral ==========
 AT91C_US1_RNCR            EQU (0xFFFC4114) ;- (PDC_US1) Receive Next Counter Register
 AT91C_US1_PTCR            EQU (0xFFFC4120) ;- (PDC_US1) PDC Transfer Control Register
 AT91C_US1_TCR             EQU (0xFFFC410C) ;- (PDC_US1) Transmit Counter Register
@@ -1710,7 +1710,7 @@ AT91C_US1_RNPR            EQU (0xFFFC4110) ;- (PDC_US1) Receive Next Pointer Reg
 AT91C_US1_RPR             EQU (0xFFFC4100) ;- (PDC_US1) Receive Pointer Register
 AT91C_US1_TNCR            EQU (0xFFFC411C) ;- (PDC_US1) Transmit Next Counter Register
 AT91C_US1_TPR             EQU (0xFFFC4108) ;- (PDC_US1) Transmit Pointer Register
-;- ========== Register definition for US1 peripheral ========== 
+;- ========== Register definition for US1 peripheral ==========
 AT91C_US1_IF              EQU (0xFFFC404C) ;- (US1) IRDA_FILTER Register
 AT91C_US1_NER             EQU (0xFFFC4044) ;- (US1) Nb Errors Register
 AT91C_US1_RTOR            EQU (0xFFFC4024) ;- (US1) Receiver Time-out Register
@@ -1725,7 +1725,7 @@ AT91C_US1_IMR             EQU (0xFFFC4010) ;- (US1) Interrupt Mask Register
 AT91C_US1_FIDI            EQU (0xFFFC4040) ;- (US1) FI_DI_Ratio Register
 AT91C_US1_CR              EQU (0xFFFC4000) ;- (US1) Control Register
 AT91C_US1_MR              EQU (0xFFFC4004) ;- (US1) Mode Register
-;- ========== Register definition for PDC_US0 peripheral ========== 
+;- ========== Register definition for PDC_US0 peripheral ==========
 AT91C_US0_TNPR            EQU (0xFFFC0118) ;- (PDC_US0) Transmit Next Pointer Register
 AT91C_US0_RNPR            EQU (0xFFFC0110) ;- (PDC_US0) Receive Next Pointer Register
 AT91C_US0_TCR             EQU (0xFFFC010C) ;- (PDC_US0) Transmit Counter Register
@@ -1736,7 +1736,7 @@ AT91C_US0_TPR             EQU (0xFFFC0108) ;- (PDC_US0) Transmit Pointer Registe
 AT91C_US0_RCR             EQU (0xFFFC0104) ;- (PDC_US0) Receive Counter Register
 AT91C_US0_RPR             EQU (0xFFFC0100) ;- (PDC_US0) Receive Pointer Register
 AT91C_US0_RNCR            EQU (0xFFFC0114) ;- (PDC_US0) Receive Next Counter Register
-;- ========== Register definition for US0 peripheral ========== 
+;- ========== Register definition for US0 peripheral ==========
 AT91C_US0_BRGR            EQU (0xFFFC0020) ;- (US0) Baud Rate Generator Register
 AT91C_US0_NER             EQU (0xFFFC0044) ;- (US0) Nb Errors Register
 AT91C_US0_CR              EQU (0xFFFC0000) ;- (US0) Control Register
@@ -1751,7 +1751,7 @@ AT91C_US0_IDR             EQU (0xFFFC000C) ;- (US0) Interrupt Disable Register
 AT91C_US0_THR             EQU (0xFFFC001C) ;- (US0) Transmitter Holding Register
 AT91C_US0_IF              EQU (0xFFFC004C) ;- (US0) IRDA_FILTER Register
 AT91C_US0_IER             EQU (0xFFFC0008) ;- (US0) Interrupt Enable Register
-;- ========== Register definition for PDC_SSC peripheral ========== 
+;- ========== Register definition for PDC_SSC peripheral ==========
 AT91C_SSC_TNCR            EQU (0xFFFD411C) ;- (PDC_SSC) Transmit Next Counter Register
 AT91C_SSC_RPR             EQU (0xFFFD4100) ;- (PDC_SSC) Receive Pointer Register
 AT91C_SSC_RNCR            EQU (0xFFFD4114) ;- (PDC_SSC) Receive Next Counter Register
@@ -1762,7 +1762,7 @@ AT91C_SSC_RCR             EQU (0xFFFD4104) ;- (PDC_SSC) Receive Counter Register
 AT91C_SSC_RNPR            EQU (0xFFFD4110) ;- (PDC_SSC) Receive Next Pointer Register
 AT91C_SSC_TNPR            EQU (0xFFFD4118) ;- (PDC_SSC) Transmit Next Pointer Register
 AT91C_SSC_PTSR            EQU (0xFFFD4124) ;- (PDC_SSC) PDC Transfer Status Register
-;- ========== Register definition for SSC peripheral ========== 
+;- ========== Register definition for SSC peripheral ==========
 AT91C_SSC_RHR             EQU (0xFFFD4020) ;- (SSC) Receive Holding Register
 AT91C_SSC_RSHR            EQU (0xFFFD4030) ;- (SSC) Receive Sync Holding Register
 AT91C_SSC_TFMR            EQU (0xFFFD401C) ;- (SSC) Transmit Frame Mode Register
@@ -1777,7 +1777,7 @@ AT91C_SSC_TCMR            EQU (0xFFFD4018) ;- (SSC) Transmit Clock Mode Register
 AT91C_SSC_CR              EQU (0xFFFD4000) ;- (SSC) Control Register
 AT91C_SSC_IMR             EQU (0xFFFD404C) ;- (SSC) Interrupt Mask Register
 AT91C_SSC_RFMR            EQU (0xFFFD4014) ;- (SSC) Receive Frame Mode Register
-;- ========== Register definition for TWI peripheral ========== 
+;- ========== Register definition for TWI peripheral ==========
 AT91C_TWI_IER             EQU (0xFFFB8024) ;- (TWI) Interrupt Enable Register
 AT91C_TWI_CR              EQU (0xFFFB8000) ;- (TWI) Control Register
 AT91C_TWI_SR              EQU (0xFFFB8020) ;- (TWI) Status Register
@@ -1788,35 +1788,35 @@ AT91C_TWI_IADR            EQU (0xFFFB800C) ;- (TWI) Internal Address Register
 AT91C_TWI_MMR             EQU (0xFFFB8004) ;- (TWI) Master Mode Register
 AT91C_TWI_CWGR            EQU (0xFFFB8010) ;- (TWI) Clock Waveform Generator Register
 AT91C_TWI_RHR             EQU (0xFFFB8030) ;- (TWI) Receive Holding Register
-;- ========== Register definition for PWMC_CH3 peripheral ========== 
+;- ========== Register definition for PWMC_CH3 peripheral ==========
 AT91C_PWMC_CH3_CUPDR      EQU (0xFFFCC270) ;- (PWMC_CH3) Channel Update Register
 AT91C_PWMC_CH3_Reserved   EQU (0xFFFCC274) ;- (PWMC_CH3) Reserved
 AT91C_PWMC_CH3_CPRDR      EQU (0xFFFCC268) ;- (PWMC_CH3) Channel Period Register
 AT91C_PWMC_CH3_CDTYR      EQU (0xFFFCC264) ;- (PWMC_CH3) Channel Duty Cycle Register
 AT91C_PWMC_CH3_CCNTR      EQU (0xFFFCC26C) ;- (PWMC_CH3) Channel Counter Register
 AT91C_PWMC_CH3_CMR        EQU (0xFFFCC260) ;- (PWMC_CH3) Channel Mode Register
-;- ========== Register definition for PWMC_CH2 peripheral ========== 
+;- ========== Register definition for PWMC_CH2 peripheral ==========
 AT91C_PWMC_CH2_Reserved   EQU (0xFFFCC254) ;- (PWMC_CH2) Reserved
 AT91C_PWMC_CH2_CMR        EQU (0xFFFCC240) ;- (PWMC_CH2) Channel Mode Register
 AT91C_PWMC_CH2_CCNTR      EQU (0xFFFCC24C) ;- (PWMC_CH2) Channel Counter Register
 AT91C_PWMC_CH2_CPRDR      EQU (0xFFFCC248) ;- (PWMC_CH2) Channel Period Register
 AT91C_PWMC_CH2_CUPDR      EQU (0xFFFCC250) ;- (PWMC_CH2) Channel Update Register
 AT91C_PWMC_CH2_CDTYR      EQU (0xFFFCC244) ;- (PWMC_CH2) Channel Duty Cycle Register
-;- ========== Register definition for PWMC_CH1 peripheral ========== 
+;- ========== Register definition for PWMC_CH1 peripheral ==========
 AT91C_PWMC_CH1_Reserved   EQU (0xFFFCC234) ;- (PWMC_CH1) Reserved
 AT91C_PWMC_CH1_CUPDR      EQU (0xFFFCC230) ;- (PWMC_CH1) Channel Update Register
 AT91C_PWMC_CH1_CPRDR      EQU (0xFFFCC228) ;- (PWMC_CH1) Channel Period Register
 AT91C_PWMC_CH1_CCNTR      EQU (0xFFFCC22C) ;- (PWMC_CH1) Channel Counter Register
 AT91C_PWMC_CH1_CDTYR      EQU (0xFFFCC224) ;- (PWMC_CH1) Channel Duty Cycle Register
 AT91C_PWMC_CH1_CMR        EQU (0xFFFCC220) ;- (PWMC_CH1) Channel Mode Register
-;- ========== Register definition for PWMC_CH0 peripheral ========== 
+;- ========== Register definition for PWMC_CH0 peripheral ==========
 AT91C_PWMC_CH0_Reserved   EQU (0xFFFCC214) ;- (PWMC_CH0) Reserved
 AT91C_PWMC_CH0_CPRDR      EQU (0xFFFCC208) ;- (PWMC_CH0) Channel Period Register
 AT91C_PWMC_CH0_CDTYR      EQU (0xFFFCC204) ;- (PWMC_CH0) Channel Duty Cycle Register
 AT91C_PWMC_CH0_CMR        EQU (0xFFFCC200) ;- (PWMC_CH0) Channel Mode Register
 AT91C_PWMC_CH0_CUPDR      EQU (0xFFFCC210) ;- (PWMC_CH0) Channel Update Register
 AT91C_PWMC_CH0_CCNTR      EQU (0xFFFCC20C) ;- (PWMC_CH0) Channel Counter Register
-;- ========== Register definition for PWMC peripheral ========== 
+;- ========== Register definition for PWMC peripheral ==========
 AT91C_PWMC_IDR            EQU (0xFFFCC014) ;- (PWMC) PWMC Interrupt Disable Register
 AT91C_PWMC_DIS            EQU (0xFFFCC008) ;- (PWMC) PWMC Disable Register
 AT91C_PWMC_IER            EQU (0xFFFCC010) ;- (PWMC) PWMC Interrupt Enable Register
@@ -1826,7 +1826,7 @@ AT91C_PWMC_SR             EQU (0xFFFCC00C) ;- (PWMC) PWMC Status Register
 AT91C_PWMC_IMR            EQU (0xFFFCC018) ;- (PWMC) PWMC Interrupt Mask Register
 AT91C_PWMC_MR             EQU (0xFFFCC000) ;- (PWMC) PWMC Mode Register
 AT91C_PWMC_ENA            EQU (0xFFFCC004) ;- (PWMC) PWMC Enable Register
-;- ========== Register definition for UDP peripheral ========== 
+;- ========== Register definition for UDP peripheral ==========
 AT91C_UDP_IMR             EQU (0xFFFB0018) ;- (UDP) Interrupt Mask Register
 AT91C_UDP_FADDR           EQU (0xFFFB0008) ;- (UDP) Function Address Register
 AT91C_UDP_NUM             EQU (0xFFFB0000) ;- (UDP) Frame Number Register
@@ -1839,7 +1839,7 @@ AT91C_UDP_RSTEP           EQU (0xFFFB0028) ;- (UDP) Reset Endpoint Register
 AT91C_UDP_TXVC            EQU (0xFFFB0074) ;- (UDP) Transceiver Control Register
 AT91C_UDP_GLBSTATE        EQU (0xFFFB0004) ;- (UDP) Global State Register
 AT91C_UDP_IER             EQU (0xFFFB0010) ;- (UDP) Interrupt Enable Register
-;- ========== Register definition for TC0 peripheral ========== 
+;- ========== Register definition for TC0 peripheral ==========
 AT91C_TC0_SR              EQU (0xFFFA0020) ;- (TC0) Status Register
 AT91C_TC0_RC              EQU (0xFFFA001C) ;- (TC0) Register C
 AT91C_TC0_RB              EQU (0xFFFA0018) ;- (TC0) Register B
@@ -1850,7 +1850,7 @@ AT91C_TC0_RA              EQU (0xFFFA0014) ;- (TC0) Register A
 AT91C_TC0_IDR             EQU (0xFFFA0028) ;- (TC0) Interrupt Disable Register
 AT91C_TC0_CV              EQU (0xFFFA0010) ;- (TC0) Counter Value
 AT91C_TC0_IMR             EQU (0xFFFA002C) ;- (TC0) Interrupt Mask Register
-;- ========== Register definition for TC1 peripheral ========== 
+;- ========== Register definition for TC1 peripheral ==========
 AT91C_TC1_RB              EQU (0xFFFA0058) ;- (TC1) Register B
 AT91C_TC1_CCR             EQU (0xFFFA0040) ;- (TC1) Channel Control Register
 AT91C_TC1_IER             EQU (0xFFFA0064) ;- (TC1) Interrupt Enable Register
@@ -1861,7 +1861,7 @@ AT91C_TC1_RA              EQU (0xFFFA0054) ;- (TC1) Register A
 AT91C_TC1_RC              EQU (0xFFFA005C) ;- (TC1) Register C
 AT91C_TC1_IMR             EQU (0xFFFA006C) ;- (TC1) Interrupt Mask Register
 AT91C_TC1_CV              EQU (0xFFFA0050) ;- (TC1) Counter Value
-;- ========== Register definition for TC2 peripheral ========== 
+;- ========== Register definition for TC2 peripheral ==========
 AT91C_TC2_CMR             EQU (0xFFFA0084) ;- (TC2) Channel Mode Register (Capture Mode / Waveform Mode)
 AT91C_TC2_CCR             EQU (0xFFFA0080) ;- (TC2) Channel Control Register
 AT91C_TC2_CV              EQU (0xFFFA0090) ;- (TC2) Counter Value
@@ -1872,10 +1872,10 @@ AT91C_TC2_IMR             EQU (0xFFFA00AC) ;- (TC2) Interrupt Mask Register
 AT91C_TC2_RC              EQU (0xFFFA009C) ;- (TC2) Register C
 AT91C_TC2_IER             EQU (0xFFFA00A4) ;- (TC2) Interrupt Enable Register
 AT91C_TC2_SR              EQU (0xFFFA00A0) ;- (TC2) Status Register
-;- ========== Register definition for TCB peripheral ========== 
+;- ========== Register definition for TCB peripheral ==========
 AT91C_TCB_BMR             EQU (0xFFFA00C4) ;- (TCB) TC Block Mode Register
 AT91C_TCB_BCR             EQU (0xFFFA00C0) ;- (TCB) TC Block Control Register
-;- ========== Register definition for CAN_MB0 peripheral ========== 
+;- ========== Register definition for CAN_MB0 peripheral ==========
 AT91C_CAN_MB0_MDL         EQU (0xFFFD0214) ;- (CAN_MB0) MailBox Data Low Register
 AT91C_CAN_MB0_MAM         EQU (0xFFFD0204) ;- (CAN_MB0) MailBox Acceptance Mask Register
 AT91C_CAN_MB0_MCR         EQU (0xFFFD021C) ;- (CAN_MB0) MailBox Control Register
@@ -1884,7 +1884,7 @@ AT91C_CAN_MB0_MSR         EQU (0xFFFD0210) ;- (CAN_MB0) MailBox Status Register
 AT91C_CAN_MB0_MFID        EQU (0xFFFD020C) ;- (CAN_MB0) MailBox Family ID Register
 AT91C_CAN_MB0_MDH         EQU (0xFFFD0218) ;- (CAN_MB0) MailBox Data High Register
 AT91C_CAN_MB0_MMR         EQU (0xFFFD0200) ;- (CAN_MB0) MailBox Mode Register
-;- ========== Register definition for CAN_MB1 peripheral ========== 
+;- ========== Register definition for CAN_MB1 peripheral ==========
 AT91C_CAN_MB1_MDL         EQU (0xFFFD0234) ;- (CAN_MB1) MailBox Data Low Register
 AT91C_CAN_MB1_MID         EQU (0xFFFD0228) ;- (CAN_MB1) MailBox ID Register
 AT91C_CAN_MB1_MMR         EQU (0xFFFD0220) ;- (CAN_MB1) MailBox Mode Register
@@ -1893,7 +1893,7 @@ AT91C_CAN_MB1_MAM         EQU (0xFFFD0224) ;- (CAN_MB1) MailBox Acceptance Mask 
 AT91C_CAN_MB1_MDH         EQU (0xFFFD0238) ;- (CAN_MB1) MailBox Data High Register
 AT91C_CAN_MB1_MCR         EQU (0xFFFD023C) ;- (CAN_MB1) MailBox Control Register
 AT91C_CAN_MB1_MFID        EQU (0xFFFD022C) ;- (CAN_MB1) MailBox Family ID Register
-;- ========== Register definition for CAN_MB2 peripheral ========== 
+;- ========== Register definition for CAN_MB2 peripheral ==========
 AT91C_CAN_MB2_MCR         EQU (0xFFFD025C) ;- (CAN_MB2) MailBox Control Register
 AT91C_CAN_MB2_MDH         EQU (0xFFFD0258) ;- (CAN_MB2) MailBox Data High Register
 AT91C_CAN_MB2_MID         EQU (0xFFFD0248) ;- (CAN_MB2) MailBox ID Register
@@ -1902,7 +1902,7 @@ AT91C_CAN_MB2_MMR         EQU (0xFFFD0240) ;- (CAN_MB2) MailBox Mode Register
 AT91C_CAN_MB2_MAM         EQU (0xFFFD0244) ;- (CAN_MB2) MailBox Acceptance Mask Register
 AT91C_CAN_MB2_MFID        EQU (0xFFFD024C) ;- (CAN_MB2) MailBox Family ID Register
 AT91C_CAN_MB2_MSR         EQU (0xFFFD0250) ;- (CAN_MB2) MailBox Status Register
-;- ========== Register definition for CAN_MB3 peripheral ========== 
+;- ========== Register definition for CAN_MB3 peripheral ==========
 AT91C_CAN_MB3_MFID        EQU (0xFFFD026C) ;- (CAN_MB3) MailBox Family ID Register
 AT91C_CAN_MB3_MAM         EQU (0xFFFD0264) ;- (CAN_MB3) MailBox Acceptance Mask Register
 AT91C_CAN_MB3_MID         EQU (0xFFFD0268) ;- (CAN_MB3) MailBox ID Register
@@ -1911,7 +1911,7 @@ AT91C_CAN_MB3_MMR         EQU (0xFFFD0260) ;- (CAN_MB3) MailBox Mode Register
 AT91C_CAN_MB3_MSR         EQU (0xFFFD0270) ;- (CAN_MB3) MailBox Status Register
 AT91C_CAN_MB3_MDL         EQU (0xFFFD0274) ;- (CAN_MB3) MailBox Data Low Register
 AT91C_CAN_MB3_MDH         EQU (0xFFFD0278) ;- (CAN_MB3) MailBox Data High Register
-;- ========== Register definition for CAN_MB4 peripheral ========== 
+;- ========== Register definition for CAN_MB4 peripheral ==========
 AT91C_CAN_MB4_MID         EQU (0xFFFD0288) ;- (CAN_MB4) MailBox ID Register
 AT91C_CAN_MB4_MMR         EQU (0xFFFD0280) ;- (CAN_MB4) MailBox Mode Register
 AT91C_CAN_MB4_MDH         EQU (0xFFFD0298) ;- (CAN_MB4) MailBox Data High Register
@@ -1920,7 +1920,7 @@ AT91C_CAN_MB4_MSR         EQU (0xFFFD0290) ;- (CAN_MB4) MailBox Status Register
 AT91C_CAN_MB4_MCR         EQU (0xFFFD029C) ;- (CAN_MB4) MailBox Control Register
 AT91C_CAN_MB4_MDL         EQU (0xFFFD0294) ;- (CAN_MB4) MailBox Data Low Register
 AT91C_CAN_MB4_MAM         EQU (0xFFFD0284) ;- (CAN_MB4) MailBox Acceptance Mask Register
-;- ========== Register definition for CAN_MB5 peripheral ========== 
+;- ========== Register definition for CAN_MB5 peripheral ==========
 AT91C_CAN_MB5_MSR         EQU (0xFFFD02B0) ;- (CAN_MB5) MailBox Status Register
 AT91C_CAN_MB5_MCR         EQU (0xFFFD02BC) ;- (CAN_MB5) MailBox Control Register
 AT91C_CAN_MB5_MFID        EQU (0xFFFD02AC) ;- (CAN_MB5) MailBox Family ID Register
@@ -1929,7 +1929,7 @@ AT91C_CAN_MB5_MID         EQU (0xFFFD02A8) ;- (CAN_MB5) MailBox ID Register
 AT91C_CAN_MB5_MMR         EQU (0xFFFD02A0) ;- (CAN_MB5) MailBox Mode Register
 AT91C_CAN_MB5_MDL         EQU (0xFFFD02B4) ;- (CAN_MB5) MailBox Data Low Register
 AT91C_CAN_MB5_MAM         EQU (0xFFFD02A4) ;- (CAN_MB5) MailBox Acceptance Mask Register
-;- ========== Register definition for CAN_MB6 peripheral ========== 
+;- ========== Register definition for CAN_MB6 peripheral ==========
 AT91C_CAN_MB6_MFID        EQU (0xFFFD02CC) ;- (CAN_MB6) MailBox Family ID Register
 AT91C_CAN_MB6_MID         EQU (0xFFFD02C8) ;- (CAN_MB6) MailBox ID Register
 AT91C_CAN_MB6_MAM         EQU (0xFFFD02C4) ;- (CAN_MB6) MailBox Acceptance Mask Register
@@ -1938,7 +1938,7 @@ AT91C_CAN_MB6_MDL         EQU (0xFFFD02D4) ;- (CAN_MB6) MailBox Data Low Registe
 AT91C_CAN_MB6_MCR         EQU (0xFFFD02DC) ;- (CAN_MB6) MailBox Control Register
 AT91C_CAN_MB6_MDH         EQU (0xFFFD02D8) ;- (CAN_MB6) MailBox Data High Register
 AT91C_CAN_MB6_MMR         EQU (0xFFFD02C0) ;- (CAN_MB6) MailBox Mode Register
-;- ========== Register definition for CAN_MB7 peripheral ========== 
+;- ========== Register definition for CAN_MB7 peripheral ==========
 AT91C_CAN_MB7_MCR         EQU (0xFFFD02FC) ;- (CAN_MB7) MailBox Control Register
 AT91C_CAN_MB7_MDH         EQU (0xFFFD02F8) ;- (CAN_MB7) MailBox Data High Register
 AT91C_CAN_MB7_MFID        EQU (0xFFFD02EC) ;- (CAN_MB7) MailBox Family ID Register
@@ -1947,7 +1947,7 @@ AT91C_CAN_MB7_MID         EQU (0xFFFD02E8) ;- (CAN_MB7) MailBox ID Register
 AT91C_CAN_MB7_MMR         EQU (0xFFFD02E0) ;- (CAN_MB7) MailBox Mode Register
 AT91C_CAN_MB7_MAM         EQU (0xFFFD02E4) ;- (CAN_MB7) MailBox Acceptance Mask Register
 AT91C_CAN_MB7_MSR         EQU (0xFFFD02F0) ;- (CAN_MB7) MailBox Status Register
-;- ========== Register definition for CAN peripheral ========== 
+;- ========== Register definition for CAN peripheral ==========
 AT91C_CAN_TCR             EQU (0xFFFD0024) ;- (CAN) Transfer Command Register
 AT91C_CAN_IMR             EQU (0xFFFD000C) ;- (CAN) Interrupt Mask Register
 AT91C_CAN_IER             EQU (0xFFFD0004) ;- (CAN) Interrupt Enable Register
@@ -1960,7 +1960,7 @@ AT91C_CAN_TIM             EQU (0xFFFD0018) ;- (CAN) Timer Register
 AT91C_CAN_SR              EQU (0xFFFD0010) ;- (CAN) Status Register
 AT91C_CAN_BR              EQU (0xFFFD0014) ;- (CAN) Baudrate Register
 AT91C_CAN_VR              EQU (0xFFFD00FC) ;- (CAN) Version Register
-;- ========== Register definition for EMAC peripheral ========== 
+;- ========== Register definition for EMAC peripheral ==========
 AT91C_EMAC_ISR            EQU (0xFFFDC024) ;- (EMAC) Interrupt Status Register
 AT91C_EMAC_SA4H           EQU (0xFFFDC0B4) ;- (EMAC) Specific Address 4 Top, Last 2 bytes
 AT91C_EMAC_SA1L           EQU (0xFFFDC098) ;- (EMAC) Specific Address 1 Bottom, First 4 bytes
@@ -2010,7 +2010,7 @@ AT91C_EMAC_CSE            EQU (0xFFFDC068) ;- (EMAC) Carrier Sense Error Registe
 AT91C_EMAC_SA3H           EQU (0xFFFDC0AC) ;- (EMAC) Specific Address 3 Top, Last 2 bytes
 AT91C_EMAC_RRE            EQU (0xFFFDC06C) ;- (EMAC) Receive Ressource Error Register
 AT91C_EMAC_STE            EQU (0xFFFDC084) ;- (EMAC) SQE Test Error Register
-;- ========== Register definition for PDC_ADC peripheral ========== 
+;- ========== Register definition for PDC_ADC peripheral ==========
 AT91C_ADC_PTSR            EQU (0xFFFD8124) ;- (PDC_ADC) PDC Transfer Status Register
 AT91C_ADC_PTCR            EQU (0xFFFD8120) ;- (PDC_ADC) PDC Transfer Control Register
 AT91C_ADC_TNPR            EQU (0xFFFD8118) ;- (PDC_ADC) Transmit Next Pointer Register
@@ -2021,7 +2021,7 @@ AT91C_ADC_RPR             EQU (0xFFFD8100) ;- (PDC_ADC) Receive Pointer Register
 AT91C_ADC_TCR             EQU (0xFFFD810C) ;- (PDC_ADC) Transmit Counter Register
 AT91C_ADC_TPR             EQU (0xFFFD8108) ;- (PDC_ADC) Transmit Pointer Register
 AT91C_ADC_RCR             EQU (0xFFFD8104) ;- (PDC_ADC) Receive Counter Register
-;- ========== Register definition for ADC peripheral ========== 
+;- ========== Register definition for ADC peripheral ==========
 AT91C_ADC_CDR2            EQU (0xFFFD8038) ;- (ADC) ADC Channel Data Register 2
 AT91C_ADC_CDR3            EQU (0xFFFD803C) ;- (ADC) ADC Channel Data Register 3
 AT91C_ADC_CDR0            EQU (0xFFFD8030) ;- (ADC) ADC Channel Data Register 0

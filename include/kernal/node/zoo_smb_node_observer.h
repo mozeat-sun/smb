@@ -26,6 +26,10 @@ extern "C"
 #include "zoo_smb_protocol.h"
 #define MAX_OBSERVER_NAME_LENGTH 64
 
+    /**
+     * @typedef ZOO_SMB_NODE_OBSERVER_HANDLE
+     * @brief Opaque handle to an SMB node observer registration.
+     */
     typedef struct ZOO_SMB_NODE_OBSERVER_STRUCT* ZOO_SMB_NODE_OBSERVER_HANDLE;
 
     /**

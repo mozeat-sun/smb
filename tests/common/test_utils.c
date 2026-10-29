@@ -62,14 +62,14 @@ void test_assert_string_equal(const char* expected, const char* actual)
     if (expected == NULL && actual == NULL) {
         return; // Both NULL, considered equal
     }
-    
+
     if (expected == NULL || actual == NULL) {
         char msg[256];
-        snprintf(msg, sizeof(msg), "String comparison failed: expected '%s', actual '%s'", 
+        snprintf(msg, sizeof(msg), "String comparison failed: expected '%s', actual '%s'",
                 expected ? expected : "NULL", actual ? actual : "NULL");
         TEST_FAIL_MESSAGE(msg);
     }
-    
+
     if (strcmp(expected, actual) != 0) {
         char msg[512];
         snprintf(msg, sizeof(msg), "String comparison failed: expected '%s', actual '%s'", expected, actual);
@@ -129,11 +129,11 @@ void test_memory_tracker_cleanup(void)
             free(g_test_memory_tracker.ptrs[i]);
         }
     }
-    
+
     if (g_test_memory_tracker.ptrs) {
         free(g_test_memory_tracker.ptrs);
     }
-    
+
     test_memory_tracker_init();
 }
 
@@ -146,7 +146,7 @@ void* test_tracked_malloc(size_t size)
     if (!ptr) {
         return NULL;
     }
-    
+
     // Expand tracker if needed
     if (g_test_memory_tracker.count >= g_test_memory_tracker.capacity) {
         size_t new_capacity = g_test_memory_tracker.capacity == 0 ? 16 : g_test_memory_tracker.capacity * 2;
@@ -158,7 +158,7 @@ void* test_tracked_malloc(size_t size)
         g_test_memory_tracker.ptrs = new_ptrs;
         g_test_memory_tracker.capacity = new_capacity;
     }
-    
+
     // Track the pointer
     g_test_memory_tracker.ptrs[g_test_memory_tracker.count++] = ptr;
     return ptr;
@@ -172,7 +172,7 @@ void test_tracked_free(void* ptr)
     if (!ptr) {
         return;
     }
-    
+
     // Remove from tracker
     for (size_t i = 0; i < g_test_memory_tracker.count; i++) {
         if (g_test_memory_tracker.ptrs[i] == ptr) {
@@ -184,7 +184,7 @@ void test_tracked_free(void* ptr)
             break;
         }
     }
-    
+
     free(ptr);
 }
 
@@ -192,7 +192,7 @@ void test_tracked_free(void* ptr)
 // ZOO SMB Function Stubs for Testing (minimal set)
 //=============================================================================
 
-// Global error variable  
+// Global error variable
 static uint32_t last_error = ZOO_ERROR_OK;
 
 // Error handling stubs
@@ -262,14 +262,14 @@ uint32_t zoo_calc_crc32(const void* data, size_t size) {
 ZOO_SMB_MSG_STRUCT* zoo_smb_copy_message_shallow(const ZOO_SMB_MSG_STRUCT* original)
 {
     if (!original) return NULL;
-    
+
     ZOO_SMB_MSG_STRUCT* copy = malloc(sizeof(ZOO_SMB_MSG_STRUCT));
     if (!copy) return NULL;
-    
+
     // Shallow copy - copy header and reference same payload
     copy->header = original->header;
     copy->payload = original->payload; // Shallow copy - same pointer
-    
+
     return copy;
 }
 

@@ -36,7 +36,7 @@
     PROGRAM	?RESET              ;- Begins a program module
     RSEG	INTRAMEND_REMAP     ;- Begins a relocatable segment
     RSEG	ICODE:CODE (2)      ;- Begins a relocatable segment : corresponding address is 32-bit aligned
-    CODE32	                    ;- Always ARM mode after reset	
+    CODE32	                    ;- Always ARM mode after reset
     ORG	0	                    ;- Sets the location counter: corresponds to the RESET vector address
 
 ;------------------------------------------------------------------------------
@@ -63,7 +63,7 @@ rsvdvec:
                 B           rsvdvec             ; 0x14 reserved
 irqvec:
                 B           IRQ_Handler_Entry   ; 0x18 IRQ
-              				
+
 fiqvec:               				; 0x1c FIQ
 ;------------------------------------------------------------------------------
 ;- Function             : FIQ_Handler_Entry

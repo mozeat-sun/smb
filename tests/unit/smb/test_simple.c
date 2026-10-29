@@ -51,10 +51,10 @@ void test_string_operations(void)
 int main(void)
 {
     UNITY_BEGIN();
-    
+
     RUN_TEST(test_unity_framework_works);
     RUN_TEST(test_basic_math);
     RUN_TEST(test_string_operations);
-    
+
     return UNITY_END();
 }

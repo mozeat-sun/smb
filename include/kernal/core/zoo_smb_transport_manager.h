@@ -26,6 +26,12 @@ extern "C"
 #include "zoo_smb_config.h"
 #include "zoo_smb_error.h"
 
+    /**
+     * @brief Aggregate metrics for the transport manager runtime.
+     *
+     * This structure exposes the manager-level counters used to observe queue
+     * pressure, send success/failure trends, and the current circuit state.
+     */
     typedef struct
     {
         uint64_t total_send_success;
@@ -38,6 +44,13 @@ extern "C"
         ZOO_BOOL backpressure_active;
     } ZOO_SMB_TRANSPORT_MANAGER_METRICS_STRUCT;
 
+    /**
+     * @brief Per-channel transport metrics snapshot.
+     *
+     * This structure summarizes one logical channel's send behavior and current
+     * breaker state so operators can understand whether a transport is degraded or
+     * actively shedding load.
+     */
     typedef struct
     {
         char transport_name[MAX_TRANSPORT_NAME_LENGTH];
@@ -55,12 +68,21 @@ extern "C"
         ZOO_BOOL circuit_open;
     } ZOO_SMB_TRANSPORT_CHANNEL_METRICS_STRUCT;
 
+    /**
+     * @brief Runtime transport mode used by the manager while evaluating capabilities.
+     */
     typedef enum
     {
         ZOO_SMB_TRANSPORT_RUNTIME_MODE_FULL = 0,
         ZOO_SMB_TRANSPORT_RUNTIME_MODE_DEGRADED = 1
     } ZOO_SMB_TRANSPORT_RUNTIME_MODE_ENUM;
 
+    /**
+     * @brief Platform capability summary for the active transport runtime.
+     *
+     * This structure reports which optional network features are available and
+     * whether the runtime is operating in full or degraded mode.
+     */
     typedef struct
     {
         ZOO_SMB_TRANSPORT_RUNTIME_MODE_ENUM mode;
@@ -72,6 +94,12 @@ extern "C"
         ZOO_BOOL default_route_probe_supported;
     } ZOO_SMB_TRANSPORT_RUNTIME_CAPABILITY_STRUCT;
 
+    /**
+     * @brief Transport auto-selection metrics emitted by the manager.
+     *
+     * These counters show which backend was preferred, whether fallback was
+     * applied, and whether the selection path was blocked by a cooldown window.
+     */
     typedef struct
     {
         uint64_t shm_selected_total;
@@ -84,6 +112,10 @@ extern "C"
         char last_decision_reason[64];
     } ZOO_SMB_TRANSPORT_AUTO_SELECT_METRICS_STRUCT;
 
+    /**
+     * @typedef ZOO_SMB_TRANSPORT_MANAGER_HANDLE
+     * @brief Opaque handle to a transport manager instance.
+     */
     typedef struct ZOO_SMB_TRANSPORT_MANAGER_STRUCT* ZOO_SMB_TRANSPORT_MANAGER_HANDLE;
 
     /**
@@ -124,7 +156,7 @@ extern "C"
      */
     ZOO_SMB_TRANSPORT_HANDLE zoo_smb_transport_manager_get_broadcast_transport(
         ZOO_SMB_TRANSPORT_MANAGER_HANDLE manager);
-        
+
     /**
      * @brief Creates and initializes a new SMB transport instance.
      *

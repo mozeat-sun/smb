@@ -29,7 +29,7 @@ find_package_handle_standard_args(ZOO_TIMER
 if(ZOO_TIMER_FOUND)
     set(ZOO_TIMER_LIBRARIES ${ZOO_TIMER_LIBRARY})
     set(ZOO_TIMER_INCLUDE_DIRS ${ZOO_TIMER_INCLUDE_DIR})
-    
+
     if(NOT TARGET zoo::timer)
         add_library(zoo::timer UNKNOWN IMPORTED)
         set_target_properties(zoo::timer PROPERTIES

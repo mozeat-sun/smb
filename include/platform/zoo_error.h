@@ -320,7 +320,7 @@ extern "C"
     // ==============================================================================
     /** @brief Simple aliases for backward compatibility with test files */
     #define ZOO_ERROR ZOO_ERROR_GENERAL
-    #define ZOO_TIMEOUT ZOO_ERROR_TIMEOUT  
+    #define ZOO_TIMEOUT ZOO_ERROR_TIMEOUT
     #define ZOO_INVALID_PARAM ZOO_ERROR_INVALID_PARAM
 
 #ifdef __cplusplus

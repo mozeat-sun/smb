@@ -38,15 +38,22 @@
 #define LOCK_ENGINE(engine) ZOO_MUTEX_LOCK(&(engine)->mutex)
 #define UNLOCK_ENGINE(engine) ZOO_MUTEX_UNLOCK(&(engine)->mutex)
 
+/**
+ * @brief In-memory routing engine state.
+ *
+ * The routing engine owns the worker queue, dispatcher, transport manager, and
+ * backpressure counters used to process inbound traffic safely under burst and
+ * degraded conditions.
+ */
 typedef struct
 {
-    ZOO_BOOL is_running;        // Flag to indicate if the engine is running
-    ZOO_MUTEX_T mutex;      // Mutex for thread safety
+    ZOO_BOOL is_running;        /**< Flag to indicate if the engine is running. */
+    ZOO_MUTEX_T mutex;          /**< Mutex protecting routing state transitions. */
     ZOO_QUEUE_HANDLE message_queue;
     ZOO_DISPATCHER_HANDLE message_dispatcher;
-    ZOO_SMB_TRANSPORT_MANAGER_HANDLE transport_manager;  // Transport manager for handling transports
-    ZOO_SMB_SERVICE_MANAGER_HANDLE service_manager;      // Service manager for handling services
-    ZOO_SMB_RULE_MANAGER_HANDLE rule_manager;            // Manager for routing rules
+    ZOO_SMB_TRANSPORT_MANAGER_HANDLE transport_manager; /**< Active transport manager used to resolve transport paths. */
+    ZOO_SMB_SERVICE_MANAGER_HANDLE service_manager;      /**< Service registry used to validate destinations. */
+    ZOO_SMB_RULE_MANAGER_HANDLE rule_manager;            /**< Rule manager used for route selection. */
     const ZOO_SMB_CONFIG_STRUCT* config;
     ZOO_U32 ingress_high_watermark;
     ZOO_U32 ingress_low_watermark;
@@ -63,12 +70,19 @@ typedef struct
     atomic_ullong ingress_drop_security_policy;
 } ZOO_SMB_ROUTING_ENGINE_STRUCT;
 
+/**
+ * @brief Execution context for a single routing decision.
+ *
+ * A routing context carries the selected rule, destination, ownership flag, and
+ * the message under evaluation so each route can execute without mutating shared
+ * state outside the receiving task.
+ */
 typedef struct
 {
-    ZOO_SMB_RULE_HANDLE rule;     // Handle to the routing rule
-    ZOO_STRING_T receiver;        // Receiver for the message
-    ZOO_BOOL delete_message_flag; // Flag to indicate if the message should be deleted after processing
-    ZOO_SMB_MSG_STRUCT* message;  // Pointer to the message being routed
+    ZOO_SMB_RULE_HANDLE rule;     /**< Handle to the routing rule. */
+    ZOO_STRING_T receiver;        /**< Receiver for the message. */
+    ZOO_BOOL delete_message_flag; /**< True when the message should be freed after processing. */
+    ZOO_SMB_MSG_STRUCT* message;  /**< Pointer to the message being routed. */
 } ROUTING_CONTEXT_STRUCT;
 
 /*

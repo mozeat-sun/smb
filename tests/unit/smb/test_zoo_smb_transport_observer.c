@@ -66,7 +66,7 @@ void test_create_observer_null_handler(void) {
 void test_insert_and_remove_observer(void) {
     TRANSPORT_DATA_OBSERVER_HANDLE obs = create_transport_data_observer_and_insert(list, dummy_observer_cb, NULL);
     TEST_ASSERT_NOT_NULL(obs);
-    
+
     // Insert same handler should return same object
     TRANSPORT_DATA_OBSERVER_HANDLE obs2 = create_transport_data_observer_and_insert(list, dummy_observer_cb, (void*)0x1234);
     TEST_ASSERT_EQUAL_PTR(obs, obs2);
@@ -102,12 +102,12 @@ void test_destroy_null(void) {
  */
 int main(void) {
     UNITY_BEGIN();
-    
+
     RUN_TEST(test_create_and_destroy_observer);
     RUN_TEST(test_create_observer_null_handler);
     RUN_TEST(test_insert_and_remove_observer);
     RUN_TEST(test_remove_null);
     RUN_TEST(test_destroy_null);
-    
+
     return UNITY_END();
 }

@@ -29,7 +29,7 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Generic")
     if(DEFINED ARM_CORTEX_M)
         set(ZOO_TARGET_OS "ARM Cortex-M")
         add_definitions(-DZOO_OS_BAREMETAL -DZOO_PLATFORM_ARM_CORTEX_M)
-        
+
         # Check for RTOS
         if(DEFINED FREERTOS)
             add_definitions(-DZOO_OS_FREERTOS)

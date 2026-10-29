@@ -23,6 +23,14 @@ extern "C"
 #include "zoo_smb_types.h"
 #include "zoo_smb_qos.h"
 
+    /**
+     * @typedef ZOO_SMB_SERVER_HANDLE
+     * @brief Opaque handle to an SMB server instance.
+     *
+     * The handle references a private implementation of ZOO_SMB_SERVER_STRUCT,
+     * which owns the node, request callback, and QoS state used for request/reply
+     * processing. The concrete layout remains hidden behind the public API.
+     */
     typedef struct ZOO_SMB_SERVER_STRUCT* ZOO_SMB_SERVER_HANDLE;
 
     /**

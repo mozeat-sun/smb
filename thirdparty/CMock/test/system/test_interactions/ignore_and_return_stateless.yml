@@ -306,10 +306,10 @@
 
           foo_IgnoreAndReturn(20);
           foo_StopIgnore();
-          
+
           TEST_ASSERT_EQUAL(110, function(0, 0, 0));  // THIS SHOULD FAIL
         }
-    
+
     - :pass: TRUE
       :should: 'delete expected return values after ignore is stopped'
       :code: |
@@ -322,7 +322,7 @@
 
           foo_IgnoreAndReturn(20);
           foo_StopIgnore();
-          
+
           foo_ExpectAndReturn(0, 50);
           foo_ExpectAndReturn(0, 30);
           foo_ExpectAndReturn(0, 40);

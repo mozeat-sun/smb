@@ -143,7 +143,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     if(GCOV_EXECUTABLE)
         set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} --coverage")
         target_link_libraries(zoo_socket_tests gcov)
-        
+
         add_custom_target(socket_coverage
             COMMAND ${CMAKE_CTEST_COMMAND}
             COMMAND gcov -r ${CMAKE_CURRENT_BINARY_DIR}/*.gcno

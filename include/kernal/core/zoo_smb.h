@@ -24,6 +24,9 @@ extern "C"
 #include "zoo_smb_service_observer.h"
 #include <stdint.h>
 #include <stdbool.h>
+/**
+ * @brief Maximum number of nodes that may be registered in the SMB runtime.
+ */
 #define ZOO_SMB_MAX_NODE_SIZE 1024
     /**
      * @typedef ZOO_SMB_HANDLE

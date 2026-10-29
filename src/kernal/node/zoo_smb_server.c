@@ -16,14 +16,28 @@
 #include "zoo_smb_node.h"
 #include "zoo_smb_qos.h"
 #include "zoo_smb.h"
+
+/**
+ * @brief Runtime state for an SMB server endpoint.
+ *
+ * The server instance owns the underlying node, the request dispatch callback,
+ * and the QoS context used to track request/reply lifecycle. This structure is
+ * private to the implementation and is created when the server is registered to
+ * the SMB runtime.
+ *
+ * @details The server stores observer identifiers for request and reply handling,
+ * keeping them stable while the node remains registered. The message callback and
+ * user payload are kept at the server layer so that request callbacks can be
+ * dispatched without the caller needing to manage transport details.
+ */
 typedef struct ZOO_SMB_SERVER_STRUCT
 {
-    ZOO_S32_T id[2]; /**< Unique identifier for the server */
-    ZOO_SMB_MSG_HANDLER message_handler;
-    void* user_data;
-    ZOO_SMB_NODE_HANDLE node;
-    ZOO_SMB_QOS_CTX_HANDLE qos_ctx;       /**< QoS context for the subscriber */
-    ZOO_SMB_QOS_ENTITY_HANDLE qos_entity; /**< List of QoS entities associated with */
+    ZOO_S32_T id[2]; /**< Observer identifiers used to track REQ and REPLACK callbacks. */
+    ZOO_SMB_MSG_HANDLER message_handler; /**< Request callback invoked for each inbound message. */
+    void* user_data; /**< Caller-provided context passed to the request callback. */
+    ZOO_SMB_NODE_HANDLE node; /**< Underlying SMB node that owns the server transport and topic. */
+    ZOO_SMB_QOS_CTX_HANDLE qos_ctx; /**< QoS request state context associated with this server. */
+    ZOO_SMB_QOS_ENTITY_HANDLE qos_entity; /**< QoS entity that defines reliability and retry policy. */
 } ZOO_SMB_SERVER_STRUCT;
 
 /**

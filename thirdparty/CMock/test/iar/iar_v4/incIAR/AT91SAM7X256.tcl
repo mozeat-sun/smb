@@ -15,7 +15,7 @@
 # File Name           : AT91SAM7X256.tcl
 # Object              : AT91SAM7X256 definitions
 # Generated           : AT91 SW Application Group  11/02/2005 (15:17:30)
-# 
+#
 # CVS Reference       : /AT91SAM7X256.pl/1.14/Tue Sep 13 15:06:52 2005//
 # CVS Reference       : /SYS_SAM7X.pl/1.3/Tue Feb  1 17:01:43 2005//
 # CVS Reference       : /MC_SAM7X.pl/1.2/Fri May 20 14:13:04 2005//
@@ -49,7 +49,7 @@
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Advanced Interrupt Controller
 # *****************************************************************************
-# -------- AIC_SMR : (AIC Offset: 0x0) Control Register -------- 
+# -------- AIC_SMR : (AIC Offset: 0x0) Control Register --------
 set AT91C_AIC_PRIOR       [expr 0x7 <<  0 ]
 set 	AT91C_AIC_PRIOR_LOWEST               0x0
 set 	AT91C_AIC_PRIOR_HIGHEST              0x7
@@ -60,29 +60,29 @@ set 	AT91C_AIC_SRCTYPE_INT_POSITIVE_EDGE    [expr 0x1 <<  5 ]
 set 	AT91C_AIC_SRCTYPE_EXT_NEGATIVE_EDGE    [expr 0x1 <<  5 ]
 set 	AT91C_AIC_SRCTYPE_HIGH_LEVEL           [expr 0x2 <<  5 ]
 set 	AT91C_AIC_SRCTYPE_POSITIVE_EDGE        [expr 0x3 <<  5 ]
-# -------- AIC_CISR : (AIC Offset: 0x114) AIC Core Interrupt Status Register -------- 
+# -------- AIC_CISR : (AIC Offset: 0x114) AIC Core Interrupt Status Register --------
 set AT91C_AIC_NFIQ        [expr 0x1 <<  0 ]
 set AT91C_AIC_NIRQ        [expr 0x1 <<  1 ]
-# -------- AIC_DCR : (AIC Offset: 0x138) AIC Debug Control Register (Protect) -------- 
+# -------- AIC_DCR : (AIC Offset: 0x138) AIC Debug Control Register (Protect) --------
 set AT91C_AIC_DCR_PROT    [expr 0x1 <<  0 ]
 set AT91C_AIC_DCR_GMSK    [expr 0x1 <<  1 ]
 
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Peripheral DMA Controller
 # *****************************************************************************
-# -------- PDC_PTCR : (PDC Offset: 0x20) PDC Transfer Control Register -------- 
+# -------- PDC_PTCR : (PDC Offset: 0x20) PDC Transfer Control Register --------
 set AT91C_PDC_RXTEN       [expr 0x1 <<  0 ]
 set AT91C_PDC_RXTDIS      [expr 0x1 <<  1 ]
 set AT91C_PDC_TXTEN       [expr 0x1 <<  8 ]
 set AT91C_PDC_TXTDIS      [expr 0x1 <<  9 ]
-# -------- PDC_PTSR : (PDC Offset: 0x24) PDC Transfer Status Register -------- 
+# -------- PDC_PTSR : (PDC Offset: 0x24) PDC Transfer Status Register --------
 set AT91C_PDC_RXTEN       [expr 0x1 <<  0 ]
 set AT91C_PDC_TXTEN       [expr 0x1 <<  8 ]
 
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Debug Unit
 # *****************************************************************************
-# -------- DBGU_CR : (DBGU Offset: 0x0) Debug Unit Control Register -------- 
+# -------- DBGU_CR : (DBGU Offset: 0x0) Debug Unit Control Register --------
 set AT91C_US_RSTRX        [expr 0x1 <<  2 ]
 set AT91C_US_RSTTX        [expr 0x1 <<  3 ]
 set AT91C_US_RXEN         [expr 0x1 <<  4 ]
@@ -90,7 +90,7 @@ set AT91C_US_RXDIS        [expr 0x1 <<  5 ]
 set AT91C_US_TXEN         [expr 0x1 <<  6 ]
 set AT91C_US_TXDIS        [expr 0x1 <<  7 ]
 set AT91C_US_RSTSTA       [expr 0x1 <<  8 ]
-# -------- DBGU_MR : (DBGU Offset: 0x4) Debug Unit Mode Register -------- 
+# -------- DBGU_MR : (DBGU Offset: 0x4) Debug Unit Mode Register --------
 set AT91C_US_PAR          [expr 0x7 <<  9 ]
 set 	AT91C_US_PAR_EVEN                 [expr 0x0 <<  9 ]
 set 	AT91C_US_PAR_ODD                  [expr 0x1 <<  9 ]
@@ -103,7 +103,7 @@ set 	AT91C_US_CHMODE_NORMAL               [expr 0x0 << 14 ]
 set 	AT91C_US_CHMODE_AUTO                 [expr 0x1 << 14 ]
 set 	AT91C_US_CHMODE_LOCAL                [expr 0x2 << 14 ]
 set 	AT91C_US_CHMODE_REMOTE               [expr 0x3 << 14 ]
-# -------- DBGU_IER : (DBGU Offset: 0x8) Debug Unit Interrupt Enable Register -------- 
+# -------- DBGU_IER : (DBGU Offset: 0x8) Debug Unit Interrupt Enable Register --------
 set AT91C_US_RXRDY        [expr 0x1 <<  0 ]
 set AT91C_US_TXRDY        [expr 0x1 <<  1 ]
 set AT91C_US_ENDRX        [expr 0x1 <<  3 ]
@@ -116,7 +116,7 @@ set AT91C_US_TXBUFE       [expr 0x1 << 11 ]
 set AT91C_US_RXBUFF       [expr 0x1 << 12 ]
 set AT91C_US_COMM_TX      [expr 0x1 << 30 ]
 set AT91C_US_COMM_RX      [expr 0x1 << 31 ]
-# -------- DBGU_IDR : (DBGU Offset: 0xc) Debug Unit Interrupt Disable Register -------- 
+# -------- DBGU_IDR : (DBGU Offset: 0xc) Debug Unit Interrupt Disable Register --------
 set AT91C_US_RXRDY        [expr 0x1 <<  0 ]
 set AT91C_US_TXRDY        [expr 0x1 <<  1 ]
 set AT91C_US_ENDRX        [expr 0x1 <<  3 ]
@@ -129,7 +129,7 @@ set AT91C_US_TXBUFE       [expr 0x1 << 11 ]
 set AT91C_US_RXBUFF       [expr 0x1 << 12 ]
 set AT91C_US_COMM_TX      [expr 0x1 << 30 ]
 set AT91C_US_COMM_RX      [expr 0x1 << 31 ]
-# -------- DBGU_IMR : (DBGU Offset: 0x10) Debug Unit Interrupt Mask Register -------- 
+# -------- DBGU_IMR : (DBGU Offset: 0x10) Debug Unit Interrupt Mask Register --------
 set AT91C_US_RXRDY        [expr 0x1 <<  0 ]
 set AT91C_US_TXRDY        [expr 0x1 <<  1 ]
 set AT91C_US_ENDRX        [expr 0x1 <<  3 ]
@@ -142,7 +142,7 @@ set AT91C_US_TXBUFE       [expr 0x1 << 11 ]
 set AT91C_US_RXBUFF       [expr 0x1 << 12 ]
 set AT91C_US_COMM_TX      [expr 0x1 << 30 ]
 set AT91C_US_COMM_RX      [expr 0x1 << 31 ]
-# -------- DBGU_CSR : (DBGU Offset: 0x14) Debug Unit Channel Status Register -------- 
+# -------- DBGU_CSR : (DBGU Offset: 0x14) Debug Unit Channel Status Register --------
 set AT91C_US_RXRDY        [expr 0x1 <<  0 ]
 set AT91C_US_TXRDY        [expr 0x1 <<  1 ]
 set AT91C_US_ENDRX        [expr 0x1 <<  3 ]
@@ -155,7 +155,7 @@ set AT91C_US_TXBUFE       [expr 0x1 << 11 ]
 set AT91C_US_RXBUFF       [expr 0x1 << 12 ]
 set AT91C_US_COMM_TX      [expr 0x1 << 30 ]
 set AT91C_US_COMM_RX      [expr 0x1 << 31 ]
-# -------- DBGU_FNTR : (DBGU Offset: 0x48) Debug Unit FORCE_NTRST Register -------- 
+# -------- DBGU_FNTR : (DBGU Offset: 0x48) Debug Unit FORCE_NTRST Register --------
 set AT91C_US_FORCE_NTRST  [expr 0x1 <<  0 ]
 
 # *****************************************************************************
@@ -165,14 +165,14 @@ set AT91C_US_FORCE_NTRST  [expr 0x1 <<  0 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Clock Generator Controler
 # *****************************************************************************
-# -------- CKGR_MOR : (CKGR Offset: 0x0) Main Oscillator Register -------- 
+# -------- CKGR_MOR : (CKGR Offset: 0x0) Main Oscillator Register --------
 set AT91C_CKGR_MOSCEN     [expr 0x1 <<  0 ]
 set AT91C_CKGR_OSCBYPASS  [expr 0x1 <<  1 ]
 set AT91C_CKGR_OSCOUNT    [expr 0xFF <<  8 ]
-# -------- CKGR_MCFR : (CKGR Offset: 0x4) Main Clock Frequency Register -------- 
+# -------- CKGR_MCFR : (CKGR Offset: 0x4) Main Clock Frequency Register --------
 set AT91C_CKGR_MAINF      [expr 0xFFFF <<  0 ]
 set AT91C_CKGR_MAINRDY    [expr 0x1 << 16 ]
-# -------- CKGR_PLLR : (CKGR Offset: 0xc) PLL B Register -------- 
+# -------- CKGR_PLLR : (CKGR Offset: 0xc) PLL B Register --------
 set AT91C_CKGR_DIV        [expr 0xFF <<  0 ]
 set 	AT91C_CKGR_DIV_0                    0x0
 set 	AT91C_CKGR_DIV_BYPASS               0x1
@@ -191,35 +191,35 @@ set 	AT91C_CKGR_USBDIV_2                    [expr 0x2 << 28 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Power Management Controler
 # *****************************************************************************
-# -------- PMC_SCER : (PMC Offset: 0x0) System Clock Enable Register -------- 
+# -------- PMC_SCER : (PMC Offset: 0x0) System Clock Enable Register --------
 set AT91C_PMC_PCK         [expr 0x1 <<  0 ]
 set AT91C_PMC_UDP         [expr 0x1 <<  7 ]
 set AT91C_PMC_PCK0        [expr 0x1 <<  8 ]
 set AT91C_PMC_PCK1        [expr 0x1 <<  9 ]
 set AT91C_PMC_PCK2        [expr 0x1 << 10 ]
 set AT91C_PMC_PCK3        [expr 0x1 << 11 ]
-# -------- PMC_SCDR : (PMC Offset: 0x4) System Clock Disable Register -------- 
+# -------- PMC_SCDR : (PMC Offset: 0x4) System Clock Disable Register --------
 set AT91C_PMC_PCK         [expr 0x1 <<  0 ]
 set AT91C_PMC_UDP         [expr 0x1 <<  7 ]
 set AT91C_PMC_PCK0        [expr 0x1 <<  8 ]
 set AT91C_PMC_PCK1        [expr 0x1 <<  9 ]
 set AT91C_PMC_PCK2        [expr 0x1 << 10 ]
 set AT91C_PMC_PCK3        [expr 0x1 << 11 ]
-# -------- PMC_SCSR : (PMC Offset: 0x8) System Clock Status Register -------- 
+# -------- PMC_SCSR : (PMC Offset: 0x8) System Clock Status Register --------
 set AT91C_PMC_PCK         [expr 0x1 <<  0 ]
 set AT91C_PMC_UDP         [expr 0x1 <<  7 ]
 set AT91C_PMC_PCK0        [expr 0x1 <<  8 ]
 set AT91C_PMC_PCK1        [expr 0x1 <<  9 ]
 set AT91C_PMC_PCK2        [expr 0x1 << 10 ]
 set AT91C_PMC_PCK3        [expr 0x1 << 11 ]
-# -------- CKGR_MOR : (PMC Offset: 0x20) Main Oscillator Register -------- 
+# -------- CKGR_MOR : (PMC Offset: 0x20) Main Oscillator Register --------
 set AT91C_CKGR_MOSCEN     [expr 0x1 <<  0 ]
 set AT91C_CKGR_OSCBYPASS  [expr 0x1 <<  1 ]
 set AT91C_CKGR_OSCOUNT    [expr 0xFF <<  8 ]
-# -------- CKGR_MCFR : (PMC Offset: 0x24) Main Clock Frequency Register -------- 
+# -------- CKGR_MCFR : (PMC Offset: 0x24) Main Clock Frequency Register --------
 set AT91C_CKGR_MAINF      [expr 0xFFFF <<  0 ]
 set AT91C_CKGR_MAINRDY    [expr 0x1 << 16 ]
-# -------- CKGR_PLLR : (PMC Offset: 0x2c) PLL B Register -------- 
+# -------- CKGR_PLLR : (PMC Offset: 0x2c) PLL B Register --------
 set AT91C_CKGR_DIV        [expr 0xFF <<  0 ]
 set 	AT91C_CKGR_DIV_0                    0x0
 set 	AT91C_CKGR_DIV_BYPASS               0x1
@@ -234,7 +234,7 @@ set AT91C_CKGR_USBDIV     [expr 0x3 << 28 ]
 set 	AT91C_CKGR_USBDIV_0                    [expr 0x0 << 28 ]
 set 	AT91C_CKGR_USBDIV_1                    [expr 0x1 << 28 ]
 set 	AT91C_CKGR_USBDIV_2                    [expr 0x2 << 28 ]
-# -------- PMC_MCKR : (PMC Offset: 0x30) Master Clock Register -------- 
+# -------- PMC_MCKR : (PMC Offset: 0x30) Master Clock Register --------
 set AT91C_PMC_CSS         [expr 0x3 <<  0 ]
 set 	AT91C_PMC_CSS_SLOW_CLK             0x0
 set 	AT91C_PMC_CSS_MAIN_CLK             0x1
@@ -247,7 +247,7 @@ set 	AT91C_PMC_PRES_CLK_8                [expr 0x3 <<  2 ]
 set 	AT91C_PMC_PRES_CLK_16               [expr 0x4 <<  2 ]
 set 	AT91C_PMC_PRES_CLK_32               [expr 0x5 <<  2 ]
 set 	AT91C_PMC_PRES_CLK_64               [expr 0x6 <<  2 ]
-# -------- PMC_PCKR : (PMC Offset: 0x40) Programmable Clock Register -------- 
+# -------- PMC_PCKR : (PMC Offset: 0x40) Programmable Clock Register --------
 set AT91C_PMC_CSS         [expr 0x3 <<  0 ]
 set 	AT91C_PMC_CSS_SLOW_CLK             0x0
 set 	AT91C_PMC_CSS_MAIN_CLK             0x1
@@ -260,7 +260,7 @@ set 	AT91C_PMC_PRES_CLK_8                [expr 0x3 <<  2 ]
 set 	AT91C_PMC_PRES_CLK_16               [expr 0x4 <<  2 ]
 set 	AT91C_PMC_PRES_CLK_32               [expr 0x5 <<  2 ]
 set 	AT91C_PMC_PRES_CLK_64               [expr 0x6 <<  2 ]
-# -------- PMC_IER : (PMC Offset: 0x60) PMC Interrupt Enable Register -------- 
+# -------- PMC_IER : (PMC Offset: 0x60) PMC Interrupt Enable Register --------
 set AT91C_PMC_MOSCS       [expr 0x1 <<  0 ]
 set AT91C_PMC_LOCK        [expr 0x1 <<  2 ]
 set AT91C_PMC_MCKRDY      [expr 0x1 <<  3 ]
@@ -268,7 +268,7 @@ set AT91C_PMC_PCK0RDY     [expr 0x1 <<  8 ]
 set AT91C_PMC_PCK1RDY     [expr 0x1 <<  9 ]
 set AT91C_PMC_PCK2RDY     [expr 0x1 << 10 ]
 set AT91C_PMC_PCK3RDY     [expr 0x1 << 11 ]
-# -------- PMC_IDR : (PMC Offset: 0x64) PMC Interrupt Disable Register -------- 
+# -------- PMC_IDR : (PMC Offset: 0x64) PMC Interrupt Disable Register --------
 set AT91C_PMC_MOSCS       [expr 0x1 <<  0 ]
 set AT91C_PMC_LOCK        [expr 0x1 <<  2 ]
 set AT91C_PMC_MCKRDY      [expr 0x1 <<  3 ]
@@ -276,7 +276,7 @@ set AT91C_PMC_PCK0RDY     [expr 0x1 <<  8 ]
 set AT91C_PMC_PCK1RDY     [expr 0x1 <<  9 ]
 set AT91C_PMC_PCK2RDY     [expr 0x1 << 10 ]
 set AT91C_PMC_PCK3RDY     [expr 0x1 << 11 ]
-# -------- PMC_SR : (PMC Offset: 0x68) PMC Status Register -------- 
+# -------- PMC_SR : (PMC Offset: 0x68) PMC Status Register --------
 set AT91C_PMC_MOSCS       [expr 0x1 <<  0 ]
 set AT91C_PMC_LOCK        [expr 0x1 <<  2 ]
 set AT91C_PMC_MCKRDY      [expr 0x1 <<  3 ]
@@ -284,7 +284,7 @@ set AT91C_PMC_PCK0RDY     [expr 0x1 <<  8 ]
 set AT91C_PMC_PCK1RDY     [expr 0x1 <<  9 ]
 set AT91C_PMC_PCK2RDY     [expr 0x1 << 10 ]
 set AT91C_PMC_PCK3RDY     [expr 0x1 << 11 ]
-# -------- PMC_IMR : (PMC Offset: 0x6c) PMC Interrupt Mask Register -------- 
+# -------- PMC_IMR : (PMC Offset: 0x6c) PMC Interrupt Mask Register --------
 set AT91C_PMC_MOSCS       [expr 0x1 <<  0 ]
 set AT91C_PMC_LOCK        [expr 0x1 <<  2 ]
 set AT91C_PMC_MCKRDY      [expr 0x1 <<  3 ]
@@ -296,12 +296,12 @@ set AT91C_PMC_PCK3RDY     [expr 0x1 << 11 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Reset Controller Interface
 # *****************************************************************************
-# -------- RSTC_RCR : (RSTC Offset: 0x0) Reset Control Register -------- 
+# -------- RSTC_RCR : (RSTC Offset: 0x0) Reset Control Register --------
 set AT91C_RSTC_PROCRST    [expr 0x1 <<  0 ]
 set AT91C_RSTC_PERRST     [expr 0x1 <<  2 ]
 set AT91C_RSTC_EXTRST     [expr 0x1 <<  3 ]
 set AT91C_RSTC_KEY        [expr 0xFF << 24 ]
-# -------- RSTC_RSR : (RSTC Offset: 0x4) Reset Status Register -------- 
+# -------- RSTC_RSR : (RSTC Offset: 0x4) Reset Status Register --------
 set AT91C_RSTC_URSTS      [expr 0x1 <<  0 ]
 set AT91C_RSTC_BODSTS     [expr 0x1 <<  1 ]
 set AT91C_RSTC_RSTTYP     [expr 0x7 <<  8 ]
@@ -313,7 +313,7 @@ set 	AT91C_RSTC_RSTTYP_USER                 [expr 0x4 <<  8 ]
 set 	AT91C_RSTC_RSTTYP_BROWNOUT             [expr 0x5 <<  8 ]
 set AT91C_RSTC_NRSTL      [expr 0x1 << 16 ]
 set AT91C_RSTC_SRCMP      [expr 0x1 << 17 ]
-# -------- RSTC_RMR : (RSTC Offset: 0x8) Reset Mode Register -------- 
+# -------- RSTC_RMR : (RSTC Offset: 0x8) Reset Mode Register --------
 set AT91C_RSTC_URSTEN     [expr 0x1 <<  0 ]
 set AT91C_RSTC_URSTIEN    [expr 0x1 <<  4 ]
 set AT91C_RSTC_ERSTL      [expr 0xF <<  8 ]
@@ -323,42 +323,42 @@ set AT91C_RSTC_KEY        [expr 0xFF << 24 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Real Time Timer Controller Interface
 # *****************************************************************************
-# -------- RTTC_RTMR : (RTTC Offset: 0x0) Real-time Mode Register -------- 
+# -------- RTTC_RTMR : (RTTC Offset: 0x0) Real-time Mode Register --------
 set AT91C_RTTC_RTPRES     [expr 0xFFFF <<  0 ]
 set AT91C_RTTC_ALMIEN     [expr 0x1 << 16 ]
 set AT91C_RTTC_RTTINCIEN  [expr 0x1 << 17 ]
 set AT91C_RTTC_RTTRST     [expr 0x1 << 18 ]
-# -------- RTTC_RTAR : (RTTC Offset: 0x4) Real-time Alarm Register -------- 
+# -------- RTTC_RTAR : (RTTC Offset: 0x4) Real-time Alarm Register --------
 set AT91C_RTTC_ALMV       [expr 0x0 <<  0 ]
-# -------- RTTC_RTVR : (RTTC Offset: 0x8) Current Real-time Value Register -------- 
+# -------- RTTC_RTVR : (RTTC Offset: 0x8) Current Real-time Value Register --------
 set AT91C_RTTC_CRTV       [expr 0x0 <<  0 ]
-# -------- RTTC_RTSR : (RTTC Offset: 0xc) Real-time Status Register -------- 
+# -------- RTTC_RTSR : (RTTC Offset: 0xc) Real-time Status Register --------
 set AT91C_RTTC_ALMS       [expr 0x1 <<  0 ]
 set AT91C_RTTC_RTTINC     [expr 0x1 <<  1 ]
 
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Periodic Interval Timer Controller Interface
 # *****************************************************************************
-# -------- PITC_PIMR : (PITC Offset: 0x0) Periodic Interval Mode Register -------- 
+# -------- PITC_PIMR : (PITC Offset: 0x0) Periodic Interval Mode Register --------
 set AT91C_PITC_PIV        [expr 0xFFFFF <<  0 ]
 set AT91C_PITC_PITEN      [expr 0x1 << 24 ]
 set AT91C_PITC_PITIEN     [expr 0x1 << 25 ]
-# -------- PITC_PISR : (PITC Offset: 0x4) Periodic Interval Status Register -------- 
+# -------- PITC_PISR : (PITC Offset: 0x4) Periodic Interval Status Register --------
 set AT91C_PITC_PITS       [expr 0x1 <<  0 ]
-# -------- PITC_PIVR : (PITC Offset: 0x8) Periodic Interval Value Register -------- 
+# -------- PITC_PIVR : (PITC Offset: 0x8) Periodic Interval Value Register --------
 set AT91C_PITC_CPIV       [expr 0xFFFFF <<  0 ]
 set AT91C_PITC_PICNT      [expr 0xFFF << 20 ]
-# -------- PITC_PIIR : (PITC Offset: 0xc) Periodic Interval Image Register -------- 
+# -------- PITC_PIIR : (PITC Offset: 0xc) Periodic Interval Image Register --------
 set AT91C_PITC_CPIV       [expr 0xFFFFF <<  0 ]
 set AT91C_PITC_PICNT      [expr 0xFFF << 20 ]
 
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Watchdog Timer Controller Interface
 # *****************************************************************************
-# -------- WDTC_WDCR : (WDTC Offset: 0x0) Periodic Interval Image Register -------- 
+# -------- WDTC_WDCR : (WDTC Offset: 0x0) Periodic Interval Image Register --------
 set AT91C_WDTC_WDRSTT     [expr 0x1 <<  0 ]
 set AT91C_WDTC_KEY        [expr 0xFF << 24 ]
-# -------- WDTC_WDMR : (WDTC Offset: 0x4) Watchdog Mode Register -------- 
+# -------- WDTC_WDMR : (WDTC Offset: 0x4) Watchdog Mode Register --------
 set AT91C_WDTC_WDV        [expr 0xFFF <<  0 ]
 set AT91C_WDTC_WDFIEN     [expr 0x1 << 12 ]
 set AT91C_WDTC_WDRSTEN    [expr 0x1 << 13 ]
@@ -367,22 +367,22 @@ set AT91C_WDTC_WDDIS      [expr 0x1 << 15 ]
 set AT91C_WDTC_WDD        [expr 0xFFF << 16 ]
 set AT91C_WDTC_WDDBGHLT   [expr 0x1 << 28 ]
 set AT91C_WDTC_WDIDLEHLT  [expr 0x1 << 29 ]
-# -------- WDTC_WDSR : (WDTC Offset: 0x8) Watchdog Status Register -------- 
+# -------- WDTC_WDSR : (WDTC Offset: 0x8) Watchdog Status Register --------
 set AT91C_WDTC_WDUNF      [expr 0x1 <<  0 ]
 set AT91C_WDTC_WDERR      [expr 0x1 <<  1 ]
 
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Voltage Regulator Mode Controller Interface
 # *****************************************************************************
-# -------- VREG_MR : (VREG Offset: 0x0) Voltage Regulator Mode Register -------- 
+# -------- VREG_MR : (VREG Offset: 0x0) Voltage Regulator Mode Register --------
 set AT91C_VREG_PSTDBY     [expr 0x1 <<  0 ]
 
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Memory Controller Interface
 # *****************************************************************************
-# -------- MC_RCR : (MC Offset: 0x0) MC Remap Control Register -------- 
+# -------- MC_RCR : (MC Offset: 0x0) MC Remap Control Register --------
 set AT91C_MC_RCB          [expr 0x1 <<  0 ]
-# -------- MC_ASR : (MC Offset: 0x4) MC Abort Status Register -------- 
+# -------- MC_ASR : (MC Offset: 0x4) MC Abort Status Register --------
 set AT91C_MC_UNDADD       [expr 0x1 <<  0 ]
 set AT91C_MC_MISADD       [expr 0x1 <<  1 ]
 set AT91C_MC_ABTSZ        [expr 0x3 <<  8 ]
@@ -397,7 +397,7 @@ set AT91C_MC_MST0         [expr 0x1 << 16 ]
 set AT91C_MC_MST1         [expr 0x1 << 17 ]
 set AT91C_MC_SVMST0       [expr 0x1 << 24 ]
 set AT91C_MC_SVMST1       [expr 0x1 << 25 ]
-# -------- MC_FMR : (MC Offset: 0x60) MC Flash Mode Register -------- 
+# -------- MC_FMR : (MC Offset: 0x60) MC Flash Mode Register --------
 set AT91C_MC_FRDY         [expr 0x1 <<  0 ]
 set AT91C_MC_LOCKE        [expr 0x1 <<  2 ]
 set AT91C_MC_PROGE        [expr 0x1 <<  3 ]
@@ -408,7 +408,7 @@ set 	AT91C_MC_FWS_1FWS                 [expr 0x1 <<  8 ]
 set 	AT91C_MC_FWS_2FWS                 [expr 0x2 <<  8 ]
 set 	AT91C_MC_FWS_3FWS                 [expr 0x3 <<  8 ]
 set AT91C_MC_FMCN         [expr 0xFF << 16 ]
-# -------- MC_FCR : (MC Offset: 0x64) MC Flash Command Register -------- 
+# -------- MC_FCR : (MC Offset: 0x64) MC Flash Command Register --------
 set AT91C_MC_FCMD         [expr 0xF <<  0 ]
 set 	AT91C_MC_FCMD_START_PROG           0x1
 set 	AT91C_MC_FCMD_LOCK                 0x2
@@ -420,7 +420,7 @@ set 	AT91C_MC_FCMD_CLR_GP_NVM           0xD
 set 	AT91C_MC_FCMD_SET_SECURITY         0xF
 set AT91C_MC_PAGEN        [expr 0x3FF <<  8 ]
 set AT91C_MC_KEY          [expr 0xFF << 24 ]
-# -------- MC_FSR : (MC Offset: 0x68) MC Flash Command Register -------- 
+# -------- MC_FSR : (MC Offset: 0x68) MC Flash Command Register --------
 set AT91C_MC_FRDY         [expr 0x1 <<  0 ]
 set AT91C_MC_LOCKE        [expr 0x1 <<  2 ]
 set AT91C_MC_PROGE        [expr 0x1 <<  3 ]
@@ -453,12 +453,12 @@ set AT91C_MC_LOCKS15      [expr 0x1 << 31 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Serial Parallel Interface
 # *****************************************************************************
-# -------- SPI_CR : (SPI Offset: 0x0) SPI Control Register -------- 
+# -------- SPI_CR : (SPI Offset: 0x0) SPI Control Register --------
 set AT91C_SPI_SPIEN       [expr 0x1 <<  0 ]
 set AT91C_SPI_SPIDIS      [expr 0x1 <<  1 ]
 set AT91C_SPI_SWRST       [expr 0x1 <<  7 ]
 set AT91C_SPI_LASTXFER    [expr 0x1 << 24 ]
-# -------- SPI_MR : (SPI Offset: 0x4) SPI Mode Register -------- 
+# -------- SPI_MR : (SPI Offset: 0x4) SPI Mode Register --------
 set AT91C_SPI_MSTR        [expr 0x1 <<  0 ]
 set AT91C_SPI_PS          [expr 0x1 <<  1 ]
 set 	AT91C_SPI_PS_FIXED                [expr 0x0 <<  1 ]
@@ -469,14 +469,14 @@ set AT91C_SPI_MODFDIS     [expr 0x1 <<  4 ]
 set AT91C_SPI_LLB         [expr 0x1 <<  7 ]
 set AT91C_SPI_PCS         [expr 0xF << 16 ]
 set AT91C_SPI_DLYBCS      [expr 0xFF << 24 ]
-# -------- SPI_RDR : (SPI Offset: 0x8) Receive Data Register -------- 
+# -------- SPI_RDR : (SPI Offset: 0x8) Receive Data Register --------
 set AT91C_SPI_RD          [expr 0xFFFF <<  0 ]
 set AT91C_SPI_RPCS        [expr 0xF << 16 ]
-# -------- SPI_TDR : (SPI Offset: 0xc) Transmit Data Register -------- 
+# -------- SPI_TDR : (SPI Offset: 0xc) Transmit Data Register --------
 set AT91C_SPI_TD          [expr 0xFFFF <<  0 ]
 set AT91C_SPI_TPCS        [expr 0xF << 16 ]
 set AT91C_SPI_LASTXFER    [expr 0x1 << 24 ]
-# -------- SPI_SR : (SPI Offset: 0x10) Status Register -------- 
+# -------- SPI_SR : (SPI Offset: 0x10) Status Register --------
 set AT91C_SPI_RDRF        [expr 0x1 <<  0 ]
 set AT91C_SPI_TDRE        [expr 0x1 <<  1 ]
 set AT91C_SPI_MODF        [expr 0x1 <<  2 ]
@@ -488,7 +488,7 @@ set AT91C_SPI_TXBUFE      [expr 0x1 <<  7 ]
 set AT91C_SPI_NSSR        [expr 0x1 <<  8 ]
 set AT91C_SPI_TXEMPTY     [expr 0x1 <<  9 ]
 set AT91C_SPI_SPIENS      [expr 0x1 << 16 ]
-# -------- SPI_IER : (SPI Offset: 0x14) Interrupt Enable Register -------- 
+# -------- SPI_IER : (SPI Offset: 0x14) Interrupt Enable Register --------
 set AT91C_SPI_RDRF        [expr 0x1 <<  0 ]
 set AT91C_SPI_TDRE        [expr 0x1 <<  1 ]
 set AT91C_SPI_MODF        [expr 0x1 <<  2 ]
@@ -499,7 +499,7 @@ set AT91C_SPI_RXBUFF      [expr 0x1 <<  6 ]
 set AT91C_SPI_TXBUFE      [expr 0x1 <<  7 ]
 set AT91C_SPI_NSSR        [expr 0x1 <<  8 ]
 set AT91C_SPI_TXEMPTY     [expr 0x1 <<  9 ]
-# -------- SPI_IDR : (SPI Offset: 0x18) Interrupt Disable Register -------- 
+# -------- SPI_IDR : (SPI Offset: 0x18) Interrupt Disable Register --------
 set AT91C_SPI_RDRF        [expr 0x1 <<  0 ]
 set AT91C_SPI_TDRE        [expr 0x1 <<  1 ]
 set AT91C_SPI_MODF        [expr 0x1 <<  2 ]
@@ -510,7 +510,7 @@ set AT91C_SPI_RXBUFF      [expr 0x1 <<  6 ]
 set AT91C_SPI_TXBUFE      [expr 0x1 <<  7 ]
 set AT91C_SPI_NSSR        [expr 0x1 <<  8 ]
 set AT91C_SPI_TXEMPTY     [expr 0x1 <<  9 ]
-# -------- SPI_IMR : (SPI Offset: 0x1c) Interrupt Mask Register -------- 
+# -------- SPI_IMR : (SPI Offset: 0x1c) Interrupt Mask Register --------
 set AT91C_SPI_RDRF        [expr 0x1 <<  0 ]
 set AT91C_SPI_TDRE        [expr 0x1 <<  1 ]
 set AT91C_SPI_MODF        [expr 0x1 <<  2 ]
@@ -521,7 +521,7 @@ set AT91C_SPI_RXBUFF      [expr 0x1 <<  6 ]
 set AT91C_SPI_TXBUFE      [expr 0x1 <<  7 ]
 set AT91C_SPI_NSSR        [expr 0x1 <<  8 ]
 set AT91C_SPI_TXEMPTY     [expr 0x1 <<  9 ]
-# -------- SPI_CSR : (SPI Offset: 0x30) Chip Select Register -------- 
+# -------- SPI_CSR : (SPI Offset: 0x30) Chip Select Register --------
 set AT91C_SPI_CPOL        [expr 0x1 <<  0 ]
 set AT91C_SPI_NCPHA       [expr 0x1 <<  1 ]
 set AT91C_SPI_CSAAT       [expr 0x1 <<  3 ]
@@ -542,7 +542,7 @@ set AT91C_SPI_DLYBCT      [expr 0xFF << 24 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Usart
 # *****************************************************************************
-# -------- US_CR : (USART Offset: 0x0) Debug Unit Control Register -------- 
+# -------- US_CR : (USART Offset: 0x0) Debug Unit Control Register --------
 set AT91C_US_RSTRX        [expr 0x1 <<  2 ]
 set AT91C_US_RSTTX        [expr 0x1 <<  3 ]
 set AT91C_US_RXEN         [expr 0x1 <<  4 ]
@@ -561,7 +561,7 @@ set AT91C_US_DTREN        [expr 0x1 << 16 ]
 set AT91C_US_DTRDIS       [expr 0x1 << 17 ]
 set AT91C_US_RTSEN        [expr 0x1 << 18 ]
 set AT91C_US_RTSDIS       [expr 0x1 << 19 ]
-# -------- US_MR : (USART Offset: 0x4) Debug Unit Mode Register -------- 
+# -------- US_MR : (USART Offset: 0x4) Debug Unit Mode Register --------
 set AT91C_US_USMODE       [expr 0xF <<  0 ]
 set 	AT91C_US_USMODE_NORMAL               0x0
 set 	AT91C_US_USMODE_RS485                0x1
@@ -606,7 +606,7 @@ set AT91C_US_INACK        [expr 0x1 << 20 ]
 set AT91C_US_DSNACK       [expr 0x1 << 21 ]
 set AT91C_US_MAX_ITER     [expr 0x1 << 24 ]
 set AT91C_US_FILTER       [expr 0x1 << 28 ]
-# -------- US_IER : (USART Offset: 0x8) Debug Unit Interrupt Enable Register -------- 
+# -------- US_IER : (USART Offset: 0x8) Debug Unit Interrupt Enable Register --------
 set AT91C_US_RXRDY        [expr 0x1 <<  0 ]
 set AT91C_US_TXRDY        [expr 0x1 <<  1 ]
 set AT91C_US_RXBRK        [expr 0x1 <<  2 ]
@@ -625,7 +625,7 @@ set AT91C_US_RIIC         [expr 0x1 << 16 ]
 set AT91C_US_DSRIC        [expr 0x1 << 17 ]
 set AT91C_US_DCDIC        [expr 0x1 << 18 ]
 set AT91C_US_CTSIC        [expr 0x1 << 19 ]
-# -------- US_IDR : (USART Offset: 0xc) Debug Unit Interrupt Disable Register -------- 
+# -------- US_IDR : (USART Offset: 0xc) Debug Unit Interrupt Disable Register --------
 set AT91C_US_RXRDY        [expr 0x1 <<  0 ]
 set AT91C_US_TXRDY        [expr 0x1 <<  1 ]
 set AT91C_US_RXBRK        [expr 0x1 <<  2 ]
@@ -644,7 +644,7 @@ set AT91C_US_RIIC         [expr 0x1 << 16 ]
 set AT91C_US_DSRIC        [expr 0x1 << 17 ]
 set AT91C_US_DCDIC        [expr 0x1 << 18 ]
 set AT91C_US_CTSIC        [expr 0x1 << 19 ]
-# -------- US_IMR : (USART Offset: 0x10) Debug Unit Interrupt Mask Register -------- 
+# -------- US_IMR : (USART Offset: 0x10) Debug Unit Interrupt Mask Register --------
 set AT91C_US_RXRDY        [expr 0x1 <<  0 ]
 set AT91C_US_TXRDY        [expr 0x1 <<  1 ]
 set AT91C_US_RXBRK        [expr 0x1 <<  2 ]
@@ -663,7 +663,7 @@ set AT91C_US_RIIC         [expr 0x1 << 16 ]
 set AT91C_US_DSRIC        [expr 0x1 << 17 ]
 set AT91C_US_DCDIC        [expr 0x1 << 18 ]
 set AT91C_US_CTSIC        [expr 0x1 << 19 ]
-# -------- US_CSR : (USART Offset: 0x14) Debug Unit Channel Status Register -------- 
+# -------- US_CSR : (USART Offset: 0x14) Debug Unit Channel Status Register --------
 set AT91C_US_RXRDY        [expr 0x1 <<  0 ]
 set AT91C_US_TXRDY        [expr 0x1 <<  1 ]
 set AT91C_US_RXBRK        [expr 0x1 <<  2 ]
@@ -690,13 +690,13 @@ set AT91C_US_CTS          [expr 0x1 << 23 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Synchronous Serial Controller Interface
 # *****************************************************************************
-# -------- SSC_CR : (SSC Offset: 0x0) SSC Control Register -------- 
+# -------- SSC_CR : (SSC Offset: 0x0) SSC Control Register --------
 set AT91C_SSC_RXEN        [expr 0x1 <<  0 ]
 set AT91C_SSC_RXDIS       [expr 0x1 <<  1 ]
 set AT91C_SSC_TXEN        [expr 0x1 <<  8 ]
 set AT91C_SSC_TXDIS       [expr 0x1 <<  9 ]
 set AT91C_SSC_SWRST       [expr 0x1 << 15 ]
-# -------- SSC_RCMR : (SSC Offset: 0x10) SSC Receive Clock Mode Register -------- 
+# -------- SSC_RCMR : (SSC Offset: 0x10) SSC Receive Clock Mode Register --------
 set AT91C_SSC_CKS         [expr 0x3 <<  0 ]
 set 	AT91C_SSC_CKS_DIV                  0x0
 set 	AT91C_SSC_CKS_TK                   0x1
@@ -723,7 +723,7 @@ set 	AT91C_SSC_START_0                    [expr 0x8 <<  8 ]
 set AT91C_SSC_STOP        [expr 0x1 << 12 ]
 set AT91C_SSC_STTDLY      [expr 0xFF << 16 ]
 set AT91C_SSC_PERIOD      [expr 0xFF << 24 ]
-# -------- SSC_RFMR : (SSC Offset: 0x14) SSC Receive Frame Mode Register -------- 
+# -------- SSC_RFMR : (SSC Offset: 0x14) SSC Receive Frame Mode Register --------
 set AT91C_SSC_DATLEN      [expr 0x1F <<  0 ]
 set AT91C_SSC_LOOP        [expr 0x1 <<  5 ]
 set AT91C_SSC_MSBF        [expr 0x1 <<  7 ]
@@ -737,7 +737,7 @@ set 	AT91C_SSC_FSOS_LOW                  [expr 0x3 << 20 ]
 set 	AT91C_SSC_FSOS_HIGH                 [expr 0x4 << 20 ]
 set 	AT91C_SSC_FSOS_TOGGLE               [expr 0x5 << 20 ]
 set AT91C_SSC_FSEDGE      [expr 0x1 << 24 ]
-# -------- SSC_TCMR : (SSC Offset: 0x18) SSC Transmit Clock Mode Register -------- 
+# -------- SSC_TCMR : (SSC Offset: 0x18) SSC Transmit Clock Mode Register --------
 set AT91C_SSC_CKS         [expr 0x3 <<  0 ]
 set 	AT91C_SSC_CKS_DIV                  0x0
 set 	AT91C_SSC_CKS_TK                   0x1
@@ -763,7 +763,7 @@ set 	AT91C_SSC_START_EDGE_RF              [expr 0x7 <<  8 ]
 set 	AT91C_SSC_START_0                    [expr 0x8 <<  8 ]
 set AT91C_SSC_STTDLY      [expr 0xFF << 16 ]
 set AT91C_SSC_PERIOD      [expr 0xFF << 24 ]
-# -------- SSC_TFMR : (SSC Offset: 0x1c) SSC Transmit Frame Mode Register -------- 
+# -------- SSC_TFMR : (SSC Offset: 0x1c) SSC Transmit Frame Mode Register --------
 set AT91C_SSC_DATLEN      [expr 0x1F <<  0 ]
 set AT91C_SSC_DATDEF      [expr 0x1 <<  5 ]
 set AT91C_SSC_MSBF        [expr 0x1 <<  7 ]
@@ -778,7 +778,7 @@ set 	AT91C_SSC_FSOS_HIGH                 [expr 0x4 << 20 ]
 set 	AT91C_SSC_FSOS_TOGGLE               [expr 0x5 << 20 ]
 set AT91C_SSC_FSDEN       [expr 0x1 << 23 ]
 set AT91C_SSC_FSEDGE      [expr 0x1 << 24 ]
-# -------- SSC_SR : (SSC Offset: 0x40) SSC Status Register -------- 
+# -------- SSC_SR : (SSC Offset: 0x40) SSC Status Register --------
 set AT91C_SSC_TXRDY       [expr 0x1 <<  0 ]
 set AT91C_SSC_TXEMPTY     [expr 0x1 <<  1 ]
 set AT91C_SSC_ENDTX       [expr 0x1 <<  2 ]
@@ -793,7 +793,7 @@ set AT91C_SSC_TXSYN       [expr 0x1 << 10 ]
 set AT91C_SSC_RXSYN       [expr 0x1 << 11 ]
 set AT91C_SSC_TXENA       [expr 0x1 << 16 ]
 set AT91C_SSC_RXENA       [expr 0x1 << 17 ]
-# -------- SSC_IER : (SSC Offset: 0x44) SSC Interrupt Enable Register -------- 
+# -------- SSC_IER : (SSC Offset: 0x44) SSC Interrupt Enable Register --------
 set AT91C_SSC_TXRDY       [expr 0x1 <<  0 ]
 set AT91C_SSC_TXEMPTY     [expr 0x1 <<  1 ]
 set AT91C_SSC_ENDTX       [expr 0x1 <<  2 ]
@@ -806,7 +806,7 @@ set AT91C_SSC_CP0         [expr 0x1 <<  8 ]
 set AT91C_SSC_CP1         [expr 0x1 <<  9 ]
 set AT91C_SSC_TXSYN       [expr 0x1 << 10 ]
 set AT91C_SSC_RXSYN       [expr 0x1 << 11 ]
-# -------- SSC_IDR : (SSC Offset: 0x48) SSC Interrupt Disable Register -------- 
+# -------- SSC_IDR : (SSC Offset: 0x48) SSC Interrupt Disable Register --------
 set AT91C_SSC_TXRDY       [expr 0x1 <<  0 ]
 set AT91C_SSC_TXEMPTY     [expr 0x1 <<  1 ]
 set AT91C_SSC_ENDTX       [expr 0x1 <<  2 ]
@@ -819,7 +819,7 @@ set AT91C_SSC_CP0         [expr 0x1 <<  8 ]
 set AT91C_SSC_CP1         [expr 0x1 <<  9 ]
 set AT91C_SSC_TXSYN       [expr 0x1 << 10 ]
 set AT91C_SSC_RXSYN       [expr 0x1 << 11 ]
-# -------- SSC_IMR : (SSC Offset: 0x4c) SSC Interrupt Mask Register -------- 
+# -------- SSC_IMR : (SSC Offset: 0x4c) SSC Interrupt Mask Register --------
 set AT91C_SSC_TXRDY       [expr 0x1 <<  0 ]
 set AT91C_SSC_TXEMPTY     [expr 0x1 <<  1 ]
 set AT91C_SSC_ENDTX       [expr 0x1 <<  2 ]
@@ -836,13 +836,13 @@ set AT91C_SSC_RXSYN       [expr 0x1 << 11 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Two-wire Interface
 # *****************************************************************************
-# -------- TWI_CR : (TWI Offset: 0x0) TWI Control Register -------- 
+# -------- TWI_CR : (TWI Offset: 0x0) TWI Control Register --------
 set AT91C_TWI_START       [expr 0x1 <<  0 ]
 set AT91C_TWI_STOP        [expr 0x1 <<  1 ]
 set AT91C_TWI_MSEN        [expr 0x1 <<  2 ]
 set AT91C_TWI_MSDIS       [expr 0x1 <<  3 ]
 set AT91C_TWI_SWRST       [expr 0x1 <<  7 ]
-# -------- TWI_MMR : (TWI Offset: 0x4) TWI Master Mode Register -------- 
+# -------- TWI_MMR : (TWI Offset: 0x4) TWI Master Mode Register --------
 set AT91C_TWI_IADRSZ      [expr 0x3 <<  8 ]
 set 	AT91C_TWI_IADRSZ_NO                   [expr 0x0 <<  8 ]
 set 	AT91C_TWI_IADRSZ_1_BYTE               [expr 0x1 <<  8 ]
@@ -850,32 +850,32 @@ set 	AT91C_TWI_IADRSZ_2_BYTE               [expr 0x2 <<  8 ]
 set 	AT91C_TWI_IADRSZ_3_BYTE               [expr 0x3 <<  8 ]
 set AT91C_TWI_MREAD       [expr 0x1 << 12 ]
 set AT91C_TWI_DADR        [expr 0x7F << 16 ]
-# -------- TWI_CWGR : (TWI Offset: 0x10) TWI Clock Waveform Generator Register -------- 
+# -------- TWI_CWGR : (TWI Offset: 0x10) TWI Clock Waveform Generator Register --------
 set AT91C_TWI_CLDIV       [expr 0xFF <<  0 ]
 set AT91C_TWI_CHDIV       [expr 0xFF <<  8 ]
 set AT91C_TWI_CKDIV       [expr 0x7 << 16 ]
-# -------- TWI_SR : (TWI Offset: 0x20) TWI Status Register -------- 
+# -------- TWI_SR : (TWI Offset: 0x20) TWI Status Register --------
 set AT91C_TWI_TXCOMP      [expr 0x1 <<  0 ]
 set AT91C_TWI_RXRDY       [expr 0x1 <<  1 ]
 set AT91C_TWI_TXRDY       [expr 0x1 <<  2 ]
 set AT91C_TWI_OVRE        [expr 0x1 <<  6 ]
 set AT91C_TWI_UNRE        [expr 0x1 <<  7 ]
 set AT91C_TWI_NACK        [expr 0x1 <<  8 ]
-# -------- TWI_IER : (TWI Offset: 0x24) TWI Interrupt Enable Register -------- 
+# -------- TWI_IER : (TWI Offset: 0x24) TWI Interrupt Enable Register --------
 set AT91C_TWI_TXCOMP      [expr 0x1 <<  0 ]
 set AT91C_TWI_RXRDY       [expr 0x1 <<  1 ]
 set AT91C_TWI_TXRDY       [expr 0x1 <<  2 ]
 set AT91C_TWI_OVRE        [expr 0x1 <<  6 ]
 set AT91C_TWI_UNRE        [expr 0x1 <<  7 ]
 set AT91C_TWI_NACK        [expr 0x1 <<  8 ]
-# -------- TWI_IDR : (TWI Offset: 0x28) TWI Interrupt Disable Register -------- 
+# -------- TWI_IDR : (TWI Offset: 0x28) TWI Interrupt Disable Register --------
 set AT91C_TWI_TXCOMP      [expr 0x1 <<  0 ]
 set AT91C_TWI_RXRDY       [expr 0x1 <<  1 ]
 set AT91C_TWI_TXRDY       [expr 0x1 <<  2 ]
 set AT91C_TWI_OVRE        [expr 0x1 <<  6 ]
 set AT91C_TWI_UNRE        [expr 0x1 <<  7 ]
 set AT91C_TWI_NACK        [expr 0x1 <<  8 ]
-# -------- TWI_IMR : (TWI Offset: 0x2c) TWI Interrupt Mask Register -------- 
+# -------- TWI_IMR : (TWI Offset: 0x2c) TWI Interrupt Mask Register --------
 set AT91C_TWI_TXCOMP      [expr 0x1 <<  0 ]
 set AT91C_TWI_RXRDY       [expr 0x1 <<  1 ]
 set AT91C_TWI_TXRDY       [expr 0x1 <<  2 ]
@@ -886,7 +886,7 @@ set AT91C_TWI_NACK        [expr 0x1 <<  8 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR PWMC Channel Interface
 # *****************************************************************************
-# -------- PWMC_CMR : (PWMC_CH Offset: 0x0) PWMC Channel Mode Register -------- 
+# -------- PWMC_CMR : (PWMC_CH Offset: 0x0) PWMC Channel Mode Register --------
 set AT91C_PWMC_CPRE       [expr 0xF <<  0 ]
 set 	AT91C_PWMC_CPRE_MCK                  0x0
 set 	AT91C_PWMC_CPRE_MCK/2                0x1
@@ -904,19 +904,19 @@ set 	AT91C_PWMC_CPRE_MCKB                 0xC
 set AT91C_PWMC_CALG       [expr 0x1 <<  8 ]
 set AT91C_PWMC_CPOL       [expr 0x1 <<  9 ]
 set AT91C_PWMC_CPD        [expr 0x1 << 10 ]
-# -------- PWMC_CDTYR : (PWMC_CH Offset: 0x4) PWMC Channel Duty Cycle Register -------- 
+# -------- PWMC_CDTYR : (PWMC_CH Offset: 0x4) PWMC Channel Duty Cycle Register --------
 set AT91C_PWMC_CDTY       [expr 0x0 <<  0 ]
-# -------- PWMC_CPRDR : (PWMC_CH Offset: 0x8) PWMC Channel Period Register -------- 
+# -------- PWMC_CPRDR : (PWMC_CH Offset: 0x8) PWMC Channel Period Register --------
 set AT91C_PWMC_CPRD       [expr 0x0 <<  0 ]
-# -------- PWMC_CCNTR : (PWMC_CH Offset: 0xc) PWMC Channel Counter Register -------- 
+# -------- PWMC_CCNTR : (PWMC_CH Offset: 0xc) PWMC Channel Counter Register --------
 set AT91C_PWMC_CCNT       [expr 0x0 <<  0 ]
-# -------- PWMC_CUPDR : (PWMC_CH Offset: 0x10) PWMC Channel Update Register -------- 
+# -------- PWMC_CUPDR : (PWMC_CH Offset: 0x10) PWMC Channel Update Register --------
 set AT91C_PWMC_CUPD       [expr 0x0 <<  0 ]
 
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Pulse Width Modulation Controller Interface
 # *****************************************************************************
-# -------- PWMC_MR : (PWMC Offset: 0x0) PWMC Mode Register -------- 
+# -------- PWMC_MR : (PWMC Offset: 0x0) PWMC Mode Register --------
 set AT91C_PWMC_DIVA       [expr 0xFF <<  0 ]
 set AT91C_PWMC_PREA       [expr 0xF <<  8 ]
 set 	AT91C_PWMC_PREA_MCK                  [expr 0x0 <<  8 ]
@@ -939,37 +939,37 @@ set 	AT91C_PWMC_PREB_MCK/32               [expr 0x5 << 24 ]
 set 	AT91C_PWMC_PREB_MCK/64               [expr 0x6 << 24 ]
 set 	AT91C_PWMC_PREB_MCK/128              [expr 0x7 << 24 ]
 set 	AT91C_PWMC_PREB_MCK/256              [expr 0x8 << 24 ]
-# -------- PWMC_ENA : (PWMC Offset: 0x4) PWMC Enable Register -------- 
+# -------- PWMC_ENA : (PWMC Offset: 0x4) PWMC Enable Register --------
 set AT91C_PWMC_CHID0      [expr 0x1 <<  0 ]
 set AT91C_PWMC_CHID1      [expr 0x1 <<  1 ]
 set AT91C_PWMC_CHID2      [expr 0x1 <<  2 ]
 set AT91C_PWMC_CHID3      [expr 0x1 <<  3 ]
-# -------- PWMC_DIS : (PWMC Offset: 0x8) PWMC Disable Register -------- 
+# -------- PWMC_DIS : (PWMC Offset: 0x8) PWMC Disable Register --------
 set AT91C_PWMC_CHID0      [expr 0x1 <<  0 ]
 set AT91C_PWMC_CHID1      [expr 0x1 <<  1 ]
 set AT91C_PWMC_CHID2      [expr 0x1 <<  2 ]
 set AT91C_PWMC_CHID3      [expr 0x1 <<  3 ]
-# -------- PWMC_SR : (PWMC Offset: 0xc) PWMC Status Register -------- 
+# -------- PWMC_SR : (PWMC Offset: 0xc) PWMC Status Register --------
 set AT91C_PWMC_CHID0      [expr 0x1 <<  0 ]
 set AT91C_PWMC_CHID1      [expr 0x1 <<  1 ]
 set AT91C_PWMC_CHID2      [expr 0x1 <<  2 ]
 set AT91C_PWMC_CHID3      [expr 0x1 <<  3 ]
-# -------- PWMC_IER : (PWMC Offset: 0x10) PWMC Interrupt Enable Register -------- 
+# -------- PWMC_IER : (PWMC Offset: 0x10) PWMC Interrupt Enable Register --------
 set AT91C_PWMC_CHID0      [expr 0x1 <<  0 ]
 set AT91C_PWMC_CHID1      [expr 0x1 <<  1 ]
 set AT91C_PWMC_CHID2      [expr 0x1 <<  2 ]
 set AT91C_PWMC_CHID3      [expr 0x1 <<  3 ]
-# -------- PWMC_IDR : (PWMC Offset: 0x14) PWMC Interrupt Disable Register -------- 
+# -------- PWMC_IDR : (PWMC Offset: 0x14) PWMC Interrupt Disable Register --------
 set AT91C_PWMC_CHID0      [expr 0x1 <<  0 ]
 set AT91C_PWMC_CHID1      [expr 0x1 <<  1 ]
 set AT91C_PWMC_CHID2      [expr 0x1 <<  2 ]
 set AT91C_PWMC_CHID3      [expr 0x1 <<  3 ]
-# -------- PWMC_IMR : (PWMC Offset: 0x18) PWMC Interrupt Mask Register -------- 
+# -------- PWMC_IMR : (PWMC Offset: 0x18) PWMC Interrupt Mask Register --------
 set AT91C_PWMC_CHID0      [expr 0x1 <<  0 ]
 set AT91C_PWMC_CHID1      [expr 0x1 <<  1 ]
 set AT91C_PWMC_CHID2      [expr 0x1 <<  2 ]
 set AT91C_PWMC_CHID3      [expr 0x1 <<  3 ]
-# -------- PWMC_ISR : (PWMC Offset: 0x1c) PWMC Interrupt Status Register -------- 
+# -------- PWMC_ISR : (PWMC Offset: 0x1c) PWMC Interrupt Status Register --------
 set AT91C_PWMC_CHID0      [expr 0x1 <<  0 ]
 set AT91C_PWMC_CHID1      [expr 0x1 <<  1 ]
 set AT91C_PWMC_CHID2      [expr 0x1 <<  2 ]
@@ -978,20 +978,20 @@ set AT91C_PWMC_CHID3      [expr 0x1 <<  3 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR USB Device Interface
 # *****************************************************************************
-# -------- UDP_FRM_NUM : (UDP Offset: 0x0) USB Frame Number Register -------- 
+# -------- UDP_FRM_NUM : (UDP Offset: 0x0) USB Frame Number Register --------
 set AT91C_UDP_FRM_NUM     [expr 0x7FF <<  0 ]
 set AT91C_UDP_FRM_ERR     [expr 0x1 << 16 ]
 set AT91C_UDP_FRM_OK      [expr 0x1 << 17 ]
-# -------- UDP_GLB_STATE : (UDP Offset: 0x4) USB Global State Register -------- 
+# -------- UDP_GLB_STATE : (UDP Offset: 0x4) USB Global State Register --------
 set AT91C_UDP_FADDEN      [expr 0x1 <<  0 ]
 set AT91C_UDP_CONFG       [expr 0x1 <<  1 ]
 set AT91C_UDP_ESR         [expr 0x1 <<  2 ]
 set AT91C_UDP_RSMINPR     [expr 0x1 <<  3 ]
 set AT91C_UDP_RMWUPE      [expr 0x1 <<  4 ]
-# -------- UDP_FADDR : (UDP Offset: 0x8) USB Function Address Register -------- 
+# -------- UDP_FADDR : (UDP Offset: 0x8) USB Function Address Register --------
 set AT91C_UDP_FADD        [expr 0xFF <<  0 ]
 set AT91C_UDP_FEN         [expr 0x1 <<  8 ]
-# -------- UDP_IER : (UDP Offset: 0x10) USB Interrupt Enable Register -------- 
+# -------- UDP_IER : (UDP Offset: 0x10) USB Interrupt Enable Register --------
 set AT91C_UDP_EPINT0      [expr 0x1 <<  0 ]
 set AT91C_UDP_EPINT1      [expr 0x1 <<  1 ]
 set AT91C_UDP_EPINT2      [expr 0x1 <<  2 ]
@@ -1003,7 +1003,7 @@ set AT91C_UDP_RXRSM       [expr 0x1 <<  9 ]
 set AT91C_UDP_EXTRSM      [expr 0x1 << 10 ]
 set AT91C_UDP_SOFINT      [expr 0x1 << 11 ]
 set AT91C_UDP_WAKEUP      [expr 0x1 << 13 ]
-# -------- UDP_IDR : (UDP Offset: 0x14) USB Interrupt Disable Register -------- 
+# -------- UDP_IDR : (UDP Offset: 0x14) USB Interrupt Disable Register --------
 set AT91C_UDP_EPINT0      [expr 0x1 <<  0 ]
 set AT91C_UDP_EPINT1      [expr 0x1 <<  1 ]
 set AT91C_UDP_EPINT2      [expr 0x1 <<  2 ]
@@ -1015,7 +1015,7 @@ set AT91C_UDP_RXRSM       [expr 0x1 <<  9 ]
 set AT91C_UDP_EXTRSM      [expr 0x1 << 10 ]
 set AT91C_UDP_SOFINT      [expr 0x1 << 11 ]
 set AT91C_UDP_WAKEUP      [expr 0x1 << 13 ]
-# -------- UDP_IMR : (UDP Offset: 0x18) USB Interrupt Mask Register -------- 
+# -------- UDP_IMR : (UDP Offset: 0x18) USB Interrupt Mask Register --------
 set AT91C_UDP_EPINT0      [expr 0x1 <<  0 ]
 set AT91C_UDP_EPINT1      [expr 0x1 <<  1 ]
 set AT91C_UDP_EPINT2      [expr 0x1 <<  2 ]
@@ -1027,7 +1027,7 @@ set AT91C_UDP_RXRSM       [expr 0x1 <<  9 ]
 set AT91C_UDP_EXTRSM      [expr 0x1 << 10 ]
 set AT91C_UDP_SOFINT      [expr 0x1 << 11 ]
 set AT91C_UDP_WAKEUP      [expr 0x1 << 13 ]
-# -------- UDP_ISR : (UDP Offset: 0x1c) USB Interrupt Status Register -------- 
+# -------- UDP_ISR : (UDP Offset: 0x1c) USB Interrupt Status Register --------
 set AT91C_UDP_EPINT0      [expr 0x1 <<  0 ]
 set AT91C_UDP_EPINT1      [expr 0x1 <<  1 ]
 set AT91C_UDP_EPINT2      [expr 0x1 <<  2 ]
@@ -1040,7 +1040,7 @@ set AT91C_UDP_EXTRSM      [expr 0x1 << 10 ]
 set AT91C_UDP_SOFINT      [expr 0x1 << 11 ]
 set AT91C_UDP_ENDBUSRES   [expr 0x1 << 12 ]
 set AT91C_UDP_WAKEUP      [expr 0x1 << 13 ]
-# -------- UDP_ICR : (UDP Offset: 0x20) USB Interrupt Clear Register -------- 
+# -------- UDP_ICR : (UDP Offset: 0x20) USB Interrupt Clear Register --------
 set AT91C_UDP_EPINT0      [expr 0x1 <<  0 ]
 set AT91C_UDP_EPINT1      [expr 0x1 <<  1 ]
 set AT91C_UDP_EPINT2      [expr 0x1 <<  2 ]
@@ -1052,14 +1052,14 @@ set AT91C_UDP_RXRSM       [expr 0x1 <<  9 ]
 set AT91C_UDP_EXTRSM      [expr 0x1 << 10 ]
 set AT91C_UDP_SOFINT      [expr 0x1 << 11 ]
 set AT91C_UDP_WAKEUP      [expr 0x1 << 13 ]
-# -------- UDP_RST_EP : (UDP Offset: 0x28) USB Reset Endpoint Register -------- 
+# -------- UDP_RST_EP : (UDP Offset: 0x28) USB Reset Endpoint Register --------
 set AT91C_UDP_EP0         [expr 0x1 <<  0 ]
 set AT91C_UDP_EP1         [expr 0x1 <<  1 ]
 set AT91C_UDP_EP2         [expr 0x1 <<  2 ]
 set AT91C_UDP_EP3         [expr 0x1 <<  3 ]
 set AT91C_UDP_EP4         [expr 0x1 <<  4 ]
 set AT91C_UDP_EP5         [expr 0x1 <<  5 ]
-# -------- UDP_CSR : (UDP Offset: 0x30) USB Endpoint Control and Status Register -------- 
+# -------- UDP_CSR : (UDP Offset: 0x30) USB Endpoint Control and Status Register --------
 set AT91C_UDP_TXCOMP      [expr 0x1 <<  0 ]
 set AT91C_UDP_RX_DATA_BK0 [expr 0x1 <<  1 ]
 set AT91C_UDP_RXSETUP     [expr 0x1 <<  2 ]
@@ -1079,18 +1079,18 @@ set 	AT91C_UDP_EPTYPE_INT_IN               [expr 0x7 <<  8 ]
 set AT91C_UDP_DTGLE       [expr 0x1 << 11 ]
 set AT91C_UDP_EPEDS       [expr 0x1 << 15 ]
 set AT91C_UDP_RXBYTECNT   [expr 0x7FF << 16 ]
-# -------- UDP_TXVC : (UDP Offset: 0x74) Transceiver Control Register -------- 
+# -------- UDP_TXVC : (UDP Offset: 0x74) Transceiver Control Register --------
 set AT91C_UDP_TXVDIS      [expr 0x1 <<  8 ]
 set AT91C_UDP_PUON        [expr 0x1 <<  9 ]
 
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Timer Counter Channel Interface
 # *****************************************************************************
-# -------- TC_CCR : (TC Offset: 0x0) TC Channel Control Register -------- 
+# -------- TC_CCR : (TC Offset: 0x0) TC Channel Control Register --------
 set AT91C_TC_CLKEN        [expr 0x1 <<  0 ]
 set AT91C_TC_CLKDIS       [expr 0x1 <<  1 ]
 set AT91C_TC_SWTRG        [expr 0x1 <<  2 ]
-# -------- TC_CMR : (TC Offset: 0x4) TC Channel Mode Register: Capture Mode / Waveform Mode -------- 
+# -------- TC_CMR : (TC Offset: 0x4) TC Channel Mode Register: Capture Mode / Waveform Mode --------
 set AT91C_TC_CLKS         [expr 0x7 <<  0 ]
 set 	AT91C_TC_CLKS_TIMER_DIV1_CLOCK     0x0
 set 	AT91C_TC_CLKS_TIMER_DIV2_CLOCK     0x1
@@ -1200,7 +1200,7 @@ set 	AT91C_TC_BSWTRG_NONE                 [expr 0x0 << 30 ]
 set 	AT91C_TC_BSWTRG_SET                  [expr 0x1 << 30 ]
 set 	AT91C_TC_BSWTRG_CLEAR                [expr 0x2 << 30 ]
 set 	AT91C_TC_BSWTRG_TOGGLE               [expr 0x3 << 30 ]
-# -------- TC_SR : (TC Offset: 0x20) TC Channel Status Register -------- 
+# -------- TC_SR : (TC Offset: 0x20) TC Channel Status Register --------
 set AT91C_TC_COVFS        [expr 0x1 <<  0 ]
 set AT91C_TC_LOVRS        [expr 0x1 <<  1 ]
 set AT91C_TC_CPAS         [expr 0x1 <<  2 ]
@@ -1212,7 +1212,7 @@ set AT91C_TC_ETRGS        [expr 0x1 <<  7 ]
 set AT91C_TC_CLKSTA       [expr 0x1 << 16 ]
 set AT91C_TC_MTIOA        [expr 0x1 << 17 ]
 set AT91C_TC_MTIOB        [expr 0x1 << 18 ]
-# -------- TC_IER : (TC Offset: 0x24) TC Channel Interrupt Enable Register -------- 
+# -------- TC_IER : (TC Offset: 0x24) TC Channel Interrupt Enable Register --------
 set AT91C_TC_COVFS        [expr 0x1 <<  0 ]
 set AT91C_TC_LOVRS        [expr 0x1 <<  1 ]
 set AT91C_TC_CPAS         [expr 0x1 <<  2 ]
@@ -1221,7 +1221,7 @@ set AT91C_TC_CPCS         [expr 0x1 <<  4 ]
 set AT91C_TC_LDRAS        [expr 0x1 <<  5 ]
 set AT91C_TC_LDRBS        [expr 0x1 <<  6 ]
 set AT91C_TC_ETRGS        [expr 0x1 <<  7 ]
-# -------- TC_IDR : (TC Offset: 0x28) TC Channel Interrupt Disable Register -------- 
+# -------- TC_IDR : (TC Offset: 0x28) TC Channel Interrupt Disable Register --------
 set AT91C_TC_COVFS        [expr 0x1 <<  0 ]
 set AT91C_TC_LOVRS        [expr 0x1 <<  1 ]
 set AT91C_TC_CPAS         [expr 0x1 <<  2 ]
@@ -1230,7 +1230,7 @@ set AT91C_TC_CPCS         [expr 0x1 <<  4 ]
 set AT91C_TC_LDRAS        [expr 0x1 <<  5 ]
 set AT91C_TC_LDRBS        [expr 0x1 <<  6 ]
 set AT91C_TC_ETRGS        [expr 0x1 <<  7 ]
-# -------- TC_IMR : (TC Offset: 0x2c) TC Channel Interrupt Mask Register -------- 
+# -------- TC_IMR : (TC Offset: 0x2c) TC Channel Interrupt Mask Register --------
 set AT91C_TC_COVFS        [expr 0x1 <<  0 ]
 set AT91C_TC_LOVRS        [expr 0x1 <<  1 ]
 set AT91C_TC_CPAS         [expr 0x1 <<  2 ]
@@ -1243,9 +1243,9 @@ set AT91C_TC_ETRGS        [expr 0x1 <<  7 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Timer Counter Interface
 # *****************************************************************************
-# -------- TCB_BCR : (TCB Offset: 0xc0) TC Block Control Register -------- 
+# -------- TCB_BCR : (TCB Offset: 0xc0) TC Block Control Register --------
 set AT91C_TCB_SYNC        [expr 0x1 <<  0 ]
-# -------- TCB_BMR : (TCB Offset: 0xc4) TC Block Mode Register -------- 
+# -------- TCB_BMR : (TCB Offset: 0xc4) TC Block Mode Register --------
 set AT91C_TCB_TC0XC0S     [expr 0x3 <<  0 ]
 set 	AT91C_TCB_TC0XC0S_TCLK0                0x0
 set 	AT91C_TCB_TC0XC0S_NONE                 0x1
@@ -1265,7 +1265,7 @@ set 	AT91C_TCB_TC2XC2S_TIOA1                [expr 0x3 <<  4 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Control Area Network MailBox Interface
 # *****************************************************************************
-# -------- CAN_MMR : (CAN_MB Offset: 0x0) CAN Message Mode Register -------- 
+# -------- CAN_MMR : (CAN_MB Offset: 0x0) CAN Message Mode Register --------
 set AT91C_CAN_MTIMEMARK   [expr 0xFFFF <<  0 ]
 set AT91C_CAN_PRIOR       [expr 0xF << 16 ]
 set AT91C_CAN_MOT         [expr 0x7 << 24 ]
@@ -1275,25 +1275,25 @@ set 	AT91C_CAN_MOT_RXOVERWRITE          [expr 0x2 << 24 ]
 set 	AT91C_CAN_MOT_TX                   [expr 0x3 << 24 ]
 set 	AT91C_CAN_MOT_CONSUMER             [expr 0x4 << 24 ]
 set 	AT91C_CAN_MOT_PRODUCER             [expr 0x5 << 24 ]
-# -------- CAN_MAM : (CAN_MB Offset: 0x4) CAN Message Acceptance Mask Register -------- 
+# -------- CAN_MAM : (CAN_MB Offset: 0x4) CAN Message Acceptance Mask Register --------
 set AT91C_CAN_MIDvB       [expr 0x3FFFF <<  0 ]
 set AT91C_CAN_MIDvA       [expr 0x7FF << 18 ]
 set AT91C_CAN_MIDE        [expr 0x1 << 29 ]
-# -------- CAN_MID : (CAN_MB Offset: 0x8) CAN Message ID Register -------- 
+# -------- CAN_MID : (CAN_MB Offset: 0x8) CAN Message ID Register --------
 set AT91C_CAN_MIDvB       [expr 0x3FFFF <<  0 ]
 set AT91C_CAN_MIDvA       [expr 0x7FF << 18 ]
 set AT91C_CAN_MIDE        [expr 0x1 << 29 ]
-# -------- CAN_MFID : (CAN_MB Offset: 0xc) CAN Message Family ID Register -------- 
-# -------- CAN_MSR : (CAN_MB Offset: 0x10) CAN Message Status Register -------- 
+# -------- CAN_MFID : (CAN_MB Offset: 0xc) CAN Message Family ID Register --------
+# -------- CAN_MSR : (CAN_MB Offset: 0x10) CAN Message Status Register --------
 set AT91C_CAN_MTIMESTAMP  [expr 0xFFFF <<  0 ]
 set AT91C_CAN_MDLC        [expr 0xF << 16 ]
 set AT91C_CAN_MRTR        [expr 0x1 << 20 ]
 set AT91C_CAN_MABT        [expr 0x1 << 22 ]
 set AT91C_CAN_MRDY        [expr 0x1 << 23 ]
 set AT91C_CAN_MMI         [expr 0x1 << 24 ]
-# -------- CAN_MDL : (CAN_MB Offset: 0x14) CAN Message Data Low Register -------- 
-# -------- CAN_MDH : (CAN_MB Offset: 0x18) CAN Message Data High Register -------- 
-# -------- CAN_MCR : (CAN_MB Offset: 0x1c) CAN Message Control Register -------- 
+# -------- CAN_MDL : (CAN_MB Offset: 0x14) CAN Message Data Low Register --------
+# -------- CAN_MDH : (CAN_MB Offset: 0x18) CAN Message Data High Register --------
+# -------- CAN_MCR : (CAN_MB Offset: 0x1c) CAN Message Control Register --------
 set AT91C_CAN_MDLC        [expr 0xF << 16 ]
 set AT91C_CAN_MRTR        [expr 0x1 << 20 ]
 set AT91C_CAN_MACR        [expr 0x1 << 22 ]
@@ -1302,7 +1302,7 @@ set AT91C_CAN_MTCR        [expr 0x1 << 23 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Control Area Network Interface
 # *****************************************************************************
-# -------- CAN_MR : (CAN Offset: 0x0) CAN Mode Register -------- 
+# -------- CAN_MR : (CAN Offset: 0x0) CAN Mode Register --------
 set AT91C_CAN_CANEN       [expr 0x1 <<  0 ]
 set AT91C_CAN_LPM         [expr 0x1 <<  1 ]
 set AT91C_CAN_ABM         [expr 0x1 <<  2 ]
@@ -1311,7 +1311,7 @@ set AT91C_CAN_TEOF        [expr 0x1 <<  4 ]
 set AT91C_CAN_TTM         [expr 0x1 <<  5 ]
 set AT91C_CAN_TIMFRZ      [expr 0x1 <<  6 ]
 set AT91C_CAN_DRPT        [expr 0x1 <<  7 ]
-# -------- CAN_IER : (CAN Offset: 0x4) CAN Interrupt Enable Register -------- 
+# -------- CAN_IER : (CAN Offset: 0x4) CAN Interrupt Enable Register --------
 set AT91C_CAN_MB0         [expr 0x1 <<  0 ]
 set AT91C_CAN_MB1         [expr 0x1 <<  1 ]
 set AT91C_CAN_MB2         [expr 0x1 <<  2 ]
@@ -1341,7 +1341,7 @@ set AT91C_CAN_SERR        [expr 0x1 << 25 ]
 set AT91C_CAN_AERR        [expr 0x1 << 26 ]
 set AT91C_CAN_FERR        [expr 0x1 << 27 ]
 set AT91C_CAN_BERR        [expr 0x1 << 28 ]
-# -------- CAN_IDR : (CAN Offset: 0x8) CAN Interrupt Disable Register -------- 
+# -------- CAN_IDR : (CAN Offset: 0x8) CAN Interrupt Disable Register --------
 set AT91C_CAN_MB0         [expr 0x1 <<  0 ]
 set AT91C_CAN_MB1         [expr 0x1 <<  1 ]
 set AT91C_CAN_MB2         [expr 0x1 <<  2 ]
@@ -1371,7 +1371,7 @@ set AT91C_CAN_SERR        [expr 0x1 << 25 ]
 set AT91C_CAN_AERR        [expr 0x1 << 26 ]
 set AT91C_CAN_FERR        [expr 0x1 << 27 ]
 set AT91C_CAN_BERR        [expr 0x1 << 28 ]
-# -------- CAN_IMR : (CAN Offset: 0xc) CAN Interrupt Mask Register -------- 
+# -------- CAN_IMR : (CAN Offset: 0xc) CAN Interrupt Mask Register --------
 set AT91C_CAN_MB0         [expr 0x1 <<  0 ]
 set AT91C_CAN_MB1         [expr 0x1 <<  1 ]
 set AT91C_CAN_MB2         [expr 0x1 <<  2 ]
@@ -1401,7 +1401,7 @@ set AT91C_CAN_SERR        [expr 0x1 << 25 ]
 set AT91C_CAN_AERR        [expr 0x1 << 26 ]
 set AT91C_CAN_FERR        [expr 0x1 << 27 ]
 set AT91C_CAN_BERR        [expr 0x1 << 28 ]
-# -------- CAN_SR : (CAN Offset: 0x10) CAN Status Register -------- 
+# -------- CAN_SR : (CAN Offset: 0x10) CAN Status Register --------
 set AT91C_CAN_MB0         [expr 0x1 <<  0 ]
 set AT91C_CAN_MB1         [expr 0x1 <<  1 ]
 set AT91C_CAN_MB2         [expr 0x1 <<  2 ]
@@ -1434,21 +1434,21 @@ set AT91C_CAN_BERR        [expr 0x1 << 28 ]
 set AT91C_CAN_RBSY        [expr 0x1 << 29 ]
 set AT91C_CAN_TBSY        [expr 0x1 << 30 ]
 set AT91C_CAN_OVLY        [expr 0x1 << 31 ]
-# -------- CAN_BR : (CAN Offset: 0x14) CAN Baudrate Register -------- 
+# -------- CAN_BR : (CAN Offset: 0x14) CAN Baudrate Register --------
 set AT91C_CAN_PHASE2      [expr 0x7 <<  0 ]
 set AT91C_CAN_PHASE1      [expr 0x7 <<  4 ]
 set AT91C_CAN_PROPAG      [expr 0x7 <<  8 ]
 set AT91C_CAN_SYNC        [expr 0x3 << 12 ]
 set AT91C_CAN_BRP         [expr 0x7F << 16 ]
 set AT91C_CAN_SMP         [expr 0x1 << 24 ]
-# -------- CAN_TIM : (CAN Offset: 0x18) CAN Timer Register -------- 
+# -------- CAN_TIM : (CAN Offset: 0x18) CAN Timer Register --------
 set AT91C_CAN_TIMER       [expr 0xFFFF <<  0 ]
-# -------- CAN_TIMESTP : (CAN Offset: 0x1c) CAN Timestamp Register -------- 
+# -------- CAN_TIMESTP : (CAN Offset: 0x1c) CAN Timestamp Register --------
 set AT91C_CAN_MTIMESTAMP  [expr 0xFFFF <<  0 ]
-# -------- CAN_ECR : (CAN Offset: 0x20) CAN Error Counter Register -------- 
+# -------- CAN_ECR : (CAN Offset: 0x20) CAN Error Counter Register --------
 set AT91C_CAN_REC         [expr 0xFF <<  0 ]
 set AT91C_CAN_TEC         [expr 0xFF << 16 ]
-# -------- CAN_TCR : (CAN Offset: 0x24) CAN Transfer Command Register -------- 
+# -------- CAN_TCR : (CAN Offset: 0x24) CAN Transfer Command Register --------
 set AT91C_CAN_MB0         [expr 0x1 <<  0 ]
 set AT91C_CAN_MB1         [expr 0x1 <<  1 ]
 set AT91C_CAN_MB2         [expr 0x1 <<  2 ]
@@ -1466,7 +1466,7 @@ set AT91C_CAN_MB13        [expr 0x1 << 13 ]
 set AT91C_CAN_MB14        [expr 0x1 << 14 ]
 set AT91C_CAN_MB15        [expr 0x1 << 15 ]
 set AT91C_CAN_TIMRST      [expr 0x1 << 31 ]
-# -------- CAN_ACR : (CAN Offset: 0x28) CAN Abort Command Register -------- 
+# -------- CAN_ACR : (CAN Offset: 0x28) CAN Abort Command Register --------
 set AT91C_CAN_MB0         [expr 0x1 <<  0 ]
 set AT91C_CAN_MB1         [expr 0x1 <<  1 ]
 set AT91C_CAN_MB2         [expr 0x1 <<  2 ]
@@ -1487,7 +1487,7 @@ set AT91C_CAN_MB15        [expr 0x1 << 15 ]
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Ethernet MAC 10/100
 # *****************************************************************************
-# -------- EMAC_NCR : (EMAC Offset: 0x0)  -------- 
+# -------- EMAC_NCR : (EMAC Offset: 0x0)  --------
 set AT91C_EMAC_LB         [expr 0x1 <<  0 ]
 set AT91C_EMAC_LLB        [expr 0x1 <<  1 ]
 set AT91C_EMAC_RE         [expr 0x1 <<  2 ]
@@ -1501,7 +1501,7 @@ set AT91C_EMAC_TSTART     [expr 0x1 <<  9 ]
 set AT91C_EMAC_THALT      [expr 0x1 << 10 ]
 set AT91C_EMAC_TPFR       [expr 0x1 << 11 ]
 set AT91C_EMAC_TZQ        [expr 0x1 << 12 ]
-# -------- EMAC_NCFGR : (EMAC Offset: 0x4) Network Configuration Register -------- 
+# -------- EMAC_NCFGR : (EMAC Offset: 0x4) Network Configuration Register --------
 set AT91C_EMAC_SPD        [expr 0x1 <<  0 ]
 set AT91C_EMAC_FD         [expr 0x1 <<  1 ]
 set AT91C_EMAC_JFRAME     [expr 0x1 <<  3 ]
@@ -1527,11 +1527,11 @@ set AT91C_EMAC_RLCE       [expr 0x1 << 16 ]
 set AT91C_EMAC_DRFCS      [expr 0x1 << 17 ]
 set AT91C_EMAC_EFRHD      [expr 0x1 << 18 ]
 set AT91C_EMAC_IRXFCS     [expr 0x1 << 19 ]
-# -------- EMAC_NSR : (EMAC Offset: 0x8) Network Status Register -------- 
+# -------- EMAC_NSR : (EMAC Offset: 0x8) Network Status Register --------
 set AT91C_EMAC_LINKR      [expr 0x1 <<  0 ]
 set AT91C_EMAC_MDIO       [expr 0x1 <<  1 ]
 set AT91C_EMAC_IDLE       [expr 0x1 <<  2 ]
-# -------- EMAC_TSR : (EMAC Offset: 0x14) Transmit Status Register -------- 
+# -------- EMAC_TSR : (EMAC Offset: 0x14) Transmit Status Register --------
 set AT91C_EMAC_UBR        [expr 0x1 <<  0 ]
 set AT91C_EMAC_COL        [expr 0x1 <<  1 ]
 set AT91C_EMAC_RLES       [expr 0x1 <<  2 ]
@@ -1539,11 +1539,11 @@ set AT91C_EMAC_TGO        [expr 0x1 <<  3 ]
 set AT91C_EMAC_BEX        [expr 0x1 <<  4 ]
 set AT91C_EMAC_COMP       [expr 0x1 <<  5 ]
 set AT91C_EMAC_UND        [expr 0x1 <<  6 ]
-# -------- EMAC_RSR : (EMAC Offset: 0x20) Receive Status Register -------- 
+# -------- EMAC_RSR : (EMAC Offset: 0x20) Receive Status Register --------
 set AT91C_EMAC_BNA        [expr 0x1 <<  0 ]
 set AT91C_EMAC_REC        [expr 0x1 <<  1 ]
 set AT91C_EMAC_OVR        [expr 0x1 <<  2 ]
-# -------- EMAC_ISR : (EMAC Offset: 0x24) Interrupt Status Register -------- 
+# -------- EMAC_ISR : (EMAC Offset: 0x24) Interrupt Status Register --------
 set AT91C_EMAC_MFD        [expr 0x1 <<  0 ]
 set AT91C_EMAC_RCOMP      [expr 0x1 <<  1 ]
 set AT91C_EMAC_RXUBR      [expr 0x1 <<  2 ]
@@ -1557,7 +1557,7 @@ set AT91C_EMAC_ROVR       [expr 0x1 << 10 ]
 set AT91C_EMAC_HRESP      [expr 0x1 << 11 ]
 set AT91C_EMAC_PFRE       [expr 0x1 << 12 ]
 set AT91C_EMAC_PTZ        [expr 0x1 << 13 ]
-# -------- EMAC_IER : (EMAC Offset: 0x28) Interrupt Enable Register -------- 
+# -------- EMAC_IER : (EMAC Offset: 0x28) Interrupt Enable Register --------
 set AT91C_EMAC_MFD        [expr 0x1 <<  0 ]
 set AT91C_EMAC_RCOMP      [expr 0x1 <<  1 ]
 set AT91C_EMAC_RXUBR      [expr 0x1 <<  2 ]
@@ -1571,7 +1571,7 @@ set AT91C_EMAC_ROVR       [expr 0x1 << 10 ]
 set AT91C_EMAC_HRESP      [expr 0x1 << 11 ]
 set AT91C_EMAC_PFRE       [expr 0x1 << 12 ]
 set AT91C_EMAC_PTZ        [expr 0x1 << 13 ]
-# -------- EMAC_IDR : (EMAC Offset: 0x2c) Interrupt Disable Register -------- 
+# -------- EMAC_IDR : (EMAC Offset: 0x2c) Interrupt Disable Register --------
 set AT91C_EMAC_MFD        [expr 0x1 <<  0 ]
 set AT91C_EMAC_RCOMP      [expr 0x1 <<  1 ]
 set AT91C_EMAC_RXUBR      [expr 0x1 <<  2 ]
@@ -1585,7 +1585,7 @@ set AT91C_EMAC_ROVR       [expr 0x1 << 10 ]
 set AT91C_EMAC_HRESP      [expr 0x1 << 11 ]
 set AT91C_EMAC_PFRE       [expr 0x1 << 12 ]
 set AT91C_EMAC_PTZ        [expr 0x1 << 13 ]
-# -------- EMAC_IMR : (EMAC Offset: 0x30) Interrupt Mask Register -------- 
+# -------- EMAC_IMR : (EMAC Offset: 0x30) Interrupt Mask Register --------
 set AT91C_EMAC_MFD        [expr 0x1 <<  0 ]
 set AT91C_EMAC_RCOMP      [expr 0x1 <<  1 ]
 set AT91C_EMAC_RXUBR      [expr 0x1 <<  2 ]
@@ -1599,33 +1599,33 @@ set AT91C_EMAC_ROVR       [expr 0x1 << 10 ]
 set AT91C_EMAC_HRESP      [expr 0x1 << 11 ]
 set AT91C_EMAC_PFRE       [expr 0x1 << 12 ]
 set AT91C_EMAC_PTZ        [expr 0x1 << 13 ]
-# -------- EMAC_MAN : (EMAC Offset: 0x34) PHY Maintenance Register -------- 
+# -------- EMAC_MAN : (EMAC Offset: 0x34) PHY Maintenance Register --------
 set AT91C_EMAC_DATA       [expr 0xFFFF <<  0 ]
 set AT91C_EMAC_CODE       [expr 0x3 << 16 ]
 set AT91C_EMAC_REGA       [expr 0x1F << 18 ]
 set AT91C_EMAC_PHYA       [expr 0x1F << 23 ]
 set AT91C_EMAC_RW         [expr 0x3 << 28 ]
 set AT91C_EMAC_SOF        [expr 0x3 << 30 ]
-# -------- EMAC_USRIO : (EMAC Offset: 0xc0) USER Input Output Register -------- 
+# -------- EMAC_USRIO : (EMAC Offset: 0xc0) USER Input Output Register --------
 set AT91C_EMAC_RMII       [expr 0x1 <<  0 ]
 set AT91C_EMAC_CLKEN      [expr 0x1 <<  1 ]
-# -------- EMAC_WOL : (EMAC Offset: 0xc4) Wake On LAN Register -------- 
+# -------- EMAC_WOL : (EMAC Offset: 0xc4) Wake On LAN Register --------
 set AT91C_EMAC_IP         [expr 0xFFFF <<  0 ]
 set AT91C_EMAC_MAG        [expr 0x1 << 16 ]
 set AT91C_EMAC_ARP        [expr 0x1 << 17 ]
 set AT91C_EMAC_SA1        [expr 0x1 << 18 ]
 set AT91C_EMAC_MTI        [expr 0x1 << 19 ]
-# -------- EMAC_REV : (EMAC Offset: 0xfc) Revision Register -------- 
+# -------- EMAC_REV : (EMAC Offset: 0xfc) Revision Register --------
 set AT91C_EMAC_REVREF     [expr 0xFFFF <<  0 ]
 set AT91C_EMAC_PARTREF    [expr 0xFFFF << 16 ]
 
 # *****************************************************************************
 #              SOFTWARE API DEFINITION  FOR Analog to Digital Convertor
 # *****************************************************************************
-# -------- ADC_CR : (ADC Offset: 0x0) ADC Control Register -------- 
+# -------- ADC_CR : (ADC Offset: 0x0) ADC Control Register --------
 set AT91C_ADC_SWRST       [expr 0x1 <<  0 ]
 set AT91C_ADC_START       [expr 0x1 <<  1 ]
-# -------- ADC_MR : (ADC Offset: 0x4) ADC Mode Register -------- 
+# -------- ADC_MR : (ADC Offset: 0x4) ADC Mode Register --------
 set AT91C_ADC_TRGEN       [expr 0x1 <<  0 ]
 set 	AT91C_ADC_TRGEN_DIS                  0x0
 set 	AT91C_ADC_TRGEN_EN                   0x1
@@ -1646,7 +1646,7 @@ set 	AT91C_ADC_SLEEP_MODE                 [expr 0x1 <<  5 ]
 set AT91C_ADC_PRESCAL     [expr 0x3F <<  8 ]
 set AT91C_ADC_STARTUP     [expr 0x1F << 16 ]
 set AT91C_ADC_SHTIM       [expr 0xF << 24 ]
-# -------- 	ADC_CHER : (ADC Offset: 0x10) ADC Channel Enable Register -------- 
+# -------- 	ADC_CHER : (ADC Offset: 0x10) ADC Channel Enable Register --------
 set AT91C_ADC_CH0         [expr 0x1 <<  0 ]
 set AT91C_ADC_CH1         [expr 0x1 <<  1 ]
 set AT91C_ADC_CH2         [expr 0x1 <<  2 ]
@@ -1655,7 +1655,7 @@ set AT91C_ADC_CH4         [expr 0x1 <<  4 ]
 set AT91C_ADC_CH5         [expr 0x1 <<  5 ]
 set AT91C_ADC_CH6         [expr 0x1 <<  6 ]
 set AT91C_ADC_CH7         [expr 0x1 <<  7 ]
-# -------- 	ADC_CHDR : (ADC Offset: 0x14) ADC Channel Disable Register -------- 
+# -------- 	ADC_CHDR : (ADC Offset: 0x14) ADC Channel Disable Register --------
 set AT91C_ADC_CH0         [expr 0x1 <<  0 ]
 set AT91C_ADC_CH1         [expr 0x1 <<  1 ]
 set AT91C_ADC_CH2         [expr 0x1 <<  2 ]
@@ -1664,7 +1664,7 @@ set AT91C_ADC_CH4         [expr 0x1 <<  4 ]
 set AT91C_ADC_CH5         [expr 0x1 <<  5 ]
 set AT91C_ADC_CH6         [expr 0x1 <<  6 ]
 set AT91C_ADC_CH7         [expr 0x1 <<  7 ]
-# -------- 	ADC_CHSR : (ADC Offset: 0x18) ADC Channel Status Register -------- 
+# -------- 	ADC_CHSR : (ADC Offset: 0x18) ADC Channel Status Register --------
 set AT91C_ADC_CH0         [expr 0x1 <<  0 ]
 set AT91C_ADC_CH1         [expr 0x1 <<  1 ]
 set AT91C_ADC_CH2         [expr 0x1 <<  2 ]
@@ -1673,7 +1673,7 @@ set AT91C_ADC_CH4         [expr 0x1 <<  4 ]
 set AT91C_ADC_CH5         [expr 0x1 <<  5 ]
 set AT91C_ADC_CH6         [expr 0x1 <<  6 ]
 set AT91C_ADC_CH7         [expr 0x1 <<  7 ]
-# -------- ADC_SR : (ADC Offset: 0x1c) ADC Status Register -------- 
+# -------- ADC_SR : (ADC Offset: 0x1c) ADC Status Register --------
 set AT91C_ADC_EOC0        [expr 0x1 <<  0 ]
 set AT91C_ADC_EOC1        [expr 0x1 <<  1 ]
 set AT91C_ADC_EOC2        [expr 0x1 <<  2 ]
@@ -1694,9 +1694,9 @@ set AT91C_ADC_DRDY        [expr 0x1 << 16 ]
 set AT91C_ADC_GOVRE       [expr 0x1 << 17 ]
 set AT91C_ADC_ENDRX       [expr 0x1 << 18 ]
 set AT91C_ADC_RXBUFF      [expr 0x1 << 19 ]
-# -------- ADC_LCDR : (ADC Offset: 0x20) ADC Last Converted Data Register -------- 
+# -------- ADC_LCDR : (ADC Offset: 0x20) ADC Last Converted Data Register --------
 set AT91C_ADC_LDATA       [expr 0x3FF <<  0 ]
-# -------- ADC_IER : (ADC Offset: 0x24) ADC Interrupt Enable Register -------- 
+# -------- ADC_IER : (ADC Offset: 0x24) ADC Interrupt Enable Register --------
 set AT91C_ADC_EOC0        [expr 0x1 <<  0 ]
 set AT91C_ADC_EOC1        [expr 0x1 <<  1 ]
 set AT91C_ADC_EOC2        [expr 0x1 <<  2 ]
@@ -1717,7 +1717,7 @@ set AT91C_ADC_DRDY        [expr 0x1 << 16 ]
 set AT91C_ADC_GOVRE       [expr 0x1 << 17 ]
 set AT91C_ADC_ENDRX       [expr 0x1 << 18 ]
 set AT91C_ADC_RXBUFF      [expr 0x1 << 19 ]
-# -------- ADC_IDR : (ADC Offset: 0x28) ADC Interrupt Disable Register -------- 
+# -------- ADC_IDR : (ADC Offset: 0x28) ADC Interrupt Disable Register --------
 set AT91C_ADC_EOC0        [expr 0x1 <<  0 ]
 set AT91C_ADC_EOC1        [expr 0x1 <<  1 ]
 set AT91C_ADC_EOC2        [expr 0x1 <<  2 ]
@@ -1738,7 +1738,7 @@ set AT91C_ADC_DRDY        [expr 0x1 << 16 ]
 set AT91C_ADC_GOVRE       [expr 0x1 << 17 ]
 set AT91C_ADC_ENDRX       [expr 0x1 << 18 ]
 set AT91C_ADC_RXBUFF      [expr 0x1 << 19 ]
-# -------- ADC_IMR : (ADC Offset: 0x2c) ADC Interrupt Mask Register -------- 
+# -------- ADC_IMR : (ADC Offset: 0x2c) ADC Interrupt Mask Register --------
 set AT91C_ADC_EOC0        [expr 0x1 <<  0 ]
 set AT91C_ADC_EOC1        [expr 0x1 <<  1 ]
 set AT91C_ADC_EOC2        [expr 0x1 <<  2 ]
@@ -1759,28 +1759,28 @@ set AT91C_ADC_DRDY        [expr 0x1 << 16 ]
 set AT91C_ADC_GOVRE       [expr 0x1 << 17 ]
 set AT91C_ADC_ENDRX       [expr 0x1 << 18 ]
 set AT91C_ADC_RXBUFF      [expr 0x1 << 19 ]
-# -------- ADC_CDR0 : (ADC Offset: 0x30) ADC Channel Data Register 0 -------- 
+# -------- ADC_CDR0 : (ADC Offset: 0x30) ADC Channel Data Register 0 --------
 set AT91C_ADC_DATA        [expr 0x3FF <<  0 ]
-# -------- ADC_CDR1 : (ADC Offset: 0x34) ADC Channel Data Register 1 -------- 
+# -------- ADC_CDR1 : (ADC Offset: 0x34) ADC Channel Data Register 1 --------
 set AT91C_ADC_DATA        [expr 0x3FF <<  0 ]
-# -------- ADC_CDR2 : (ADC Offset: 0x38) ADC Channel Data Register 2 -------- 
+# -------- ADC_CDR2 : (ADC Offset: 0x38) ADC Channel Data Register 2 --------
 set AT91C_ADC_DATA        [expr 0x3FF <<  0 ]
-# -------- ADC_CDR3 : (ADC Offset: 0x3c) ADC Channel Data Register 3 -------- 
+# -------- ADC_CDR3 : (ADC Offset: 0x3c) ADC Channel Data Register 3 --------
 set AT91C_ADC_DATA        [expr 0x3FF <<  0 ]
-# -------- ADC_CDR4 : (ADC Offset: 0x40) ADC Channel Data Register 4 -------- 
+# -------- ADC_CDR4 : (ADC Offset: 0x40) ADC Channel Data Register 4 --------
 set AT91C_ADC_DATA        [expr 0x3FF <<  0 ]
-# -------- ADC_CDR5 : (ADC Offset: 0x44) ADC Channel Data Register 5 -------- 
+# -------- ADC_CDR5 : (ADC Offset: 0x44) ADC Channel Data Register 5 --------
 set AT91C_ADC_DATA        [expr 0x3FF <<  0 ]
-# -------- ADC_CDR6 : (ADC Offset: 0x48) ADC Channel Data Register 6 -------- 
+# -------- ADC_CDR6 : (ADC Offset: 0x48) ADC Channel Data Register 6 --------
 set AT91C_ADC_DATA        [expr 0x3FF <<  0 ]
-# -------- ADC_CDR7 : (ADC Offset: 0x4c) ADC Channel Data Register 7 -------- 
+# -------- ADC_CDR7 : (ADC Offset: 0x4c) ADC Channel Data Register 7 --------
 set AT91C_ADC_DATA        [expr 0x3FF <<  0 ]
 
 # *****************************************************************************
 #               REGISTER ADDRESS DEFINITION FOR AT91SAM7X256
 # *****************************************************************************
-# ========== Register definition for SYS peripheral ========== 
-# ========== Register definition for AIC peripheral ========== 
+# ========== Register definition for SYS peripheral ==========
+# ========== Register definition for AIC peripheral ==========
 set AT91C_AIC_IVR   0xFFFFF100
 set AT91C_AIC_SMR   0xFFFFF000
 set AT91C_AIC_FVR   0xFFFFF104
@@ -1799,7 +1799,7 @@ set AT91C_AIC_FFDR  0xFFFFF144
 set AT91C_AIC_CISR  0xFFFFF114
 set AT91C_AIC_IDCR  0xFFFFF124
 set AT91C_AIC_SPU   0xFFFFF134
-# ========== Register definition for PDC_DBGU peripheral ========== 
+# ========== Register definition for PDC_DBGU peripheral ==========
 set AT91C_DBGU_TCR  0xFFFFF30C
 set AT91C_DBGU_RNPR 0xFFFFF310
 set AT91C_DBGU_TNPR 0xFFFFF318
@@ -1810,7 +1810,7 @@ set AT91C_DBGU_RNCR 0xFFFFF314
 set AT91C_DBGU_PTCR 0xFFFFF320
 set AT91C_DBGU_PTSR 0xFFFFF324
 set AT91C_DBGU_TNCR 0xFFFFF31C
-# ========== Register definition for DBGU peripheral ========== 
+# ========== Register definition for DBGU peripheral ==========
 set AT91C_DBGU_EXID 0xFFFFF244
 set AT91C_DBGU_BRGR 0xFFFFF220
 set AT91C_DBGU_IDR  0xFFFFF20C
@@ -1823,7 +1823,7 @@ set AT91C_DBGU_FNTR 0xFFFFF248
 set AT91C_DBGU_THR  0xFFFFF21C
 set AT91C_DBGU_RHR  0xFFFFF218
 set AT91C_DBGU_IER  0xFFFFF208
-# ========== Register definition for PIOA peripheral ========== 
+# ========== Register definition for PIOA peripheral ==========
 set AT91C_PIOA_ODR  0xFFFFF414
 set AT91C_PIOA_SODR 0xFFFFF430
 set AT91C_PIOA_ISR  0xFFFFF44C
@@ -1853,7 +1853,7 @@ set AT91C_PIOA_PDR  0xFFFFF404
 set AT91C_PIOA_IFSR 0xFFFFF428
 set AT91C_PIOA_OER  0xFFFFF410
 set AT91C_PIOA_PSR  0xFFFFF408
-# ========== Register definition for PIOB peripheral ========== 
+# ========== Register definition for PIOB peripheral ==========
 set AT91C_PIOB_OWDR 0xFFFFF6A4
 set AT91C_PIOB_MDER 0xFFFFF650
 set AT91C_PIOB_PPUSR 0xFFFFF668
@@ -1883,11 +1883,11 @@ set AT91C_PIOB_BSR  0xFFFFF674
 set AT91C_PIOB_MDDR 0xFFFFF654
 set AT91C_PIOB_OER  0xFFFFF610
 set AT91C_PIOB_PER  0xFFFFF600
-# ========== Register definition for CKGR peripheral ========== 
+# ========== Register definition for CKGR peripheral ==========
 set AT91C_CKGR_MOR  0xFFFFFC20
 set AT91C_CKGR_PLLR 0xFFFFFC2C
 set AT91C_CKGR_MCFR 0xFFFFFC24
-# ========== Register definition for PMC peripheral ========== 
+# ========== Register definition for PMC peripheral ==========
 set AT91C_PMC_IDR   0xFFFFFC64
 set AT91C_PMC_MOR   0xFFFFFC20
 set AT91C_PMC_PLLR  0xFFFFFC2C
@@ -1903,34 +1903,34 @@ set AT91C_PMC_SCER  0xFFFFFC00
 set AT91C_PMC_IMR   0xFFFFFC6C
 set AT91C_PMC_IER   0xFFFFFC60
 set AT91C_PMC_SR    0xFFFFFC68
-# ========== Register definition for RSTC peripheral ========== 
+# ========== Register definition for RSTC peripheral ==========
 set AT91C_RSTC_RCR  0xFFFFFD00
 set AT91C_RSTC_RMR  0xFFFFFD08
 set AT91C_RSTC_RSR  0xFFFFFD04
-# ========== Register definition for RTTC peripheral ========== 
+# ========== Register definition for RTTC peripheral ==========
 set AT91C_RTTC_RTSR 0xFFFFFD2C
 set AT91C_RTTC_RTMR 0xFFFFFD20
 set AT91C_RTTC_RTVR 0xFFFFFD28
 set AT91C_RTTC_RTAR 0xFFFFFD24
-# ========== Register definition for PITC peripheral ========== 
+# ========== Register definition for PITC peripheral ==========
 set AT91C_PITC_PIVR 0xFFFFFD38
 set AT91C_PITC_PISR 0xFFFFFD34
 set AT91C_PITC_PIIR 0xFFFFFD3C
 set AT91C_PITC_PIMR 0xFFFFFD30
-# ========== Register definition for WDTC peripheral ========== 
+# ========== Register definition for WDTC peripheral ==========
 set AT91C_WDTC_WDCR 0xFFFFFD40
 set AT91C_WDTC_WDSR 0xFFFFFD48
 set AT91C_WDTC_WDMR 0xFFFFFD44
-# ========== Register definition for VREG peripheral ========== 
+# ========== Register definition for VREG peripheral ==========
 set AT91C_VREG_MR   0xFFFFFD60
-# ========== Register definition for MC peripheral ========== 
+# ========== Register definition for MC peripheral ==========
 set AT91C_MC_ASR    0xFFFFFF04
 set AT91C_MC_RCR    0xFFFFFF00
 set AT91C_MC_FCR    0xFFFFFF64
 set AT91C_MC_AASR   0xFFFFFF08
 set AT91C_MC_FSR    0xFFFFFF68
 set AT91C_MC_FMR    0xFFFFFF60
-# ========== Register definition for PDC_SPI1 peripheral ========== 
+# ========== Register definition for PDC_SPI1 peripheral ==========
 set AT91C_SPI1_PTCR 0xFFFE4120
 set AT91C_SPI1_RPR  0xFFFE4100
 set AT91C_SPI1_TNCR 0xFFFE411C
@@ -1941,7 +1941,7 @@ set AT91C_SPI1_RCR  0xFFFE4104
 set AT91C_SPI1_RNPR 0xFFFE4110
 set AT91C_SPI1_RNCR 0xFFFE4114
 set AT91C_SPI1_PTSR 0xFFFE4124
-# ========== Register definition for SPI1 peripheral ========== 
+# ========== Register definition for SPI1 peripheral ==========
 set AT91C_SPI1_IMR  0xFFFE401C
 set AT91C_SPI1_IER  0xFFFE4014
 set AT91C_SPI1_MR   0xFFFE4004
@@ -1951,7 +1951,7 @@ set AT91C_SPI1_SR   0xFFFE4010
 set AT91C_SPI1_TDR  0xFFFE400C
 set AT91C_SPI1_CR   0xFFFE4000
 set AT91C_SPI1_CSR  0xFFFE4030
-# ========== Register definition for PDC_SPI0 peripheral ========== 
+# ========== Register definition for PDC_SPI0 peripheral ==========
 set AT91C_SPI0_PTCR 0xFFFE0120
 set AT91C_SPI0_TPR  0xFFFE0108
 set AT91C_SPI0_TCR  0xFFFE010C
@@ -1962,7 +1962,7 @@ set AT91C_SPI0_RPR  0xFFFE0100
 set AT91C_SPI0_TNCR 0xFFFE011C
 set AT91C_SPI0_RNCR 0xFFFE0114
 set AT91C_SPI0_TNPR 0xFFFE0118
-# ========== Register definition for SPI0 peripheral ========== 
+# ========== Register definition for SPI0 peripheral ==========
 set AT91C_SPI0_IER  0xFFFE0014
 set AT91C_SPI0_SR   0xFFFE0010
 set AT91C_SPI0_IDR  0xFFFE0018
@@ -1972,7 +1972,7 @@ set AT91C_SPI0_IMR  0xFFFE001C
 set AT91C_SPI0_TDR  0xFFFE000C
 set AT91C_SPI0_RDR  0xFFFE0008
 set AT91C_SPI0_CSR  0xFFFE0030
-# ========== Register definition for PDC_US1 peripheral ========== 
+# ========== Register definition for PDC_US1 peripheral ==========
 set AT91C_US1_RNCR  0xFFFC4114
 set AT91C_US1_PTCR  0xFFFC4120
 set AT91C_US1_TCR   0xFFFC410C
@@ -1983,7 +1983,7 @@ set AT91C_US1_RNPR  0xFFFC4110
 set AT91C_US1_RPR   0xFFFC4100
 set AT91C_US1_TNCR  0xFFFC411C
 set AT91C_US1_TPR   0xFFFC4108
-# ========== Register definition for US1 peripheral ========== 
+# ========== Register definition for US1 peripheral ==========
 set AT91C_US1_IF    0xFFFC404C
 set AT91C_US1_NER   0xFFFC4044
 set AT91C_US1_RTOR  0xFFFC4024
@@ -1998,7 +1998,7 @@ set AT91C_US1_IMR   0xFFFC4010
 set AT91C_US1_FIDI  0xFFFC4040
 set AT91C_US1_CR    0xFFFC4000
 set AT91C_US1_MR    0xFFFC4004
-# ========== Register definition for PDC_US0 peripheral ========== 
+# ========== Register definition for PDC_US0 peripheral ==========
 set AT91C_US0_TNPR  0xFFFC0118
 set AT91C_US0_RNPR  0xFFFC0110
 set AT91C_US0_TCR   0xFFFC010C
@@ -2009,7 +2009,7 @@ set AT91C_US0_TPR   0xFFFC0108
 set AT91C_US0_RCR   0xFFFC0104
 set AT91C_US0_RPR   0xFFFC0100
 set AT91C_US0_RNCR  0xFFFC0114
-# ========== Register definition for US0 peripheral ========== 
+# ========== Register definition for US0 peripheral ==========
 set AT91C_US0_BRGR  0xFFFC0020
 set AT91C_US0_NER   0xFFFC0044
 set AT91C_US0_CR    0xFFFC0000
@@ -2024,7 +2024,7 @@ set AT91C_US0_IDR   0xFFFC000C
 set AT91C_US0_THR   0xFFFC001C
 set AT91C_US0_IF    0xFFFC004C
 set AT91C_US0_IER   0xFFFC0008
-# ========== Register definition for PDC_SSC peripheral ========== 
+# ========== Register definition for PDC_SSC peripheral ==========
 set AT91C_SSC_TNCR  0xFFFD411C
 set AT91C_SSC_RPR   0xFFFD4100
 set AT91C_SSC_RNCR  0xFFFD4114
@@ -2035,7 +2035,7 @@ set AT91C_SSC_RCR   0xFFFD4104
 set AT91C_SSC_RNPR  0xFFFD4110
 set AT91C_SSC_TNPR  0xFFFD4118
 set AT91C_SSC_PTSR  0xFFFD4124
-# ========== Register definition for SSC peripheral ========== 
+# ========== Register definition for SSC peripheral ==========
 set AT91C_SSC_RHR   0xFFFD4020
 set AT91C_SSC_RSHR  0xFFFD4030
 set AT91C_SSC_TFMR  0xFFFD401C
@@ -2050,7 +2050,7 @@ set AT91C_SSC_TCMR  0xFFFD4018
 set AT91C_SSC_CR    0xFFFD4000
 set AT91C_SSC_IMR   0xFFFD404C
 set AT91C_SSC_RFMR  0xFFFD4014
-# ========== Register definition for TWI peripheral ========== 
+# ========== Register definition for TWI peripheral ==========
 set AT91C_TWI_IER   0xFFFB8024
 set AT91C_TWI_CR    0xFFFB8000
 set AT91C_TWI_SR    0xFFFB8020
@@ -2061,35 +2061,35 @@ set AT91C_TWI_IADR  0xFFFB800C
 set AT91C_TWI_MMR   0xFFFB8004
 set AT91C_TWI_CWGR  0xFFFB8010
 set AT91C_TWI_RHR   0xFFFB8030
-# ========== Register definition for PWMC_CH3 peripheral ========== 
+# ========== Register definition for PWMC_CH3 peripheral ==========
 set AT91C_PWMC_CH3_CUPDR 0xFFFCC270
 set AT91C_PWMC_CH3_Reserved 0xFFFCC274
 set AT91C_PWMC_CH3_CPRDR 0xFFFCC268
 set AT91C_PWMC_CH3_CDTYR 0xFFFCC264
 set AT91C_PWMC_CH3_CCNTR 0xFFFCC26C
 set AT91C_PWMC_CH3_CMR 0xFFFCC260
-# ========== Register definition for PWMC_CH2 peripheral ========== 
+# ========== Register definition for PWMC_CH2 peripheral ==========
 set AT91C_PWMC_CH2_Reserved 0xFFFCC254
 set AT91C_PWMC_CH2_CMR 0xFFFCC240
 set AT91C_PWMC_CH2_CCNTR 0xFFFCC24C
 set AT91C_PWMC_CH2_CPRDR 0xFFFCC248
 set AT91C_PWMC_CH2_CUPDR 0xFFFCC250
 set AT91C_PWMC_CH2_CDTYR 0xFFFCC244
-# ========== Register definition for PWMC_CH1 peripheral ========== 
+# ========== Register definition for PWMC_CH1 peripheral ==========
 set AT91C_PWMC_CH1_Reserved 0xFFFCC234
 set AT91C_PWMC_CH1_CUPDR 0xFFFCC230
 set AT91C_PWMC_CH1_CPRDR 0xFFFCC228
 set AT91C_PWMC_CH1_CCNTR 0xFFFCC22C
 set AT91C_PWMC_CH1_CDTYR 0xFFFCC224
 set AT91C_PWMC_CH1_CMR 0xFFFCC220
-# ========== Register definition for PWMC_CH0 peripheral ========== 
+# ========== Register definition for PWMC_CH0 peripheral ==========
 set AT91C_PWMC_CH0_Reserved 0xFFFCC214
 set AT91C_PWMC_CH0_CPRDR 0xFFFCC208
 set AT91C_PWMC_CH0_CDTYR 0xFFFCC204
 set AT91C_PWMC_CH0_CMR 0xFFFCC200
 set AT91C_PWMC_CH0_CUPDR 0xFFFCC210
 set AT91C_PWMC_CH0_CCNTR 0xFFFCC20C
-# ========== Register definition for PWMC peripheral ========== 
+# ========== Register definition for PWMC peripheral ==========
 set AT91C_PWMC_IDR  0xFFFCC014
 set AT91C_PWMC_DIS  0xFFFCC008
 set AT91C_PWMC_IER  0xFFFCC010
@@ -2099,7 +2099,7 @@ set AT91C_PWMC_SR   0xFFFCC00C
 set AT91C_PWMC_IMR  0xFFFCC018
 set AT91C_PWMC_MR   0xFFFCC000
 set AT91C_PWMC_ENA  0xFFFCC004
-# ========== Register definition for UDP peripheral ========== 
+# ========== Register definition for UDP peripheral ==========
 set AT91C_UDP_IMR   0xFFFB0018
 set AT91C_UDP_FADDR 0xFFFB0008
 set AT91C_UDP_NUM   0xFFFB0000
@@ -2112,7 +2112,7 @@ set AT91C_UDP_RSTEP 0xFFFB0028
 set AT91C_UDP_TXVC  0xFFFB0074
 set AT91C_UDP_GLBSTATE 0xFFFB0004
 set AT91C_UDP_IER   0xFFFB0010
-# ========== Register definition for TC0 peripheral ========== 
+# ========== Register definition for TC0 peripheral ==========
 set AT91C_TC0_SR    0xFFFA0020
 set AT91C_TC0_RC    0xFFFA001C
 set AT91C_TC0_RB    0xFFFA0018
@@ -2123,7 +2123,7 @@ set AT91C_TC0_RA    0xFFFA0014
 set AT91C_TC0_IDR   0xFFFA0028
 set AT91C_TC0_CV    0xFFFA0010
 set AT91C_TC0_IMR   0xFFFA002C
-# ========== Register definition for TC1 peripheral ========== 
+# ========== Register definition for TC1 peripheral ==========
 set AT91C_TC1_RB    0xFFFA0058
 set AT91C_TC1_CCR   0xFFFA0040
 set AT91C_TC1_IER   0xFFFA0064
@@ -2134,7 +2134,7 @@ set AT91C_TC1_RA    0xFFFA0054
 set AT91C_TC1_RC    0xFFFA005C
 set AT91C_TC1_IMR   0xFFFA006C
 set AT91C_TC1_CV    0xFFFA0050
-# ========== Register definition for TC2 peripheral ========== 
+# ========== Register definition for TC2 peripheral ==========
 set AT91C_TC2_CMR   0xFFFA0084
 set AT91C_TC2_CCR   0xFFFA0080
 set AT91C_TC2_CV    0xFFFA0090
@@ -2145,10 +2145,10 @@ set AT91C_TC2_IMR   0xFFFA00AC
 set AT91C_TC2_RC    0xFFFA009C
 set AT91C_TC2_IER   0xFFFA00A4
 set AT91C_TC2_SR    0xFFFA00A0
-# ========== Register definition for TCB peripheral ========== 
+# ========== Register definition for TCB peripheral ==========
 set AT91C_TCB_BMR   0xFFFA00C4
 set AT91C_TCB_BCR   0xFFFA00C0
-# ========== Register definition for CAN_MB0 peripheral ========== 
+# ========== Register definition for CAN_MB0 peripheral ==========
 set AT91C_CAN_MB0_MDL 0xFFFD0214
 set AT91C_CAN_MB0_MAM 0xFFFD0204
 set AT91C_CAN_MB0_MCR 0xFFFD021C
@@ -2157,7 +2157,7 @@ set AT91C_CAN_MB0_MSR 0xFFFD0210
 set AT91C_CAN_MB0_MFID 0xFFFD020C
 set AT91C_CAN_MB0_MDH 0xFFFD0218
 set AT91C_CAN_MB0_MMR 0xFFFD0200
-# ========== Register definition for CAN_MB1 peripheral ========== 
+# ========== Register definition for CAN_MB1 peripheral ==========
 set AT91C_CAN_MB1_MDL 0xFFFD0234
 set AT91C_CAN_MB1_MID 0xFFFD0228
 set AT91C_CAN_MB1_MMR 0xFFFD0220
@@ -2166,7 +2166,7 @@ set AT91C_CAN_MB1_MAM 0xFFFD0224
 set AT91C_CAN_MB1_MDH 0xFFFD0238
 set AT91C_CAN_MB1_MCR 0xFFFD023C
 set AT91C_CAN_MB1_MFID 0xFFFD022C
-# ========== Register definition for CAN_MB2 peripheral ========== 
+# ========== Register definition for CAN_MB2 peripheral ==========
 set AT91C_CAN_MB2_MCR 0xFFFD025C
 set AT91C_CAN_MB2_MDH 0xFFFD0258
 set AT91C_CAN_MB2_MID 0xFFFD0248
@@ -2175,7 +2175,7 @@ set AT91C_CAN_MB2_MMR 0xFFFD0240
 set AT91C_CAN_MB2_MAM 0xFFFD0244
 set AT91C_CAN_MB2_MFID 0xFFFD024C
 set AT91C_CAN_MB2_MSR 0xFFFD0250
-# ========== Register definition for CAN_MB3 peripheral ========== 
+# ========== Register definition for CAN_MB3 peripheral ==========
 set AT91C_CAN_MB3_MFID 0xFFFD026C
 set AT91C_CAN_MB3_MAM 0xFFFD0264
 set AT91C_CAN_MB3_MID 0xFFFD0268
@@ -2184,7 +2184,7 @@ set AT91C_CAN_MB3_MMR 0xFFFD0260
 set AT91C_CAN_MB3_MSR 0xFFFD0270
 set AT91C_CAN_MB3_MDL 0xFFFD0274
 set AT91C_CAN_MB3_MDH 0xFFFD0278
-# ========== Register definition for CAN_MB4 peripheral ========== 
+# ========== Register definition for CAN_MB4 peripheral ==========
 set AT91C_CAN_MB4_MID 0xFFFD0288
 set AT91C_CAN_MB4_MMR 0xFFFD0280
 set AT91C_CAN_MB4_MDH 0xFFFD0298
@@ -2193,7 +2193,7 @@ set AT91C_CAN_MB4_MSR 0xFFFD0290
 set AT91C_CAN_MB4_MCR 0xFFFD029C
 set AT91C_CAN_MB4_MDL 0xFFFD0294
 set AT91C_CAN_MB4_MAM 0xFFFD0284
-# ========== Register definition for CAN_MB5 peripheral ========== 
+# ========== Register definition for CAN_MB5 peripheral ==========
 set AT91C_CAN_MB5_MSR 0xFFFD02B0
 set AT91C_CAN_MB5_MCR 0xFFFD02BC
 set AT91C_CAN_MB5_MFID 0xFFFD02AC
@@ -2202,7 +2202,7 @@ set AT91C_CAN_MB5_MID 0xFFFD02A8
 set AT91C_CAN_MB5_MMR 0xFFFD02A0
 set AT91C_CAN_MB5_MDL 0xFFFD02B4
 set AT91C_CAN_MB5_MAM 0xFFFD02A4
-# ========== Register definition for CAN_MB6 peripheral ========== 
+# ========== Register definition for CAN_MB6 peripheral ==========
 set AT91C_CAN_MB6_MFID 0xFFFD02CC
 set AT91C_CAN_MB6_MID 0xFFFD02C8
 set AT91C_CAN_MB6_MAM 0xFFFD02C4
@@ -2211,7 +2211,7 @@ set AT91C_CAN_MB6_MDL 0xFFFD02D4
 set AT91C_CAN_MB6_MCR 0xFFFD02DC
 set AT91C_CAN_MB6_MDH 0xFFFD02D8
 set AT91C_CAN_MB6_MMR 0xFFFD02C0
-# ========== Register definition for CAN_MB7 peripheral ========== 
+# ========== Register definition for CAN_MB7 peripheral ==========
 set AT91C_CAN_MB7_MCR 0xFFFD02FC
 set AT91C_CAN_MB7_MDH 0xFFFD02F8
 set AT91C_CAN_MB7_MFID 0xFFFD02EC
@@ -2220,7 +2220,7 @@ set AT91C_CAN_MB7_MID 0xFFFD02E8
 set AT91C_CAN_MB7_MMR 0xFFFD02E0
 set AT91C_CAN_MB7_MAM 0xFFFD02E4
 set AT91C_CAN_MB7_MSR 0xFFFD02F0
-# ========== Register definition for CAN peripheral ========== 
+# ========== Register definition for CAN peripheral ==========
 set AT91C_CAN_TCR   0xFFFD0024
 set AT91C_CAN_IMR   0xFFFD000C
 set AT91C_CAN_IER   0xFFFD0004
@@ -2233,7 +2233,7 @@ set AT91C_CAN_TIM   0xFFFD0018
 set AT91C_CAN_SR    0xFFFD0010
 set AT91C_CAN_BR    0xFFFD0014
 set AT91C_CAN_VR    0xFFFD00FC
-# ========== Register definition for EMAC peripheral ========== 
+# ========== Register definition for EMAC peripheral ==========
 set AT91C_EMAC_ISR  0xFFFDC024
 set AT91C_EMAC_SA4H 0xFFFDC0B4
 set AT91C_EMAC_SA1L 0xFFFDC098
@@ -2283,7 +2283,7 @@ set AT91C_EMAC_CSE  0xFFFDC068
 set AT91C_EMAC_SA3H 0xFFFDC0AC
 set AT91C_EMAC_RRE  0xFFFDC06C
 set AT91C_EMAC_STE  0xFFFDC084
-# ========== Register definition for PDC_ADC peripheral ========== 
+# ========== Register definition for PDC_ADC peripheral ==========
 set AT91C_ADC_PTSR  0xFFFD8124
 set AT91C_ADC_PTCR  0xFFFD8120
 set AT91C_ADC_TNPR  0xFFFD8118
@@ -2294,7 +2294,7 @@ set AT91C_ADC_RPR   0xFFFD8100
 set AT91C_ADC_TCR   0xFFFD810C
 set AT91C_ADC_TPR   0xFFFD8108
 set AT91C_ADC_RCR   0xFFFD8104
-# ========== Register definition for ADC peripheral ========== 
+# ========== Register definition for ADC peripheral ==========
 set AT91C_ADC_CDR2  0xFFFD8038
 set AT91C_ADC_CDR3  0xFFFD803C
 set AT91C_ADC_CDR0  0xFFFD8030
@@ -2609,7 +2609,7 @@ array set AT91SAM7X256_att {
 	PDC 	{ LP 	PDC_DBGU_att 	PDC_SPI1_att 	PDC_SPI0_att 	PDC_US1_att 	PDC_US0_att 	PDC_SSC_att 	PDC_ADC_att }
 
 }
-# ========== Peripheral attributes for DBGU peripheral ========== 
+# ========== Peripheral attributes for DBGU peripheral ==========
 array set DBGU_att {
 	EXID 	{ R AT91C_DBGU_EXID 	RO }
 	BRGR 	{ R AT91C_DBGU_BRGR 	RW }
@@ -2627,7 +2627,7 @@ array set DBGU_att {
 
 }
 
-# ========== Peripheral attributes for PMC peripheral ========== 
+# ========== Peripheral attributes for PMC peripheral ==========
 array set PMC_att {
 	IDR 	{ R AT91C_PMC_IDR 	WO }
 	MOR 	{ R AT91C_PMC_MOR 	RW }
@@ -2648,14 +2648,14 @@ array set PMC_att {
 
 }
 
-# ========== Peripheral attributes for VREG peripheral ========== 
+# ========== Peripheral attributes for VREG peripheral ==========
 array set VREG_att {
 	MR 	{ R AT91C_VREG_MR 	RW }
 	listeReg 	{ MR  }
 
 }
 
-# ========== Peripheral attributes for RSTC peripheral ========== 
+# ========== Peripheral attributes for RSTC peripheral ==========
 array set RSTC_att {
 	RCR 	{ R AT91C_RSTC_RCR 	WO }
 	RMR 	{ R AT91C_RSTC_RMR 	RW }
@@ -2664,7 +2664,7 @@ array set RSTC_att {
 
 }
 
-# ========== Peripheral attributes for SSC peripheral ========== 
+# ========== Peripheral attributes for SSC peripheral ==========
 array set SSC_att {
 	RHR 	{ R AT91C_SSC_RHR 	RO }
 	RSHR 	{ R AT91C_SSC_RSHR 	RO }
@@ -2684,7 +2684,7 @@ array set SSC_att {
 
 }
 
-# ========== Peripheral attributes for WDTC peripheral ========== 
+# ========== Peripheral attributes for WDTC peripheral ==========
 array set WDTC_att {
 	WDCR 	{ R AT91C_WDTC_WDCR 	WO }
 	WDSR 	{ R AT91C_WDTC_WDSR 	RO }
@@ -2693,7 +2693,7 @@ array set WDTC_att {
 
 }
 
-# ========== Peripheral attributes for USART peripheral ========== 
+# ========== Peripheral attributes for USART peripheral ==========
 array set US1_att {
 	IF 	{ R AT91C_US1_IF 	RW }
 	NER 	{ R AT91C_US1_NER 	RO }
@@ -2731,7 +2731,7 @@ array set US0_att {
 
 }
 
-# ========== Peripheral attributes for SPI peripheral ========== 
+# ========== Peripheral attributes for SPI peripheral ==========
 array set SPI1_att {
 	IMR 	{ R AT91C_SPI1_IMR 	RO }
 	IER 	{ R AT91C_SPI1_IER 	WO }
@@ -2759,7 +2759,7 @@ array set SPI0_att {
 
 }
 
-# ========== Peripheral attributes for PITC peripheral ========== 
+# ========== Peripheral attributes for PITC peripheral ==========
 array set PITC_att {
 	PIVR 	{ R AT91C_PITC_PIVR 	RO }
 	PISR 	{ R AT91C_PITC_PISR 	RO }
@@ -2769,7 +2769,7 @@ array set PITC_att {
 
 }
 
-# ========== Peripheral attributes for TCB peripheral ========== 
+# ========== Peripheral attributes for TCB peripheral ==========
 array set TCB_att {
 	BMR 	{ R AT91C_TCB_BMR 	RW }
 	BCR 	{ R AT91C_TCB_BCR 	WO }
@@ -2777,7 +2777,7 @@ array set TCB_att {
 
 }
 
-# ========== Peripheral attributes for CKGR peripheral ========== 
+# ========== Peripheral attributes for CKGR peripheral ==========
 array set CKGR_att {
 	MOR 	{ R AT91C_CKGR_MOR 	RW }
 	PLLR 	{ R AT91C_CKGR_PLLR 	RW }
@@ -2786,7 +2786,7 @@ array set CKGR_att {
 
 }
 
-# ========== Peripheral attributes for AIC peripheral ========== 
+# ========== Peripheral attributes for AIC peripheral ==========
 array set AIC_att {
 	IVR 	{ R AT91C_AIC_IVR 	RO }
 	SMR 	{ R AT91C_AIC_SMR 	RW }
@@ -2810,7 +2810,7 @@ array set AIC_att {
 
 }
 
-# ========== Peripheral attributes for TWI peripheral ========== 
+# ========== Peripheral attributes for TWI peripheral ==========
 array set TWI_att {
 	IER 	{ R AT91C_TWI_IER 	WO }
 	CR 	{ R AT91C_TWI_CR 	WO }
@@ -2826,7 +2826,7 @@ array set TWI_att {
 
 }
 
-# ========== Peripheral attributes for ADC peripheral ========== 
+# ========== Peripheral attributes for ADC peripheral ==========
 array set ADC_att {
 	CDR2 	{ R AT91C_ADC_CDR2 	RO }
 	CDR3 	{ R AT91C_ADC_CDR3 	RO }
@@ -2850,7 +2850,7 @@ array set ADC_att {
 
 }
 
-# ========== Peripheral attributes for PWMC_CH peripheral ========== 
+# ========== Peripheral attributes for PWMC_CH peripheral ==========
 array set PWMC_CH3_att {
 	CUPDR 	{ R AT91C_PWMC_CH3_CUPDR 	WO }
 	Reserved 	{ R AT91C_PWMC_CH3_Reserved 	WO }
@@ -2892,7 +2892,7 @@ array set PWMC_CH0_att {
 
 }
 
-# ========== Peripheral attributes for RTTC peripheral ========== 
+# ========== Peripheral attributes for RTTC peripheral ==========
 array set RTTC_att {
 	RTSR 	{ R AT91C_RTTC_RTSR 	RO }
 	RTMR 	{ R AT91C_RTTC_RTMR 	RW }
@@ -2902,7 +2902,7 @@ array set RTTC_att {
 
 }
 
-# ========== Peripheral attributes for UDP peripheral ========== 
+# ========== Peripheral attributes for UDP peripheral ==========
 array set UDP_att {
 	IMR 	{ R AT91C_UDP_IMR 	RO }
 	FADDR 	{ R AT91C_UDP_FADDR 	RW }
@@ -2920,7 +2920,7 @@ array set UDP_att {
 
 }
 
-# ========== Peripheral attributes for EMAC peripheral ========== 
+# ========== Peripheral attributes for EMAC peripheral ==========
 array set EMAC_att {
 	ISR 	{ R AT91C_EMAC_ISR 	RW }
 	SA4H 	{ R AT91C_EMAC_SA4H 	RW }
@@ -2975,7 +2975,7 @@ array set EMAC_att {
 
 }
 
-# ========== Peripheral attributes for CAN_MB peripheral ========== 
+# ========== Peripheral attributes for CAN_MB peripheral ==========
 array set CAN_MB0_att {
 	MDL 	{ R AT91C_CAN_MB0_MDL 	RW }
 	MAM 	{ R AT91C_CAN_MB0_MAM 	RW }
@@ -3073,7 +3073,7 @@ array set CAN_MB7_att {
 
 }
 
-# ========== Peripheral attributes for TC peripheral ========== 
+# ========== Peripheral attributes for TC peripheral ==========
 array set TC0_att {
 	SR 	{ R AT91C_TC0_SR 	RO }
 	RC 	{ R AT91C_TC0_RC 	RW }
@@ -3117,13 +3117,13 @@ array set TC2_att {
 
 }
 
-# ========== Peripheral attributes for SYS peripheral ========== 
+# ========== Peripheral attributes for SYS peripheral ==========
 array set SYS_att {
 	listeReg 	{  }
 
 }
 
-# ========== Peripheral attributes for MC peripheral ========== 
+# ========== Peripheral attributes for MC peripheral ==========
 array set MC_att {
 	ASR 	{ R AT91C_MC_ASR 	RO }
 	RCR 	{ R AT91C_MC_RCR 	WO }
@@ -3135,7 +3135,7 @@ array set MC_att {
 
 }
 
-# ========== Peripheral attributes for PIO peripheral ========== 
+# ========== Peripheral attributes for PIO peripheral ==========
 array set PIOA_att {
 	ODR 	{ R AT91C_PIOA_ODR 	WO }
 	SODR 	{ R AT91C_PIOA_SODR 	WO }
@@ -3203,7 +3203,7 @@ array set PIOB_att {
 
 }
 
-# ========== Peripheral attributes for CAN peripheral ========== 
+# ========== Peripheral attributes for CAN peripheral ==========
 array set CAN_att {
 	TCR 	{ R AT91C_CAN_TCR 	WO }
 	IMR 	{ R AT91C_CAN_IMR 	RO }
@@ -3221,7 +3221,7 @@ array set CAN_att {
 
 }
 
-# ========== Peripheral attributes for PWMC peripheral ========== 
+# ========== Peripheral attributes for PWMC peripheral ==========
 array set PWMC_att {
 	IDR 	{ R AT91C_PWMC_IDR 	WO }
 	DIS 	{ R AT91C_PWMC_DIS 	WO }
@@ -3236,7 +3236,7 @@ array set PWMC_att {
 
 }
 
-# ========== Peripheral attributes for PDC peripheral ========== 
+# ========== Peripheral attributes for PDC peripheral ==========
 array set PDC_DBGU_att {
 	TCR 	{ R AT91C_DBGU_TCR 	RW }
 	RNPR 	{ R AT91C_DBGU_RNPR 	RW }
@@ -3336,7 +3336,7 @@ array set PDC_ADC_att {
 
 }
 
-# ========== PIO information ========== 
+# ========== PIO information ==========
 
 array set def_PIOA_att {
  	PA0 	{  RXD0  }

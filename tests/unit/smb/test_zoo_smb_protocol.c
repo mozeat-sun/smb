@@ -68,7 +68,7 @@ void test_header_validation(void)
     header.version = ZOO_SMB_MSG_VERSION;
     header.msg_type = ZOO_SMB_MSG_TYPE_PUB;
     header.payload_size = 100;
-    
+
     ZOO_BOOL is_valid = zoo_smb_protocol_is_header_valid(&header);
     TEST_ASSERT_TRUE(is_valid);
 }
@@ -80,7 +80,7 @@ void test_invalid_header_magic(void)
     header.version = ZOO_SMB_MSG_VERSION;
     header.msg_type = ZOO_SMB_MSG_TYPE_PUB;
     header.payload_size = 100;
-    
+
     ZOO_BOOL is_valid = zoo_smb_protocol_is_header_valid(&header);
     TEST_ASSERT_FALSE(is_valid);
 }
@@ -92,7 +92,7 @@ void test_invalid_header_version(void)
     header.version = 999; // Invalid version
     header.msg_type = ZOO_SMB_MSG_TYPE_PUB;
     header.payload_size = 100;
-    
+
     ZOO_BOOL is_valid = zoo_smb_protocol_is_header_valid(&header);
     TEST_ASSERT_FALSE(is_valid);
 }
@@ -248,7 +248,7 @@ void test_discovery_payload_ex2_rejects_unsafe_metadata_values(void)
 int main(void)
 {
     UNITY_BEGIN();
-    
+
     RUN_TEST(test_make_and_parse_discovery_payload);
     RUN_TEST(test_header_validation);
     RUN_TEST(test_invalid_header_magic);
@@ -258,6 +258,6 @@ int main(void)
     RUN_TEST(test_discovery_payload_ex2_round_trip_with_metadata);
     RUN_TEST(test_discovery_payload_ex2_parses_legacy_token_order);
     RUN_TEST(test_discovery_payload_ex2_rejects_unsafe_metadata_values);
-    
+
     return UNITY_END();
 }

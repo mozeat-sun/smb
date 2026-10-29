@@ -30,11 +30,26 @@ extern "C"
 #include <stdint.h>
 #include <stdbool.h>
 
+/**
+ * @brief Reserved multicast topic name used by SMB discovery traffic.
+ */
 #define SMB_MULTICAST "SMB@MULTICAST"
+/**
+ * @brief Reserved broadcast topic name used by SMB announcement traffic.
+ */
 #define SMB_BROADCAST "SMB@BROADCAST"
 
+/**
+ * @brief Magic value used to validate SMB frame headers.
+ */
 #define ZOO_SMB_MSG_MAGIC_NUMBER 0x12345678 /* Magic number for message format validation */
+/**
+ * @brief Current SMB wire-format version used by message encoding.
+ */
 #define ZOO_SMB_MSG_VERSION 0x1001
+/**
+ * @brief Upper bound for the payload size supported by the SMB message module.
+ */
 #define ZOO_SMB_MAX_PAYLOAD_SIZE 0x1001
     /**
      * @enum ZOO_SMB_MSG_TYPE_ENUM
@@ -72,7 +87,7 @@ extern "C"
      */
     typedef enum
     {
-        ZOO_SMB_MSG_TYPE_MIN = 0x00, 
+        ZOO_SMB_MSG_TYPE_MIN = 0x00,
         ZOO_SMB_MSG_TYPE_REQ = 0x01,
         ZOO_SMB_MSG_TYPE_REPL = 0x02,
         ZOO_SMB_MSG_TYPE_REQACK = 0x03,
@@ -283,7 +298,7 @@ extern "C"
                                     IN const char* topic,
                                     IN size_t payload_size,
                                     IN uint32_t msg_id,
-                                    IN uint64_t request_id);    
+                                    IN uint64_t request_id);
 #ifdef __cplusplus
 }
 #endif

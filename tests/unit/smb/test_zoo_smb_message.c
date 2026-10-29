@@ -24,10 +24,10 @@ void test_create_and_destroy_message(void)
     const char* topic = "topic";
     const char* payload = "hello";
     size_t payload_size = strlen(payload) + 1;
-    
+
     ZOO_SMB_MSG_STRUCT* msg = zoo_smb_create_message(
         ZOO_SMB_MSG_TYPE_REQ, sender, topic, payload, payload_size, 123, 456);
-    
+
     TEST_ASSERT_NOT_NULL(msg);
     TEST_ASSERT_EQUAL_INT(ZOO_SMB_MSG_TYPE_REQ, msg->header.msg_type);
     TEST_ASSERT_STREQ(sender, msg->header.sender);
@@ -35,7 +35,7 @@ void test_create_and_destroy_message(void)
     TEST_ASSERT_EQUAL_INT(payload_size, msg->header.payload_size);
     TEST_ASSERT_NOT_NULL(msg->payload);
     TEST_ASSERT_STREQ(payload, (const char*)msg->payload);
-    
+
     zoo_smb_destroy_message(msg);
 }
 
@@ -43,13 +43,13 @@ void test_create_message_null_payload_zero_size(void)
 {
     const char* sender = "sender";
     const char* topic = "topic";
-    
+
     ZOO_SMB_MSG_STRUCT* msg = zoo_smb_create_message(
         ZOO_SMB_MSG_TYPE_REQ, sender, topic, NULL, 0, 1, 2);
-    
+
     TEST_ASSERT_NOT_NULL(msg);
     TEST_ASSERT_NULL(msg->payload);
-    
+
     zoo_smb_destroy_message(msg);
 }
 
@@ -57,10 +57,10 @@ void test_create_message_invalid_params(void)
 {
     // Null sender
     TEST_ASSERT_NULL(zoo_smb_create_message(ZOO_SMB_MSG_TYPE_REQ, NULL, "topic", "a", 1, 1, 1));
-    
+
     // Null topic
     TEST_ASSERT_NULL(zoo_smb_create_message(ZOO_SMB_MSG_TYPE_REQ, "sender", NULL, "a", 1, 1, 1));
-    
+
     // Payload size > 0 but payload is null
     TEST_ASSERT_NULL(zoo_smb_create_message(ZOO_SMB_MSG_TYPE_REQ, "sender", "topic", NULL, 10, 1, 1));
 }
@@ -77,16 +77,16 @@ void test_create_and_destroy_header(void)
     const char* sender = "sender";
     const char* topic = "topic";
     size_t payload_size = 10;
-    
+
     ZOO_SMB_MSG_HEADER_STRUCT* header = zoo_smb_create_message_header(
         ZOO_SMB_MSG_TYPE_PUB, sender, topic, payload_size, 11, 22);
-    
+
     TEST_ASSERT_NOT_NULL(header);
     TEST_ASSERT_EQUAL_INT(ZOO_SMB_MSG_TYPE_PUB, header->msg_type);
     TEST_ASSERT_STREQ(sender, header->sender);
     TEST_ASSERT_STREQ(topic, header->topic);
     TEST_ASSERT_EQUAL_INT(payload_size, header->payload_size);
-    
+
     zoo_smb_destroy_message_header(header);
 }
 
@@ -95,7 +95,7 @@ void test_destroy_null_header_and_message(void)
     // These should not crash
     zoo_smb_destroy_message_header(NULL);
     zoo_smb_destroy_message(NULL);
-    
+
     // If we get here without crashing, test passes
     TEST_ASSERT_TRUE(1);
 }
@@ -106,11 +106,11 @@ void test_copy_message_shallow(void)
     const char* topic = "topic";
     const char* payload = "payload";
     size_t payload_size = strlen(payload) + 1;
-    
+
     ZOO_SMB_MSG_STRUCT* original = zoo_smb_create_message(
         ZOO_SMB_MSG_TYPE_PUB, sender, topic, payload, payload_size, 100, 200);
     TEST_ASSERT_NOT_NULL(original);
-    
+
     // Test shallow copy if function exists
     // Note: This test assumes the function exists, adapt as needed
     ZOO_SMB_MSG_STRUCT* copy = zoo_smb_copy_message_shallow(original);
@@ -122,7 +122,7 @@ void test_copy_message_shallow(void)
 
         free(copy);
     }
-    
+
     zoo_smb_destroy_message(original);
 }
 

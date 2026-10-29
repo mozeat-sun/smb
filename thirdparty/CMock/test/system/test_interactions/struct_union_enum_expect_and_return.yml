@@ -15,7 +15,7 @@
     struct THING { int a; int b; };
 
     union STARS_AND_STRIPES { int a; char b; };
-    
+
     enum HOKEY_POKEY { IN, OUT, SHAKE_IT_ALL_ABOUT };
 
   :mockable: |
@@ -28,8 +28,8 @@
     void foo_enum(enum HOKEY_POKEY a, enum HOKEY_POKEY * b);
     enum HOKEY_POKEY foobar_enum(void);
 
-  :source: 
-    :header: |    
+  :source:
+    :header: |
       void exercise_struct(struct THING* a, struct THING b);
       struct THING return_struct(void);
 
@@ -44,17 +44,17 @@
       {
         foo_struct(a, b);
       }
-      
+
       struct THING return_struct(void)
       {
         return foobar_struct();
       }
-    
+
       void exercise_union(union STARS_AND_STRIPES* a, union STARS_AND_STRIPES b)
       {
         foo_union(a, b);
       }
-      
+
       union STARS_AND_STRIPES return_union(void)
       {
         return foobar_union();
@@ -79,14 +79,14 @@
       struct THING struct4;
       struct THING struct5;
       struct THING struct6;
-    
+
       union STARS_AND_STRIPES union1;
       union STARS_AND_STRIPES union2;
       union STARS_AND_STRIPES union3;
       union STARS_AND_STRIPES union4;
       union STARS_AND_STRIPES union5;
       union STARS_AND_STRIPES union6;
-      
+
       enum HOKEY_POKEY enum1;
       enum HOKEY_POKEY enum2;
 
@@ -94,7 +94,7 @@
       {
         struct1.a = 1;
         struct1.b = 2;
-        
+
         struct2.a = 3;
         struct2.b = 4;
 
@@ -103,7 +103,7 @@
 
         struct4.a = 7;
         struct4.b = 8;
-        
+
         struct5.a = 9;
         struct5.b = 10;
 
@@ -116,13 +116,13 @@
         union4.a = 4;
         union5.a = 5;
         union6.a = 5;
-        
+
         enum1 = OUT;
         enum2 = IN;
       }
-      
+
       void tearDown(void) {}
-            
+
     :units:
     - :pass: TRUE
       :should: 'successfully compare structs'
@@ -280,5 +280,5 @@
         TEST_ASSERT_EQUAL_INT_MESSAGE(expected.a, actual.a, "actual union member \"a\" does not equal expected");
         TEST_ASSERT_EQUAL_MESSAGE(expected.b, actual.b, "actual union member \"b\" does not equal expected");
       }
-  
+
 ...

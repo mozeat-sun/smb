@@ -19,10 +19,10 @@
 void test_zoo_socket_init_success(void) {
     ZOO_ERROR_TYPE result = zoo_socket_init();
     TEST_ASSERT_EQUAL(ZOO_OK, result);
-    
+
     // Verify initialization state
     TEST_ASSERT_TRUE(zoo_socket_is_initialized());
-    
+
     // Clean up
     zoo_socket_cleanup();
 }
@@ -32,12 +32,12 @@ void test_zoo_socket_init_multiple_calls(void) {
     ZOO_ERROR_TYPE result1 = zoo_socket_init();
     TEST_ASSERT_EQUAL(ZOO_OK, result1);
     TEST_ASSERT_TRUE(zoo_socket_is_initialized());
-    
+
     // Second initialization should also succeed (idempotent)
     ZOO_ERROR_TYPE result2 = zoo_socket_init();
     TEST_ASSERT_EQUAL(ZOO_OK, result2);
     TEST_ASSERT_TRUE(zoo_socket_is_initialized());
-    
+
     // Clean up
     zoo_socket_cleanup();
     TEST_ASSERT_FALSE(zoo_socket_is_initialized());
@@ -48,11 +48,11 @@ void test_zoo_socket_cleanup(void) {
     ZOO_ERROR_TYPE result = zoo_socket_init();
     TEST_ASSERT_EQUAL(ZOO_OK, result);
     TEST_ASSERT_TRUE(zoo_socket_is_initialized());
-    
+
     // Clean up
     zoo_socket_cleanup();
     TEST_ASSERT_FALSE(zoo_socket_is_initialized());
-    
+
     // Multiple cleanups should be safe
     zoo_socket_cleanup();
     TEST_ASSERT_FALSE(zoo_socket_is_initialized());

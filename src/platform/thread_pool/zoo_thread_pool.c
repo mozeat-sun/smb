@@ -439,7 +439,7 @@ static ZOO_ERROR_TYPE adjust_thread_pool_size(ZOO_THREAD_POOL_STRUCT *pool)
     ZOO_SIZE_T queued_tasks = zoo_list_size(pool->tasks);
 
     float load_factor = (float)(active_threads + queued_tasks) / (float)current_threads;
-    
+
     // Expand pool if load is high
     if (load_factor > THREAD_POOL_LOAD_THRESHOLD)
     {

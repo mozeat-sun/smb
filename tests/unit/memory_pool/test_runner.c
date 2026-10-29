@@ -55,13 +55,13 @@ int main(void) {
     printf("=== ZOO Memory Pool Test Suite ===\n");
     printf("Platform: %s\n", get_platform_name());
     printf("OS: %s\n", get_os_name());
-    printf("Unity Framework Version: %d.%d.%d\n", 
+    printf("Unity Framework Version: %d.%d.%d\n",
            UNITY_VERSION_MAJOR, UNITY_VERSION_MINOR, UNITY_VERSION_BUILD);
     printf("CMock Support: Available\n");
     printf("\n");
-    
+
     UNITY_BEGIN();
-    
+
     printf("=== Running Core Memory Pool Tests ===\n");
     RUN_TEST(test_memory_pool_creation_and_destruction);
     RUN_TEST(test_basic_allocation_and_free);
@@ -71,16 +71,16 @@ int main(void) {
     RUN_TEST(test_memory_usage_statistics);
     RUN_TEST(test_multiple_small_allocations);
     RUN_TEST(test_memory_pool_validation);
-    
+
     printf("\n=== Running Advanced Tests ===\n");
     RUN_TEST(test_allocation_patterns);
-    
+
     printf("\n=== Running Thread Safety Tests ===\n");
     RUN_TEST(test_basic_thread_safety);
-    
+
     printf("\n=== Final Cleanup ===\n");
     RUN_TEST(test_final_cleanup);
-    
+
     printf("\n=== Test Summary ===\n");
     return UNITY_END();
 }

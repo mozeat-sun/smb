@@ -20,6 +20,10 @@ extern "C"
 #include "zoo_smb_types.h"
 #include "zoo_list.h"
 
+    /**
+     * @typedef TRANSPORT_DATA_OBSERVER_HANDLE
+     * @brief Opaque handle to a transport data observer registration.
+     */
     typedef struct TRANSPORT_DATA_OBSERVER_STRUCT* TRANSPORT_DATA_OBSERVER_HANDLE;
 
     /**

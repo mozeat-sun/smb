@@ -35,16 +35,44 @@ extern "C"
 
     /* ========== Constants ========== */
 
+/**
+ * @brief Magic value used to validate ring-buffer metadata in shared memory.
+ */
 #define ZOO_SMB_RING_BUFFER_MAGIC 0x52494E47 /* "RING" */
+/**
+ * @brief Ring-buffer layout version used for compatibility checks.
+ */
 #define ZOO_SMB_RING_BUFFER_VERSION 2
+/**
+ * @brief Minimum viable size for a ring buffer instance.
+ */
 #define ZOO_SMB_RING_BUFFER_MIN_SIZE 1024               /* 1KB minimum */
+/**
+ * @brief Maximum supported size for an SMB ring buffer.
+ */
 #define ZOO_SMB_RING_BUFFER_MAX_SIZE (64 * 1024 * 1024) /* 64MB maximum */
+/**
+ * @brief Cache-line alignment used to reduce false sharing on hot paths.
+ */
 #define ZOO_SMB_RING_BUFFER_ALIGNMENT 64                /* Cache line alignment */
 
-/* Message header size */
+/**
+ * @brief Alias of the protocol message header used by the ring buffer.
+ */
 #define ZOO_SMB_RING_MSG_HEADER ZOO_SMB_MSG_HEADER_STRUCT
+/**
+ * @brief Size of the ring-buffer message header in bytes.
+ */
 #define ZOO_SMB_RING_MSG_HEADER_SIZE sizeof(ZOO_SMB_RING_MSG_HEADER)
 
+    /**
+     * @typedef ZOO_SMB_RING_BUFFER_HANDLE
+     * @brief Opaque handle to a ring-buffer instance.
+     *
+     * A ring buffer provides a lock-free, fixed-capacity queue for high-throughput
+     * message exchange, especially in shared-memory or local embedded transport
+     * scenarios.
+     */
     typedef struct ZOO_SMB_RING_BUFFER_STRUCT* ZOO_SMB_RING_BUFFER_HANDLE;
 
     /* ========== Data Structures ========== */

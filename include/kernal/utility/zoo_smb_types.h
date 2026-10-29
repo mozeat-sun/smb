@@ -23,8 +23,11 @@ extern "C"
 #include <stddef.h>
 
     /**
-     * @enum ZOO_ERROR_TYPE
-     * @brief Enumeration of error types for ZOO SMB operations.
+     * @enum ZOO_SMB_NODE_TYPE_ENUM
+     * @brief Role of an SMB node within the bus topology.
+     *
+     * The node role determines the runtime behavior and allowed interactions for
+     * a participant in the SMB communication graph.
      */
     typedef enum
     {
@@ -38,7 +41,10 @@ extern "C"
 
     /**
      * @enum ZOO_SMB_TRANSPORT_TYPE_ENUM
-     * @brief Enumeration of supported SMB transport types.
+     * @brief Transport backend selected for SMB communication.
+     *
+     * Each value represents one of the supported message transport mechanisms,
+     * ranging from UDP and TCP to shared-memory-backed local delivery.
      */
     typedef enum
     {
@@ -52,20 +58,36 @@ extern "C"
     } ZOO_SMB_TRANSPORT_TYPE_ENUM;
 
     /**
-     * @brief Function pointer type for handling events related to a ZOO_SMB_NODE.
+     * @brief Callback signature used for node message delivery and dispatch.
      *
-     * This handler is called when a specific event occurs for a node.
+     * The handler receives the message identifier, sender metadata, timestamp,
+     * and payload so the caller can dispatch or handle the event.
      *
-     * @param node_handle Handle to the ZOO_SMB_NODE instance associated with the event.
+     * @param user_data Caller-provided context passed to the handler.
+     * @param msg_id Message identifier for dispatch and matching.
+     * @param request_id Correlation identifier for request/response tracking.
+     * @param timestamp Monotonic or wall-clock timestamp associated with the event.
+     * @param sender Sender identity or endpoint tag.
+     * @param payload Pointer to the message payload bytes.
+     * @param payload_size Length of the payload in bytes.
+     * @return Non-zero value when the callback handles or accepts the message.
      */
     typedef int (*ZOO_SMB_MSG_HANDLER)(void* user_data, uint32_t msg_id, uint64_t request_id, uint64_t timestamp, const char* sender, const void* payload, size_t payload_size);
 
+/**
+ * @brief Returns the string name for an SMB node role.
+ * @param type Node type to stringify.
+ */
 #define ZOO_SMB_NODE_TYPE_TO_STRING(type) (                                                             \
     (type) == ZOO_SMB_NODE_TYPE_CLIENT ? "CLIENT" : (type) == ZOO_SMB_NODE_TYPE_SERVER   ? "SERVER"     \
                                                 : (type) == ZOO_SMB_NODE_TYPE_PUBLISHER  ? "PUBLISHER"  \
                                                 : (type) == ZOO_SMB_NODE_TYPE_SUBSCRIBER ? "SUBSCRIBER" \
                                                 : (type) == ZOO_SMB_NODE_TYPE_MAX        ? "MAX"        \
                                                                                          : "UNKNOWN")
+/**
+ * @brief Returns the string name for an SMB transport backend.
+ * @param type Transport type to stringify.
+ */
 #define ZOO_SMB_TRANSPORT_TYPE_TO_STRING(type) (                                                                    \
     (type) == ZOO_SMB_TRANSPORT_TYPE_UDP ? "UDP" : (type) == ZOO_SMB_TRANSPORT_TYPE_UDP_BROADCAST ? "UDP_BROADCAST" \
                                                : (type) == ZOO_SMB_TRANSPORT_TYPE_TCP             ? "TCP"           \

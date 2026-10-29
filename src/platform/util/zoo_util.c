@@ -217,8 +217,8 @@ ZOO_ERROR_T zoo_get_timestamp_high_precision(ZOO_TIMESTAMP_T *timestamp)
  * @return ZOO_OK on success, error code on failure
  * @note Handles overflow protection for different formats
  */
-ZOO_ERROR_T zoo_convert_timestamp(const ZOO_TIMESTAMP_T *timestamp, 
-                                    ZOO_TIMESTAMP_FORMAT_T format, 
+ZOO_ERROR_T zoo_convert_timestamp(const ZOO_TIMESTAMP_T *timestamp,
+                                    ZOO_TIMESTAMP_FORMAT_T format,
                                     ZOO_UINT64 *result)
 {
     if (timestamp == NULL || result == NULL)
@@ -500,7 +500,7 @@ static ZOO_INT32 zoo_util_get_timezone_offset(void)
 #elif defined(ZOO_OS_WINDOWS)
     TIME_ZONE_INFORMATION tzi;
     DWORD result = GetTimeZoneInformation(&tzi);
-    
+
     if (result == TIME_ZONE_ID_INVALID)
     {
         return 0;

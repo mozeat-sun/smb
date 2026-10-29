@@ -129,7 +129,7 @@ void test_destroy_null_ctx(void) {
  */
 int main(void) {
     UNITY_BEGIN();
-    
+
     RUN_TEST(test_create_and_destroy_qos_ctx);
     RUN_TEST(test_get_qos_policy);
     RUN_TEST(test_set_and_get_state);
@@ -137,6 +137,6 @@ int main(void) {
     RUN_TEST(test_remove_state);
     RUN_TEST(test_is_msg_status);
     RUN_TEST(test_destroy_null_ctx);
-    
+
     return UNITY_END();
 }

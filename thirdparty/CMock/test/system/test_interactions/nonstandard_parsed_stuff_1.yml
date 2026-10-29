@@ -26,9 +26,9 @@
     void foos(const char const * a);
     const char const * bars(void);
 
-  :source: 
-    :header: |   
-      #include "CException.h" 
+  :source:
+    :header: |
+      #include "CException.h"
       void function_a(void);
       void function_b(void);
       void function_c(void);
@@ -41,13 +41,13 @@
           foos(bars());
         } Catch(e) { foos("err"); }
       }
-      
+
   :tests:
     :common: |
       #include "CException.h"
       void setUp(void) {}
       void tearDown(void) {}
-      
+
     :units:
     - :pass: TRUE
       :should: 'handle standard c string as null terminated on not do crappy memory compares of a byte, passing'
@@ -56,10 +56,10 @@
         {
           bars_ExpectAndReturn("This is a\0 silly string");
           foos_Expect("This is a\0 wacky string");
-          
+
           function_c();
         }
-        
+
     - :pass: FALSE
       :should: 'handle standard c string as null terminated on not do crappy memory compares of a byte, finding failures'
       :code: |
@@ -67,7 +67,7 @@
         {
           bars_ExpectAndReturn("This is a silly string");
           foos_Expect("This is a wacky string");
-          
+
           function_c();
         }
 
@@ -79,7 +79,7 @@
           bars_ExpectAndReturn("This is a\0 silly string");
           foos_ExpectAndThrow("This is a\0 wacky string", 55);
           foos_Expect("err");
-          
+
           function_c();
         }
 
@@ -91,7 +91,7 @@
           bars_ExpectAndReturn("This is a\0 silly string");
           foos_ExpectAndThrow("This is a\0 wacky string", 55);
           foos_Expect("wrong error");
-          
+
           function_c();
         }
 

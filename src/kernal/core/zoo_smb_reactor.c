@@ -16,6 +16,15 @@
 #include <errno.h>
 
 #if !defined(__linux__)
+/**
+ * @brief Compatibility shim for platforms that do not provide epoll_create1().
+ *
+ * This fallback preserves the SMB reactor interface on non-Linux targets by
+ * returning an unsupported status instead of exposing an unimplemented syscall.
+ *
+ * @param flags Creation flags passed to epoll_create1().
+ * @return -1 and errno set to ENOSYS on unsupported platforms.
+ */
 int epoll_create1(int flags)
 {
     (void)flags;
@@ -23,6 +32,18 @@ int epoll_create1(int flags)
     return -1;
 }
 
+/**
+ * @brief Compatibility shim for platforms that do not provide epoll_ctl().
+ *
+ * The non-Linux fallback intentionally reports the operation as unsupported and
+ * leaves the caller to handle the error path explicitly.
+ *
+ * @param epfd Reactor file descriptor.
+ * @param op Control operation constant.
+ * @param fd Tracked file descriptor.
+ * @param event Event description to apply.
+ * @return -1 and errno set to ENOSYS on unsupported platforms.
+ */
 int epoll_ctl(int epfd, int op, int fd, struct epoll_event* event)
 {
     (void)epfd;
@@ -33,6 +54,19 @@ int epoll_ctl(int epfd, int op, int fd, struct epoll_event* event)
     return -1;
 }
 
+/**
+ * @brief Compatibility shim for platforms that do not provide epoll_wait().
+ *
+ * The non-Linux fallback is intentionally conservative: it returns an error so
+ * the higher-level SMB transport code can fail closed or report unsupported
+ * functionality.
+ *
+ * @param epfd Reactor file descriptor.
+ * @param events Event buffer to populate.
+ * @param maxevents Maximum number of events to accept.
+ * @param timeout Wait timeout in milliseconds.
+ * @return -1 and errno set to ENOSYS on unsupported platforms.
+ */
 int epoll_wait(int epfd, struct epoll_event* events, int maxevents, int timeout)
 {
     (void)epfd;

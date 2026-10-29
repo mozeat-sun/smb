@@ -85,6 +85,9 @@ extern "C"
 
     /**
      * @brief Internal transport structure.
+     *
+     * The instance describes a single transport endpoint, including its runtime
+     * state, named config, and the observer set that receives inbound messages.
      */
     typedef struct ZOO_SMB_TRANSPORT_STRUCT
     {

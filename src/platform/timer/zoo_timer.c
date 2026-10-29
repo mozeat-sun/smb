@@ -345,7 +345,7 @@ typedef struct ZOO_TIMER_STRUCT
     ZOO_THREAD_T thread;                   /**< Platform-specific thread handle */
     ZOO_ATOMIC_BOOL running;               /**< Atomic flag for timer state */
     ZOO_UINT32 timer_id;                   /**< Unique timer identifier */
-    
+
 #ifdef ZOO_OS_WINDOWS
     HANDLE stop_event;                     /**< Windows event for stopping timer */
 #elif defined(ZOO_OS_LINUX) || defined(ZOO_OS_FREERTOS)
@@ -450,17 +450,17 @@ static ZOO_INT32 zoo_timer_create_thread(ZOO_THREAD_T *thread, void *(*func)(voi
 #ifdef ZOO_OS_WINDOWS
     *thread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)func, arg, 0, NULL);
     return (*thread != NULL) ? ZOO_OK : ZOO_ERROR_GENERAL;
-    
+
 #elif ZOO_HAS_POSIX
     ZOO_INT32 result = pthread_create(thread, NULL, func, arg);
     return (result == 0) ? ZOO_OK : ZOO_ERROR_GENERAL;
-    
+
 #elif defined(ZOO_OS_FREERTOS)
-    BaseType_t result = xTaskCreate((TaskFunction_t)func, "zoo_timer", 
-                                   configMINIMAL_STACK_SIZE * 2, arg, 
+    BaseType_t result = xTaskCreate((TaskFunction_t)func, "zoo_timer",
+                                   configMINIMAL_STACK_SIZE * 2, arg,
                                    tskIDLE_PRIORITY + 1, thread);
     return (result == pdPASS) ? ZOO_OK : ZOO_ERROR_GENERAL;
-    
+
 #elif defined(ZOO_OS_CMSIS_RTOS)
     osThreadDef_t thread_def = {0};
     thread_def.pthread = (os_pthread)func;
@@ -468,7 +468,7 @@ static ZOO_INT32 zoo_timer_create_thread(ZOO_THREAD_T *thread, void *(*func)(voi
     thread_def.stacksize = 512;
     *thread = osThreadCreate(&thread_def, arg);
     return (*thread != NULL) ? ZOO_OK : ZOO_ERROR_GENERAL;
-    
+
 #else
     // No threading support
     ZOO_UNUSED(thread);
@@ -492,25 +492,25 @@ static ZOO_INT32 zoo_timer_join_thread(ZOO_THREAD_T thread)
         CloseHandle(thread);
     }
     return ZOO_OK;
-    
+
 #elif ZOO_HAS_POSIX
     ZOO_INT32 result = pthread_join(thread, NULL);
     return (result == 0) ? ZOO_OK : ZOO_ERROR_GENERAL;
-    
+
 #elif defined(ZOO_OS_FREERTOS)
     if (thread != NULL)
     {
         vTaskDelete(thread);
     }
     return ZOO_OK;
-    
+
 #elif defined(ZOO_OS_CMSIS_RTOS)
     if (thread != NULL)
     {
         osThreadTerminate(thread);
     }
     return ZOO_OK;
-    
+
 #else
     ZOO_UNUSED(thread);
     return ZOO_ERROR_NOT_SUPPORTED;
@@ -557,7 +557,7 @@ static void timer_thread_func(void *arg)
     {
         ZOO_UINT32 ZOO_INT32erval = timer->interval_ms;
         ZOO_UINT32 slept = 0;
-        
+
         // Sleep in small chunks to allow for responsive stopping
         while (slept < ZOO_INT32erval && ZOO_ATOMIC_LOAD(&timer->running))
         {
@@ -565,16 +565,16 @@ static void timer_thread_func(void *arg)
             zoo_timer_sleep_ms(sleep_chunk);
             slept += sleep_chunk;
         }
-        
+
         if (!ZOO_ATOMIC_LOAD(&timer->running))
             break;
-            
+
         // Execute callback if timer is still running
         if (timer->callback)
         {
             timer->callback(timer->user_data);
         }
-        
+
     } while (timer->repeat && ZOO_ATOMIC_LOAD(&timer->running));
 
 #ifdef ZOO_OS_WINDOWS

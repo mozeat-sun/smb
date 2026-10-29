@@ -134,7 +134,7 @@ simulator:
   :callback_after_arg_check: false # Do we want cmock to enforce an argument check first when using a callback?
   :includes:                       # You can add additional includes here, or specify the location with the options below
     - Types.h
-  #:includes_h_pre_orig_header: [] 
+  #:includes_h_pre_orig_header: []
   #:includes_h_post_orig_header: []
   #:includes_c_pre_header:  []
   #:includes_c_post_header:  []

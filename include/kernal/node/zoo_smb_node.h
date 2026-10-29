@@ -23,38 +23,49 @@ extern "C"
 #include "zoo_util.h"
 #include "zoo_smb_node_observer.h"
 #include "zoo_memory_pool.h"
+/**
+ * @brief Maximum length of a node name string.
+ */
 #define MAX_NODE_NAME_LENGTH 64
+/**
+ * @brief Maximum length of a topic string associated with a node.
+ */
 #define MAX_NODE_TOPIC_LENGTH 64
+/**
+ * @brief Maximum length of the target or peer identifier for a node.
+ */
 #define MAX_NODE_TARGET_LENGTH 64
+/**
+ * @brief Maximum capacity of the node observer registry.
+ */
 #define MAX_NODE_OBSERVER_SIZE 1024
+
     /**
      * @typedef ZOO_SMB_NODE_HANDLE
-     * @brief Opaque handle to a ZOO_SMB_NODE_STRUCT structure.
+     * @brief Opaque handle to a ZOO_SMB_NODE_STRUCT instance.
      *
-     * This typedef defines a handle to a ZOO_SMB_NODE_STRUCT, allowing users to
-     * reference SMB node structures without exposing their internal implementation.
-     * It is typically used to provide type safety and encapsulation in the API.
+     * The handle represents a runtime node registration used by the SMB bus to
+     * route messages, attach observers, and track local endpoint state.
      */
     typedef struct ZOO_SMB_NODE_STRUCT* ZOO_SMB_NODE_HANDLE;
 
     /**
-     * @brief Structure representing a base node in the ZOO SMB system.
+     * @struct ZOO_SMB_NODE_STRUCT
+     * @brief Base descriptor shared by all SMB nodes.
      *
-     * This structure is used as the foundational element for nodes within the ZOO SMB core module.
-     * It typically contains common fields and metadata required by all derived node types.
-     *
-     * Detailed field descriptions should be provided within the structure definition.
+     * This record contains the common identity, routing metadata, and runtime
+     * state required by client, server, publisher, and subscriber endpoints.
      */
     typedef struct ZOO_SMB_NODE_STRUCT
     {
-        ZOO_BOOL active;                                 // Indicates if the node is currently active
-        char name[MAX_NODE_NAME_LENGTH];             // Name of the client node
-        char target[MAX_NODE_TARGET_LENGTH];         // Target address or identifier for the client
-        char topic[MAX_NODE_TOPIC_LENGTH];           // Topic name to client
-        ZOO_SMB_NODE_TYPE_ENUM node_type;            // Type of the node (e.g., client, server, publisher, subscriber)
-        ZOO_SMB_TRANSPORT_TYPE_ENUM transport_type;  // Transport type used by the node
-        ZOO_LIST_HANDLE observers;             // List of observers associated with the node
-        char * rule_name;
+        ZOO_BOOL active;                                  /**< Whether the node is currently active */
+        char name[MAX_NODE_NAME_LENGTH];                  /**< Logical node name */
+        char target[MAX_NODE_TARGET_LENGTH];              /**< Target address or peer identifier */
+        char topic[MAX_NODE_TOPIC_LENGTH];                /**< Topic namespace used by the node */
+        ZOO_SMB_NODE_TYPE_ENUM node_type;                 /**< Node role within the SMB topology */
+        ZOO_SMB_TRANSPORT_TYPE_ENUM transport_type;       /**< Selected transport backend */
+        ZOO_LIST_HANDLE observers;                        /**< Listener list attached to the node */
+        char* rule_name;                                 /**< Optional rule or routing label */
     } ZOO_SMB_NODE_STRUCT;
 
     /**

@@ -30,10 +30,21 @@ extern "C"
      */
 
     /* Forward declaration of runtime handle */
+    /**
+     * @typedef ZOO_SMB_RUNTIME_HANDLE
+     * @brief Opaque handle to a running SMB runtime instance.
+     *
+     * The runtime administers the live SMB bus lifecycle, runtime state, peer
+     * health tracking, and HA-related policy decisions for the current process.
+     */
     typedef struct ZOO_SMB_RUNTIME_STRUCT* ZOO_SMB_RUNTIME_HANDLE;
 
     /**
-     * @brief Runtime lifecycle state enumeration
+     * @enum ZOO_SMB_RUNTIME_STATE_ENUM
+     * @brief Lifecycle state of a live SMB runtime instance.
+     *
+     * The state machine tracks startup, steady-state operation, degradation, and
+     * shutdown/failover transitions for the process-local SMB bus.
      */
     typedef enum
     {
@@ -47,7 +58,8 @@ extern "C"
     } ZOO_SMB_RUNTIME_STATE_ENUM;
 
     /**
-     * @brief Runtime HA role enumeration
+     * @enum ZOO_SMB_RUNTIME_ROLE_ENUM
+     * @brief HA role assumed by the runtime within a redundant deployment.
      */
     typedef enum
     {
@@ -57,7 +69,12 @@ extern "C"
     } ZOO_SMB_RUNTIME_ROLE_ENUM;
 
     /**
-     * @brief Runtime HA options
+     * @struct ZOO_SMB_RUNTIME_OPTIONS_STRUCT
+     * @brief Configuration applied when creating an SMB runtime instance.
+     *
+     * The options control HA behavior, peer identity, and domain profile
+     * selection at runtime, allowing the bus to override compile-time defaults
+     * when needed.
      */
     typedef struct
     {
@@ -74,7 +91,8 @@ extern "C"
     } ZOO_SMB_RUNTIME_OPTIONS_STRUCT;
 
     /**
-     * @brief Runtime HA peer status snapshot
+     * @struct ZOO_SMB_RUNTIME_PEER_STATUS_STRUCT
+     * @brief Snapshot of the current liveness and epoch status of a peer.
      */
     typedef struct
     {

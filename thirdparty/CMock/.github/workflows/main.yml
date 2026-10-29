@@ -28,7 +28,7 @@ jobs:
       # Checks out repository under $GITHUB_WORKSPACE
       - name: Checkout Latest Repo
         uses: actions/checkout@v2
-        with: 
+        with:
           submodules: recursive
 
       # Setup Ruby Testing Tools to do tests on multiple ruby version
@@ -44,7 +44,7 @@ jobs:
           sudo gem install rubocop -v 1.57.2
           sudo gem install bundler
           bundle update
-          bundle install 
+          bundle install
 
       # Run Tests
       - name: Run All Unit Tests

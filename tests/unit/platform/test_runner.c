@@ -96,7 +96,7 @@ extern void test_rtthread_mode_not_enabled(void);
  */
 void run_basic_tests(void) {
     printf("\n=== Running Basic Platform Tests ===\n");
-    
+
     RUN_TEST(test_platform_detection);
     RUN_TEST(test_feature_flags);
     RUN_TEST(test_boolean_definitions);
@@ -112,13 +112,13 @@ void run_basic_tests(void) {
  */
 void run_threading_tests(void) {
     printf("\n=== Running Threading Tests ===\n");
-    
+
     RUN_TEST(test_mutex_init_destroy);
     RUN_TEST(test_mutex_lock_unlock);
     RUN_TEST(test_condition_variable_init_destroy);
     RUN_TEST(test_condition_variable_signal);
     RUN_TEST(test_sleep_functions);
-    
+
 #if ZOO_HAS_THREADING
     printf("Threading support available - running advanced tests\n");
     RUN_TEST(test_thread_create_join);
@@ -134,12 +134,12 @@ void run_threading_tests(void) {
  */
 void run_atomic_tests(void) {
     printf("\n=== Running Atomic Operation Tests ===\n");
-    
+
     RUN_TEST(test_atomic_boolean_operations);
     RUN_TEST(test_atomic_size_t_operations);
     RUN_TEST(test_atomic_integer_operations);
     RUN_TEST(test_memory_ordering);
-    
+
 #if ZOO_HAS_THREADING
     printf("Threading support available - running concurrent atomic tests\n");
     RUN_TEST(test_concurrent_atomic_operations);
@@ -154,7 +154,7 @@ void run_atomic_tests(void) {
  */
 void run_time_tests(void) {
     printf("\n=== Running Time Operation Tests ===\n");
-    
+
     RUN_TEST(test_basic_time_functions);
     RUN_TEST(test_high_resolution_clock);
     RUN_TEST(test_time_differences);
@@ -170,7 +170,7 @@ void run_time_tests(void) {
  */
 void run_rtthread_tests(void) {
     printf("\n=== Running RT-Thread Specific Tests ===\n");
-    
+
 #ifdef TEST_RTTHREAD_MODE
     printf("RT-Thread test mode enabled\n");
     RUN_TEST(test_rtthread_detection);
@@ -199,13 +199,13 @@ void print_platform_info(void) {
     printf("64-bit Platform: %s\n", ZOO_IS_64BIT() ? "Yes" : "No");
     printf("ARM Architecture: %s\n", ZOO_IS_ARM() ? "Yes" : "No");
     printf("x86 Architecture: %s\n", ZOO_IS_X86() ? "Yes" : "No");
-    
+
 #ifdef TEST_RTTHREAD_MODE
     printf("RT-Thread Test Mode: Enabled\n");
 #else
     printf("RT-Thread Test Mode: Disabled\n");
 #endif
-    
+
     printf("Cache Line Size: %d bytes\n", ZOO_CACHE_LINE_SIZE);
     printf("====================================\n");
 }
@@ -216,17 +216,17 @@ void print_platform_info(void) {
 int main(void) {
     // Initialize Unity
     UNITY_BEGIN();
-    
+
     // Print platform information
     print_platform_info();
-    
+
     // Run all test suites
     run_basic_tests();
     run_threading_tests();
     run_atomic_tests();
     run_time_tests();
     run_rtthread_tests();
-    
+
     // Finish and return results
     printf("\n=== Test Summary ===\n");
     return UNITY_END();

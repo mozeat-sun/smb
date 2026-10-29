@@ -151,6 +151,7 @@ Pre-assessment outputs are published by CI in the `pre-assessment-readiness-arti
 
 Primary project documents:
 
+- `docs/USER_DEVELOPER_MANUAL.md`
 - `docs/architecture/ARCHITECTURE_DESIGN_SPECIFICATION.md`
 - `docs/readiness/ARCHITECTURE_REQUIREMENTS_ASSESSMENT.md`
 - `docs/assurance/SAFETY_CASE_SKELETON.md`

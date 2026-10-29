@@ -188,7 +188,7 @@ void zoo_smb_destroy_service_observer(
 void zoo_smb_destroy_service_observer_list(ZOO_LIST_HANDLE observer_list)
 {
     ZOO_LOG_DEBUG("zoo_smb_destroy_service_observer_list: destroying observer list %p", observer_list);
-    
+
     for (size_t i = 0; i < zoo_list_size(observer_list); i++)
     {
         ZOO_SMB_SERVICE_OBSERVER_HANDLE observer = (ZOO_SMB_SERVICE_OBSERVER_HANDLE)zoo_list_at(observer_list, i);
@@ -197,7 +197,7 @@ void zoo_smb_destroy_service_observer_list(ZOO_LIST_HANDLE observer_list)
             zoo_smb_destroy_service_observer(observer);
         }
     }
-    
+
     zoo_free_to_pool(observer_list);
     ZOO_LOG_DEBUG("zoo_smb_destroy_service_observer_list: destroyed observer list %p", observer_list);
 }

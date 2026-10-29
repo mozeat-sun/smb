@@ -6,7 +6,7 @@ includedir=${prefix}/include
 Name: ZooLog
 Description: Logging module for the ZOO library
 Version: 1.0.0
-Requires: 
+Requires:
 Libs: -L${libdir} -lzoo_log
 Libs.private: -pthread
 Cflags: -I${includedir}

@@ -204,8 +204,8 @@ static inline void memory_barrier(void)
  * @param read_pos Output pointer for read position
  * @note Uses acquire semantics to ensure visibility of all prior writes
  */
-static inline void load_buffer_positions(ZOO_SMB_RING_BUFFER_HANDLE buffer, 
-                                        uint32_t* write_pos, 
+static inline void load_buffer_positions(ZOO_SMB_RING_BUFFER_HANDLE buffer,
+                                        uint32_t* write_pos,
                                         uint32_t* read_pos)
 {
     *write_pos = atomic_load_explicit(&buffer->control->write_pos, memory_order_acquire);
@@ -221,12 +221,12 @@ static inline void load_buffer_positions(ZOO_SMB_RING_BUFFER_HANDLE buffer,
 static inline ZOO_ERROR_TYPE validate_buffer_for_operation(ZOO_SMB_RING_BUFFER_HANDLE buffer)
 {
     ZOO_SMB_VALIDATE_PTR(buffer, ZOO_SMB_ERROR_INVALID_PARAM);
-    
+
     if (!zoo_smb_ring_buffer_is_valid(buffer))
     {
         return ZOO_SMB_ERROR_RINGBUF_CORRUPTED;
     }
-    
+
     return ZOO_SMB_OK;
 }
 
@@ -313,7 +313,7 @@ ZOO_SMB_RING_BUFFER_HANDLE zoo_smb_ring_buffer_create_in_memory(void* memory,
     // Validate input parameters
     if (!memory || memory_size < sizeof(ZOO_SMB_RING_BUFFER_CONTROL) + ZOO_SMB_RING_BUFFER_MIN_SIZE)
     {
-        ZOO_LOG_ERROR("Invalid parameters for ring buffer creation: memory=%p, size=%zu", 
+        ZOO_LOG_ERROR("Invalid parameters for ring buffer creation: memory=%p, size=%zu",
                           memory, memory_size);
         return NULL;
     }
@@ -342,7 +342,7 @@ ZOO_SMB_RING_BUFFER_HANDLE zoo_smb_ring_buffer_create_in_memory(void* memory,
 
     // Initialize control structure with zeros
     memset(rb->control, 0, sizeof(ZOO_SMB_RING_BUFFER_CONTROL));
-    
+
     // Set header information
     rb->control->magic = ZOO_SMB_RING_BUFFER_MAGIC;
     rb->control->version = ZOO_SMB_RING_BUFFER_VERSION;
@@ -393,7 +393,7 @@ ZOO_SMB_RING_BUFFER_HANDLE zoo_smb_ring_buffer_attach(void* memory)
     // Validate magic number
     if (control->magic != ZOO_SMB_RING_BUFFER_MAGIC)
     {
-        ZOO_LOG_ERROR("Invalid ring buffer magic: 0x%x, expected: 0x%x", 
+        ZOO_LOG_ERROR("Invalid ring buffer magic: 0x%x, expected: 0x%x",
                           control->magic, ZOO_SMB_RING_BUFFER_MAGIC);
         return NULL;
     }
@@ -441,7 +441,7 @@ ZOO_SMB_RING_BUFFER_HANDLE zoo_smb_ring_buffer_attach(void* memory)
     rb->memory_base = memory;
     rb->memory_size = control->total_size;
     rb->owns_memory = ZOO_FALSE;
-    
+
     // Cache current positions for this handle
     rb->last_read_pos = atomic_load(&control->read_pos);
     rb->last_read_seq = atomic_load(&control->read_seq);
@@ -505,19 +505,19 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_write(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     {
         return result;
     }
-    
+
     ZOO_SMB_VALIDATE_PTR(data, ZOO_SMB_ERROR_INVALID_PARAM);
 
     // 验证数据大小
     if (size == 0 || size > buffer->data_size - ZOO_SMB_RING_MSG_HEADER_SIZE)
     {
-        ZOO_LOG_ERROR("Invalid data size: %zu, max allowed: %u", 
+        ZOO_LOG_ERROR("Invalid data size: %zu, max allowed: %u",
                           size, buffer->data_size - ZOO_SMB_RING_MSG_HEADER_SIZE);
         return ZOO_SMB_ERROR_INVALID_PARAM;
     }
 
     uint32_t total_size = ZOO_SMB_RING_MSG_HEADER_SIZE + size;
-    
+
     // 增加活跃写者计数
     atomic_fetch_add_explicit(&buffer->control->active_writers, 1, memory_order_relaxed);
 
@@ -528,7 +528,7 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_write(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     // 验证位置合理性
     if (write_pos >= buffer->data_size || read_pos >= buffer->data_size)
     {
-        ZOO_LOG_ERROR("Invalid buffer positions before write: write_pos=%u, read_pos=%u, data_size=%u", 
+        ZOO_LOG_ERROR("Invalid buffer positions before write: write_pos=%u, read_pos=%u, data_size=%u",
                           write_pos, read_pos, buffer->data_size);
         atomic_fetch_sub_explicit(&buffer->control->active_writers, 1, memory_order_relaxed);
         atomic_store_explicit(&buffer->control->corrupted, ZOO_TRUE, memory_order_release);
@@ -537,7 +537,7 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_write(ZOO_SMB_RING_BUFFER_HANDLE buffer,
 
     // 检查可用空间
     uint32_t available = ring_space(write_pos, read_pos, buffer->data_size);
-    
+
     if (available < total_size)
     {
         if (!buffer->control->allow_overwrite)
@@ -590,11 +590,11 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_write(ZOO_SMB_RING_BUFFER_HANDLE buffer,
 
             // 计算完整消息大小
             uint32_t msg_total_size = sizeof(ZOO_SMB_MSG_HEADER_STRUCT) + peek_header.payload_size;
-            
+
             // 验证消息大小合理性
             if (peek_header.payload_size > buffer->data_size || msg_total_size > buffer->data_size)
             {
-                ZOO_LOG_WARN("Invalid message size during overwrite: payload=%u, skipping 1 byte", 
+                ZOO_LOG_WARN("Invalid message size during overwrite: payload=%u, skipping 1 byte",
                                  peek_header.payload_size);
                 new_read_pos = ring_next_pos(new_read_pos, 1, buffer->data_size);
                 bytes_to_discard = (bytes_to_discard > 1) ? bytes_to_discard - 1 : 0;
@@ -606,17 +606,17 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_write(ZOO_SMB_RING_BUFFER_HANDLE buffer,
             bytes_to_discard = (bytes_to_discard > msg_total_size) ? bytes_to_discard - msg_total_size : 0;
             messages_discarded++;
 
-            ZOO_LOG_DEBUG("Discarded message during overwrite: size=%u, sequence=%u, remaining=%u", 
+            ZOO_LOG_DEBUG("Discarded message during overwrite: size=%u, sequence=%u, remaining=%u",
                               msg_total_size, peek_header.sequence, bytes_to_discard);
         }
 
         // 原子地更新读位置
         atomic_store_explicit(&buffer->control->read_pos, new_read_pos, memory_order_release);
-        
+
         // 更新统计信息
         atomic_fetch_add_explicit(&buffer->control->overruns, 1, memory_order_relaxed);
-        
-        ZOO_LOG_WARN("Ring buffer overwrite: discarded %u messages, old_read_pos=%u, new_read_pos=%u", 
+
+        ZOO_LOG_WARN("Ring buffer overwrite: discarded %u messages, old_read_pos=%u, new_read_pos=%u",
                          messages_discarded, read_pos, new_read_pos);
 
         // 更新读位置以供后续使用
@@ -690,7 +690,7 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_write(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     atomic_fetch_add_explicit(&buffer->control->write_bytes, size, memory_order_relaxed);
     atomic_fetch_sub_explicit(&buffer->control->active_writers, 1, memory_order_relaxed);
 
-    ZOO_LOG_TRACE("Ring buffer write completed: size=%zu, sequence=%u, new_pos=%u", 
+    ZOO_LOG_TRACE("Ring buffer write completed: size=%zu, sequence=%u, new_pos=%u",
                       size, sequence, new_write_pos);
 
     return ZOO_SMB_OK;
@@ -717,7 +717,7 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_read(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     {
         return result;
     }
-    
+
     ZOO_SMB_VALIDATE_PTR(data, ZOO_SMB_ERROR_INVALID_PARAM);
 
     // 增加活跃读者计数
@@ -730,7 +730,7 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_read(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     // 验证位置合理性
     if (write_pos >= buffer->data_size || read_pos >= buffer->data_size)
     {
-        ZOO_LOG_ERROR("Invalid buffer positions during read: write_pos=%u, read_pos=%u, data_size=%u", 
+        ZOO_LOG_ERROR("Invalid buffer positions during read: write_pos=%u, read_pos=%u, data_size=%u",
                           write_pos, read_pos, buffer->data_size);
         atomic_fetch_sub_explicit(&buffer->control->active_readers, 1, memory_order_relaxed);
         atomic_store_explicit(&buffer->control->corrupted, ZOO_TRUE, memory_order_release);
@@ -742,7 +742,7 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_read(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     // 检查是否有足够数据读取消息头
     if (used_bytes < sizeof(ZOO_SMB_MSG_HEADER_STRUCT))
     {
-        ZOO_LOG_TRACE("Not enough data for message header: used=%u, needed=%zu", 
+        ZOO_LOG_TRACE("Not enough data for message header: used=%u, needed=%zu",
                           used_bytes, sizeof(ZOO_SMB_MSG_HEADER_STRUCT));
         atomic_fetch_sub_explicit(&buffer->control->active_readers, 1, memory_order_relaxed);
         atomic_fetch_add_explicit(&buffer->control->underruns, 1, memory_order_relaxed);
@@ -753,13 +753,13 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_read(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     ZOO_SMB_MSG_HEADER_STRUCT ring_header;
     memset(&ring_header, 0, sizeof(ring_header)); // 清零防止垃圾数据
     uint32_t current_pos = read_pos;
-    
+
     // 逐字节读取消息头以处理环形包装
     for (size_t i = 0; i < sizeof(ZOO_SMB_MSG_HEADER_STRUCT); i++)
     {
         if (current_pos >= buffer->data_size)
         {
-            ZOO_LOG_ERROR("Position overflow during header read: pos=%u, size=%u", 
+            ZOO_LOG_ERROR("Position overflow during header read: pos=%u, size=%u",
                               current_pos, buffer->data_size);
             atomic_fetch_sub_explicit(&buffer->control->active_readers, 1, memory_order_relaxed);
             atomic_store_explicit(&buffer->control->corrupted, ZOO_TRUE, memory_order_release);
@@ -772,7 +772,7 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_read(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     // 增强的消息头验证
     if (!validate_ring_header(&ring_header))
     {
-        ZOO_LOG_ERROR("Invalid ring message header: magic=0x%x, version=%u, at position=%u", 
+        ZOO_LOG_ERROR("Invalid ring message header: magic=0x%x, version=%u, at position=%u",
                           ring_header.magic, ring_header.version, read_pos);
         atomic_fetch_sub_explicit(&buffer->control->active_readers, 1, memory_order_relaxed);
         atomic_store_explicit(&buffer->control->corrupted, ZOO_TRUE, memory_order_release);
@@ -782,8 +782,8 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_read(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     // 载荷大小合理性检查
     if (ring_header.payload_size > buffer->data_size - sizeof(ZOO_SMB_MSG_HEADER_STRUCT))
     {
-        ZOO_LOG_ERROR("Invalid payload size in header: %u, max allowed: %u", 
-                          ring_header.payload_size, 
+        ZOO_LOG_ERROR("Invalid payload size in header: %u, max allowed: %u",
+                          ring_header.payload_size,
                           buffer->data_size - (uint32_t)sizeof(ZOO_SMB_MSG_HEADER_STRUCT));
         atomic_fetch_sub_explicit(&buffer->control->active_readers, 1, memory_order_relaxed);
         atomic_store_explicit(&buffer->control->corrupted, ZOO_TRUE, memory_order_release);
@@ -793,7 +793,7 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_read(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     // 验证载荷大小匹配期望
     if (ring_header.payload_size != expected_size)
     {
-        ZOO_LOG_ERROR("Ring message size mismatch: expected=%zu, actual=%u, sequence=%u", 
+        ZOO_LOG_ERROR("Ring message size mismatch: expected=%zu, actual=%u, sequence=%u",
                           expected_size, ring_header.payload_size, ring_header.sequence);
         atomic_fetch_sub_explicit(&buffer->control->active_readers, 1, memory_order_relaxed);
         return ZOO_SMB_ERROR_INVALID_SIZE;
@@ -803,7 +803,7 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_read(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     size_t total_msg_size = sizeof(ZOO_SMB_MSG_HEADER_STRUCT) + ring_header.payload_size;
     if (used_bytes < total_msg_size)
     {
-        ZOO_LOG_ERROR("Incomplete ring message: used=%u, needed=%zu, sequence=%u", 
+        ZOO_LOG_ERROR("Incomplete ring message: used=%u, needed=%zu, sequence=%u",
                           used_bytes, total_msg_size, ring_header.sequence);
         atomic_fetch_sub_explicit(&buffer->control->active_readers, 1, memory_order_relaxed);
         return ZOO_SMB_ERROR_INVALID_STATE;
@@ -823,13 +823,13 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_read(ZOO_SMB_RING_BUFFER_HANDLE buffer,
             uint32_t first_part = buffer->data_size - current_pos;
             if (first_part > ring_header.payload_size)
             {
-                ZOO_LOG_ERROR("Invalid wrap calculation: first_part=%u > payload=%u", 
+                ZOO_LOG_ERROR("Invalid wrap calculation: first_part=%u > payload=%u",
                                   first_part, ring_header.payload_size);
                 atomic_fetch_sub_explicit(&buffer->control->active_readers, 1, memory_order_relaxed);
                 atomic_store_explicit(&buffer->control->corrupted, ZOO_TRUE, memory_order_release);
                 return ZOO_SMB_ERROR_RINGBUF_CORRUPTED;
             }
-            
+
             memcpy(data, buffer->data + current_pos, first_part);
             memcpy((uint8_t*)data + first_part, buffer->data, ring_header.payload_size - first_part);
         }
@@ -841,7 +841,7 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_read(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     uint32_t calculated_crc = zoo_calc_crc32(data, ring_header.payload_size);
     if (calculated_crc != ring_header.crc32)
     {
-        ZOO_LOG_ERROR("Ring message CRC32 mismatch: calculated=0x%08X, expected=0x%08X, sequence=%u", 
+        ZOO_LOG_ERROR("Ring message CRC32 mismatch: calculated=0x%08X, expected=0x%08X, sequence=%u",
                           calculated_crc, ring_header.crc32, ring_header.sequence);
         atomic_fetch_sub_explicit(&buffer->control->active_readers, 1, memory_order_relaxed);
         atomic_store_explicit(&buffer->control->corrupted, ZOO_TRUE, memory_order_release);
@@ -869,7 +869,7 @@ ZOO_ERROR_TYPE zoo_smb_ring_buffer_read(ZOO_SMB_RING_BUFFER_HANDLE buffer,
     atomic_fetch_add_explicit(&buffer->control->read_bytes, ring_header.payload_size, memory_order_relaxed);
     atomic_fetch_sub_explicit(&buffer->control->active_readers, 1, memory_order_relaxed);
 
-    ZOO_LOG_TRACE("Ring buffer read completed: payload_size=%u, sequence=%u, new_pos=%u", 
+    ZOO_LOG_TRACE("Ring buffer read completed: payload_size=%u, sequence=%u, new_pos=%u",
                       ring_header.payload_size, ring_header.sequence, current_pos);
 
     return ZOO_SMB_OK;
@@ -910,7 +910,7 @@ size_t zoo_smb_ring_buffer_get_next_message_size(ZOO_SMB_RING_BUFFER_HANDLE buff
     // Peek at message header without advancing position
     ZOO_SMB_MSG_HEADER_STRUCT ring_header;
     uint32_t peek_pos = read_pos;
-    
+
     // Read header bytes with wrap-around handling
     for (size_t i = 0; i < sizeof(ZOO_SMB_MSG_HEADER_STRUCT); i++)
     {
@@ -921,7 +921,7 @@ size_t zoo_smb_ring_buffer_get_next_message_size(ZOO_SMB_RING_BUFFER_HANDLE buff
     // Validate magic number
     if (ring_header.magic != ZOO_SMB_MSG_MAGIC_NUMBER)
     {
-        ZOO_LOG_WARN("Invalid ring message magic: 0x%08x, expected: 0x%08x", 
+        ZOO_LOG_WARN("Invalid ring message magic: 0x%08x, expected: 0x%08x",
                           ring_header.magic, ZOO_SMB_MSG_MAGIC_NUMBER);
         return UINT32_MAX; // Signal corruption
     }
@@ -929,23 +929,23 @@ size_t zoo_smb_ring_buffer_get_next_message_size(ZOO_SMB_RING_BUFFER_HANDLE buff
     // Validate protocol version
     if (ring_header.version != ZOO_SMB_PROTOCOL_VERSION)
     {
-        ZOO_LOG_WARN("Invalid ring message version: %u, expected: %u", 
+        ZOO_LOG_WARN("Invalid ring message version: %u, expected: %u",
                           ring_header.version, ZOO_SMB_PROTOCOL_VERSION);
         return UINT32_MAX; // Signal corruption
     }
 
     size_t payload_size = ring_header.payload_size;
-    
+
     // Check if we have complete message
     size_t total_msg_size = sizeof(ZOO_SMB_MSG_HEADER_STRUCT) + payload_size;
     if (used_bytes < total_msg_size)
     {
-        ZOO_LOG_TRACE("Incomplete ring message: need %zu bytes, have %u", 
+        ZOO_LOG_TRACE("Incomplete ring message: need %zu bytes, have %u",
                           total_msg_size, used_bytes);
         return 0; // Message not complete yet
     }
 
-    ZOO_LOG_TRACE("Ring message available: payload_size=%zu, sequence=%u", 
+    ZOO_LOG_TRACE("Ring message available: payload_size=%zu, sequence=%u",
                       payload_size, ring_header.sequence);
 
     return payload_size;
@@ -1020,7 +1020,7 @@ ZOO_BOOL zoo_smb_ring_buffer_is_empty(ZOO_SMB_RING_BUFFER_HANDLE buffer)
     load_buffer_positions(buffer, &write_pos, &read_pos);
 
     ZOO_BOOL is_empty = (write_pos == read_pos);
-    
+
     ZOO_LOG_TRACE("Ring buffer empty check: write_pos=%u, read_pos=%u, is_empty=%s",
                       write_pos, read_pos, is_empty ? "ZOO_TRUE" : "ZOO_FALSE");
 

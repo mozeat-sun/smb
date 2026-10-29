@@ -47,7 +47,7 @@ typedef enum {
 // ----------------------
 void zoo_log_set_level(ZOO_LOG_LEVEL_ENUM level);
 void zoo_log_set_target(ZOO_LOG_TARGET_ENUM target);
-void zoo_log_message(ZOO_LOG_LEVEL_ENUM level, const char* file, int line, 
+void zoo_log_message(ZOO_LOG_LEVEL_ENUM level, const char* file, int line,
                      const char* func, const char* format, ...);
 
 // Logging macros

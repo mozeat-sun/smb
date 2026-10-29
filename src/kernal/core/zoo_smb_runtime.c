@@ -27,12 +27,24 @@
 #define ZOO_SMB_RUNTIME_OBSERVER_CAPACITY 8
 #define ZOO_SMB_RUNTIME_PEER_CAPACITY 8
 
+/**
+ * @brief Observer slot stored within the runtime instance.
+ *
+ * Each slot retains a callback and opaque user context used to notify external
+ * observers when runtime state transitions are emitted.
+ */
 typedef struct
 {
     ZOO_SMB_RUNTIME_STATE_OBSERVER observer;
     void* user_data;
 } ZOO_SMB_RUNTIME_OBSERVER_SLOT_STRUCT;
 
+/**
+ * @brief HA peer slot used to track peer health and epoch state.
+ *
+ * The runtime keeps a bounded pool of peer slots to evaluate liveness and to
+ * trigger failover decisions when a peer misses its heartbeat.
+ */
 typedef struct
 {
     char peer_id[32];
@@ -41,6 +53,12 @@ typedef struct
     ZOO_BOOL healthy;
 } ZOO_SMB_RUNTIME_PEER_SLOT_STRUCT;
 
+/**
+ * @brief Runtime instance state for the SMB process.
+ *
+ * The runtime owns the active SMB bus handle, current role, lifecycle state, and
+ * the observer/peer tables used by the high-availability monitor.
+ */
 typedef struct ZOO_SMB_RUNTIME_STRUCT
 {
     const ZOO_SMB_CONFIG_STRUCT* config;
@@ -488,7 +506,7 @@ ZOO_ERROR_TYPE zoo_smb_runtime_stop(ZOO_SMB_RUNTIME_HANDLE runtime)
     }
 
     set_runtime_state(runtime, ZOO_SMB_RUNTIME_STATE_STOPPING);
-    
+
     /* Stop HA monitor task */
     if (runtime->ha_monitor_running)
     {
@@ -496,7 +514,7 @@ ZOO_ERROR_TYPE zoo_smb_runtime_stop(ZOO_SMB_RUNTIME_HANDLE runtime)
         /* Give task time to exit gracefully */
         ZOO_SLEEP_MS(100);
     }
-    
+
     runtime->started = ZOO_FALSE;
     set_runtime_state(runtime, ZOO_SMB_RUNTIME_STATE_STOPPED);
     return ZOO_SMB_OK;
@@ -797,7 +815,7 @@ ZOO_ERROR_TYPE zoo_smb_runtime_trigger_election(
     }
 
     ZOO_MUTEX_LOCK(&runtime->lock);
-    
+
     /* Promote to PRIMARY if not already */
     if (runtime->role != ZOO_SMB_RUNTIME_ROLE_PRIMARY)
     {
@@ -806,9 +824,9 @@ ZOO_ERROR_TYPE zoo_smb_runtime_trigger_election(
     }
 
     ZOO_MUTEX_UNLOCK(&runtime->lock);
-    
+
     set_runtime_state(runtime, ZOO_SMB_RUNTIME_STATE_RUNNING);
-    
+
     ZOO_LOG_INFO("Runtime election triggered, promoted to PRIMARY, epoch=%llu, reason=%s",
                  (unsigned long long)runtime->epoch,
                  reason ? reason : "manual");

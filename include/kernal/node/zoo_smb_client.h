@@ -22,6 +22,14 @@ extern "C"
 #include "zoo_smb_types.h"
 #include "zoo_smb_qos.h"
 
+    /**
+     * @typedef ZOO_SMB_CLIENT_HANDLE
+     * @brief Opaque handle to an SMB client instance.
+     *
+     * The concrete client state is kept in the private implementation, while this
+     * handle is used by the API to refer to request/reply operations, service
+     * discovery, and QoS-managed message tracking.
+     */
     typedef struct ZOO_SMB_CLIENT_STRUCT* ZOO_SMB_CLIENT_HANDLE;
 
 

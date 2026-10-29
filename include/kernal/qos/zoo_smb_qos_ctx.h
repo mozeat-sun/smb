@@ -25,6 +25,13 @@ extern "C"
 #include "zoo_smb_node.h"
 #include <stdint.h>
 
+    /**
+     * @typedef ZOO_SMB_QOS_CTX_HANDLE
+     * @brief Opaque handle to an SMB QoS execution context.
+     *
+     * The context holds the in-flight request states, per-request completion
+     * status, and the policy instance used to evaluate compatibility and timeouts.
+     */
     typedef struct ZOO_SMB_QOS_CTX_STRUCT* ZOO_SMB_QOS_CTX_HANDLE;
 
     /**

@@ -58,6 +58,13 @@ static ZOO_BOOL transport_send_failure_should_trip_circuit(ZOO_ERROR_TYPE err)
              (ZOO_ERROR_TYPE)ZOO_SMB_ERROR_SHM_BUFFER_FULL == err);
 }
 
+/**
+ * @brief Registry entry for a transport indexed by address and type.
+ *
+ * Transport index entries allow the manager to resolve a live transport by an
+ * address key and maintain send-failure telemetry used for fallback and circuit
+ * protection logic.
+ */
 typedef struct ZOO_SMB_TRANSPORT_INDEX_ENTRY_STRUCT
 {
     char key[2 * MAX_TRANSPORT_ADDRESS_LENGTH + 40];
@@ -80,6 +87,10 @@ typedef struct ZOO_SMB_TRANSPORT_INDEX_ENTRY_STRUCT
 
 /**
  * @brief Internal structure for transport manager.
+ *
+ * The transport manager owns the registry of active transports, transport
+ * observer list, and runtime telemetry required to choose between SHM and
+ * network backends with bounded backoff and fallback behavior.
  */
 typedef struct ZOO_SMB_TRANSPORT_MANAGER_STRUCT
 {

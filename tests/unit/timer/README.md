@@ -200,9 +200,9 @@ void mock_function_verify(int expected_calls) {
 void test_function_name(void)
 {
     // Arrange - Set up test conditions
-    
+
     // Act - Execute function under test
-    
+
     // Assert - Verify results
     TEST_ASSERT_EQUAL_INT(expected, actual);
 }

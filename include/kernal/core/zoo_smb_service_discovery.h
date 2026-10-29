@@ -34,6 +34,13 @@ extern "C"
      */
 
     /* Forward declaration of service discovery handle */
+    /**
+     * @typedef ZOO_SMB_SERVICE_DISCOVERY_HANDLE
+     * @brief Opaque handle to the SMB service discovery runtime.
+     *
+     * The discovery runtime monitors the local bus, advertises services, and
+     * reconciles the observed service registry with transport-level heartbeats.
+     */
     typedef struct ZOO_SMB_SERVICE_DISCOVERY_STRUCT* ZOO_SMB_SERVICE_DISCOVERY_HANDLE;
 
     /**

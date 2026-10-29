@@ -156,7 +156,7 @@ extern "C"
         ZOO_QUEUE_HANDLE queue_handle,
         void* msg,
         ZOO_INT32 priority);
-    
+
     /**
      * @brief Retrieves the priority of a message from the message queue.
      *
@@ -169,7 +169,7 @@ extern "C"
     ZOO_INT32 zoo_queue_get_priority(
         ZOO_QUEUE_HANDLE queue_handle,
         void* msg);
-        
+
     /**
      * @brief Sorts the messages in the specified message queue.
      *

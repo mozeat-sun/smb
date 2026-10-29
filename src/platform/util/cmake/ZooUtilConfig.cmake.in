@@ -23,7 +23,7 @@ if(NOT TARGET ZooUtil::zoo_util_static)
 endif()
 
 if(NOT TARGET ZooUtil::zoo_util_shared)
-    set(ZooUtil_FOUND FALSE) 
+    set(ZooUtil_FOUND FALSE)
     set(ZooUtil_NOT_FOUND_MESSAGE "ZooUtil shared library target not found")
     return()
 endif()

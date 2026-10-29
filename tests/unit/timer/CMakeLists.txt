@@ -33,11 +33,11 @@ if(EXISTS ${UNITY_ROOT})
     set(UNITY_SOURCES
         ${UNITY_ROOT}/src/unity.c
     )
-    
+
     set(UNITY_INCLUDES
         ${UNITY_ROOT}/src
     )
-    
+
     message(STATUS "Unity framework found at: ${UNITY_ROOT}")
 else()
     message(FATAL_ERROR "Unity framework not found. Please ensure Unity is in thirdparty/unity or thirdparty/test/unity")
@@ -52,11 +52,11 @@ if(EXISTS ${CMOCK_ROOT})
     set(CMOCK_SOURCES
         ${CMOCK_ROOT}/src/cmock.c
     )
-    
+
     set(CMOCK_INCLUDES
         ${CMOCK_ROOT}/src
     )
-    
+
     message(STATUS "CMock framework found at: ${CMOCK_ROOT}")
 else()
     message(STATUS "CMock framework not found. Mock generation will be manual.")
@@ -162,7 +162,7 @@ if(GCOV_EXECUTABLE AND LCOV_EXECUTABLE AND GENHTML_EXECUTABLE)
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
         COMMENT "Generating code coverage report"
     )
-    
+
     message(STATUS "Coverage reporting enabled")
 else()
     message(STATUS "Coverage tools not found. Coverage reporting disabled.")

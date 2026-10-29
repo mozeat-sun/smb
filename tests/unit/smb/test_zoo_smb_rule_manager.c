@@ -54,7 +54,7 @@ void test_make_and_get_rule(void) {
     const char* rule_name = "ruleA";
     const char* service_name = "svcA";
     const char* topic = "topicA";
-    ZOO_SMB_NODE_HANDLE node = zoo_smb_create_node(rule_name, service_name, topic, 
+    ZOO_SMB_NODE_HANDLE node = zoo_smb_create_node(rule_name, service_name, topic,
         ZOO_SMB_NODE_TYPE_SERVER, ZOO_SMB_TRANSPORT_TYPE_SHM);
     TEST_ASSERT_NOT_NULL(node);
 
@@ -109,10 +109,10 @@ void test_make_rule_invalid_params(void) {
     // All parameters NULL should return NULL
     TEST_ASSERT_NULL(zoo_smb_rule_manager_make_rule(mgr, NULL, NULL, NULL));
 
-    ZOO_SMB_NODE_HANDLE node = zoo_smb_create_node("n", "svc", "t", 
+    ZOO_SMB_NODE_HANDLE node = zoo_smb_create_node("n", "svc", "t",
         ZOO_SMB_NODE_TYPE_SERVER, ZOO_SMB_TRANSPORT_TYPE_SHM);
     TEST_ASSERT_NOT_NULL(node);
-    
+
     ZOO_SMB_SERVICE_HANDLE service = zoo_smb_create_service(
         ZOO_SMB_SERVICE_TYPE_DISCOVERY,
         "svc",
@@ -200,10 +200,10 @@ void test_find_rule(void) {
     ZOO_SMB_RULE_MANAGER_HANDLE mgr = zoo_smb_create_rule_manager();
     TEST_ASSERT_NOT_NULL(mgr);
 
-    ZOO_SMB_NODE_HANDLE node = zoo_smb_create_node("findme", "svc", "topic", 
+    ZOO_SMB_NODE_HANDLE node = zoo_smb_create_node("findme", "svc", "topic",
         ZOO_SMB_NODE_TYPE_SERVER, ZOO_SMB_TRANSPORT_TYPE_SHM);
     TEST_ASSERT_NOT_NULL(node);
-    
+
     ZOO_SMB_SERVICE_HANDLE service = zoo_smb_create_service(
         ZOO_SMB_SERVICE_TYPE_DISCOVERY,
         "svc",
@@ -273,7 +273,7 @@ void test_add_remove_invalid_params(void) {
  */
 int main(void) {
     UNITY_BEGIN();
-    
+
     RUN_TEST(test_create_and_destroy_manager);
     RUN_TEST(test_make_and_get_rule);
     RUN_TEST(test_make_rule_invalid_params);
@@ -281,6 +281,6 @@ int main(void) {
     RUN_TEST(test_find_rule);
     RUN_TEST(test_destroy_null_manager);
     RUN_TEST(test_add_remove_invalid_params);
-    
+
     return UNITY_END();
 }

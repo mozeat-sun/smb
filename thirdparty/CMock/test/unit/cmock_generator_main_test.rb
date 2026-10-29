@@ -127,7 +127,7 @@ describe CMockGenerator, "Verify CMockGenerator Module" do
     @plugins.expect :run, "#include \"PluginRequiredHeader.h\"\n", [:include_files]
 
     # Update the extention for this test
-    test_project = @test_project.clone 
+    test_project = @test_project.clone
     test_project[:module_ext] = ext
 
     @cmock_generator.create_mock_header_header(output, "Mock#{orig_filename}", test_project)
@@ -145,7 +145,7 @@ describe CMockGenerator, "Verify CMockGenerator Module" do
     @config.expect :mock_prefix, "Mock"
     @config.expect :mock_suffix, ""
     @config.expect :weak, ""
-    
+
     orig_filename = "Pout-Pout Fish.h"
     define_name = "MOCKPOUT_POUT_FISH_H"
     output = []
@@ -181,7 +181,7 @@ describe CMockGenerator, "Verify CMockGenerator Module" do
     @plugins.expect :run, "#include \"PluginRequiredHeader.h\"\n", [:include_files]
 
     # Create a project with some added challenges
-    test_project = @test_project.clone 
+    test_project = @test_project.clone
     test_project[:module_name] = "Pout-Pout Fish"
     test_project[:mock_name] = "MockPout-Pout Fish"
     test_project[:clean_name] = "MockPout_Pout_Fish"

@@ -27,29 +27,75 @@ extern "C"
 #include "zoo_list.h"
 #include <stdint.h>
 
+/**
+ * @brief Maximum length of a human-readable SMB service name.
+ */
 #define MAX_SERVICE_NAME_LENGTH 64
+/**
+ * @brief Maximum length of a network address string used by a service record.
+ */
 #define MAX_SERVICE_ADDRESS_LENGTH 64
+/**
+ * @brief Maximum length of the logical topic or subject associated with a service.
+ */
 #define MAX_SERVICE_TOPIC_LENGTH 64
+/**
+ * @brief Maximum number of service records retained in a registry list.
+ */
 #define MAX_SERVICE_INFO_LIST_SIZE 256
+/**
+ * @brief Maximum length of a host fingerprint string used for same-host matching.
+ */
 #define MAX_SERVICE_HOST_FINGERPRINT_LENGTH 64
+/**
+ * @brief Maximum length of the shared-memory endpoint name used by a service.
+ */
 #define MAX_SERVICE_SHM_ENDPOINT_LENGTH 64
 
+/**
+ * @brief Shared-memory transport capability bit for service matching.
+ */
 #define ZOO_SMB_SERVICE_CAPABILITY_SHM (1U << 0)
+/**
+ * @brief TCP transport capability bit for service matching.
+ */
 #define ZOO_SMB_SERVICE_CAPABILITY_TCP (1U << 1)
+/**
+ * @brief UDP transport capability bit for service matching.
+ */
 #define ZOO_SMB_SERVICE_CAPABILITY_UDP (1U << 2)
 
+    /**
+     * @typedef ZOO_SMB_SERVICE_HANDLE
+     * @brief Opaque handle to an SMB service record.
+     *
+     * A service record aggregates the identity, transport selection, and liveness
+     * state used by the service manager and discovery runtime.
+     */
     typedef struct ZOO_SMB_SERVICE_STRUCT* ZOO_SMB_SERVICE_HANDLE;
 
+    /**
+     * @enum ZOO_SMB_SERVICE_TYPE_ENUM
+     * @brief Category of a discovered or registered SMB service record.
+     *
+     * The service category describes how the descriptor is used by the registry,
+     * discovery engine, or broadcast subsystem.
+     */
     typedef enum ZOO_SMB_SERVICE_TYPE_ENUM
     {
-        ZOO_SMB_SERVICE_TYPE_DISCOVERY,    /**< Service for discovery */
-        ZOO_SMB_SERVICE_TYPE_REGISTRATION, /**< Service for registration */
-        ZOO_SMB_SERVICE_TYPE_BROADCAST,    /**< Service for broadcast */
+        ZOO_SMB_SERVICE_TYPE_DISCOVERY,    /**< Service advertisement used by discovery */
+        ZOO_SMB_SERVICE_TYPE_REGISTRATION, /**< Service registration entry stored in the registry */
+        ZOO_SMB_SERVICE_TYPE_BROADCAST,    /**< Service record used for repeated broadcast announcements */
         ZOO_SMB_SERVICE_TYPE_MAX
     } ZOO_SMB_SERVICE_TYPE_ENUM;
 
     /**
-     * @brief Service information structure for storing basic service information
+     * @struct ZOO_SMB_SERVICE_STRUCT
+     * @brief Canonical service metadata record used by the SMB registry.
+     *
+     * The structure captures the endpoint identity, transport binding, and
+     * liveness information required to advertise, discover, match, and track a
+     * peer in the SMB service graph.
      */
     typedef struct ZOO_SMB_SERVICE_STRUCT
     {
@@ -72,12 +118,22 @@ extern "C"
     } ZOO_SMB_SERVICE_STRUCT;
 
     /**
-     * @brief Creates and initializes a new ZOO_SMB_SERVICE_HANDLE instance.
+     * @brief Creates and initializes a new SMB service record.
      *
-     * This function allocates and sets up a new service info handle for use with the SMB service.
+     * The returned handle contains the basic publishing metadata required by the
+     * service manager and discovery runtime to advertise, match, and track a
+     * service endpoint.
      *
-     * @return ZOO_SMB_SERVICE_HANDLE A handle to the newly created service info instance.
-     *         Returns NULL if the creation fails.
+     * @param service_type Service category represented by the record.
+     * @param name Human-readable service name.
+     * @param topic Logical topic or subject associated with the service.
+     * @param address Primary endpoint address used for service communication.
+     * @param port Primary endpoint port.
+     * @param multicast_address Optional multicast group address, or NULL when not used.
+     * @param multicast_port Optional multicast port, or 0 when not used.
+     * @param transport_type Underlying transport selected for the service.
+     * @param broadcast_interval_ms Period used for periodic service advertisements.
+     * @return Newly allocated service handle, or NULL on allocation failure.
      */
     ZOO_SMB_SERVICE_HANDLE zoo_smb_create_service(
         ZOO_SMB_SERVICE_TYPE_ENUM service_type,
@@ -91,192 +147,185 @@ extern "C"
         uint32_t broadcast_interval_ms);
 
     /**
-     * @brief Registers SMB service information with the Zoo SMB service.
+     * @brief Registers a service record in the SMB service registry.
      *
-     * This function is responsible for registering the service information required
-     * for the Zoo SMB service to operate correctly. It typically involves providing
-     * details such as service name, configuration, and other relevant metadata.
+     * The function appends the service descriptor to the supplied registry list if
+     * the handle is valid and the record is not already represented.
      *
-     * @return ZOO_ERROR_TYPE Returns an error code indicating the result of the registration.
+     * @param service_list Registry list that owns the service entries.
+     * @param service Service record to register.
+     * @return ZOO_ERROR_TYPE indicating whether registration succeeded.
      */
     ZOO_ERROR_TYPE zoo_smb_register_service(
         ZOO_LIST_HANDLE service_list,
         ZOO_SMB_SERVICE_HANDLE service);
 
     /**
-     * @brief Unregisters the SMB service information from the Zoo service registry.
+     * @brief Removes a previously registered service descriptor from the registry.
      *
-     * This function removes the previously registered SMB service information,
-     * making it unavailable for discovery by other components or services.
+     * The function removes the matching record from the service list and releases
+     * any registry-associated bookkeeping for that entry.
      *
-     * @note Ensure that the service was previously registered before calling this function.
+     * @param service_list Registry containing the service entry.
+     * @param service Service record to remove from the registry.
      */
     void zoo_smb_unregister_service(
         ZOO_LIST_HANDLE service_list,
         ZOO_SMB_SERVICE_HANDLE service);
 
     /**
-     * @brief Destroys and frees resources associated with a SMB service info structure.
+     * @brief Releases the memory and runtime state owned by a service record.
      *
-     * This function should be called to properly clean up and release any memory or resources
-     * allocated for the SMB service information. After calling this function, the service info
-     * pointer should not be used unless it is re-initialized.
+     * After destruction, the handle becomes invalid and must not be used until a
+     * new instance is created.
      *
-     * @param service Pointer to the SMB service info structure to be destroyed.
+     * @param service Service handle to destroy.
      */
     void zoo_smb_destroy_service(
         ZOO_SMB_SERVICE_HANDLE service);
 
     /**
-     * @brief Destroys the SMB service information and removes associated resources.
+     * @brief Removes a service entry from the registry and destroys its handle.
      *
-     * This function is responsible for cleaning up and deallocating any resources
-     * related to the SMB service information, and ensures that all references are
-     * properly removed from the system.
+     * This helper combines registry removal and object deallocation so callers
+     * do not need to manage list cleanup and object cleanup separately.
      *
-     * @note The specific resources and removal mechanisms depend on the implementation.
+     * @param service_list Registry list that owns the service entry.
+     * @param service Service handle to remove and destroy.
      */
     void zoo_smb_destroy_service_and_remove(
         ZOO_LIST_HANDLE service_list,
         ZOO_SMB_SERVICE_HANDLE service);
 
     /**
-     * @brief Destroys a list of SMB service information structures.
+     * @brief Releases all service records in a registry list.
      *
-     * This function releases all memory and resources associated with the list
-     * of SMB service information structures. After calling this function, the
-     * list pointer should not be used unless reinitialized.
+     * This helper destroys each entry in the list and clears the registry-owned
+     * storage associated with the list.
      *
-     * @param list Pointer to the list of SMB service information structures to destroy.
+     * @param service_list Registry list to destroy.
      */
     void zoo_smb_destroy_service_list(
         ZOO_LIST_HANDLE service_list);
 
     /**
-     * @brief Finds and retrieves SMB service information.
+     * @brief Finds a service record by name in the registry list.
      *
-     * This function searches for and returns a handle to the SMB service information.
-     *
-     * @return ZOO_SMB_SERVICE_HANDLE Handle to the SMB service information, or NULL if not found.
+     * @param service_list Registry list to search.
+     * @param service_name Name of the service to locate.
+     * @return Matching service handle, or NULL when no record matches.
      */
     ZOO_SMB_SERVICE_HANDLE zoo_smb_find_service(
         ZOO_LIST_HANDLE service_list,
         const char* service_name);
 
     /**
-     * @brief Copies information from one zoo SMB service structure to another.
+     * @brief Copies the content of one service descriptor into another.
      *
-     * This function duplicates the relevant information from a source
-     * zoo SMB service structure to a destination structure. It is typically
-     * used to ensure that service information is consistently replicated
-     * or transferred between different parts of the application.
+     * This helper is used to clone an existing service record into a fresh
+     * destination handle without changing the source instance.
      *
-     * @param dest Pointer to the destination zoo SMB service structure.
-     * @param src Pointer to the source zoo SMB service structure.
+     * @param from Source service descriptor to copy.
+     * @param to Destination service descriptor that receives the data.
      */
     void zoo_smb_service_copy(
         const ZOO_SMB_SERVICE_HANDLE from,
         ZOO_SMB_SERVICE_HANDLE to);
 
     /**
-     * @brief Creates a duplicate of the given ZOO_SMB_SERVICE_HANDLE.
+     * @brief Duplicates a service descriptor into a new handle.
      *
-     * This function returns a new handle that represents the same SMB service as the original,
-     * allowing for independent management of the duplicated handle.
+     * The returned handle contains a snapshot of the source service metadata and
+     * may be managed independently from the original instance.
      *
-     * @param handle The original ZOO_SMB_SERVICE_HANDLE to duplicate.
-     * @return A new ZOO_SMB_SERVICE_HANDLE that is a duplicate of the input handle, or NULL on failure.
+     * @param service Source service handle to clone.
+     * @return Duplicated service handle, or NULL if the copy fails.
      */
     ZOO_SMB_SERVICE_HANDLE zoo_smb_service_duplicate(
         ZOO_SMB_SERVICE_HANDLE service);
 
     /**
-     * @brief Sets the address information for the SMB service.
+     * @brief Updates the service address field.
      *
-     * This function updates the address details associated with the SMB service.
+     * The address is used by the registry and discovery runtime to determine where
+     * a peer can be reached.
      *
-        * @param service Service handle to update.
-        * @param address Address string to store in the service descriptor.
+     * @param service Service handle to update.
+     * @param address Address string to store in the service descriptor.
      */
     void zoo_smb_service_set_address(
         ZOO_SMB_SERVICE_HANDLE service,
         const char* address);
 
     /**
-     * @brief Sets the port information for the SMB service.
+     * @brief Updates the service port field.
      *
-     * This function updates the port configuration used by the SMB service.
-     *
-     * @param port The port number to be set for the SMB service.
+     * @param service Service handle to update.
+     * @param port Port number to store in the descriptor.
      */
     void zoo_smb_service_set_port(
         ZOO_SMB_SERVICE_HANDLE service,
         int port);
 
     /**
-     * @brief Sets the broadcast interval for the SMB service information.
+     * @brief Updates the periodic service advertisement interval.
      *
-     * This function configures how frequently the SMB service information is broadcasted
-     * to the network. Adjusting the interval can help balance network traffic and service
-     * discovery responsiveness.
+     * A shorter interval increases discovery responsiveness at the cost of more
+     * network traffic; a longer interval reduces overhead.
      *
-     * @param interval The broadcast interval in milliseconds.
+     * @param service Service handle to update.
+     * @param broadcast_interval_ms Advertisement interval in milliseconds.
      */
     void zoo_smb_service_set_broadcast_interval(
         ZOO_SMB_SERVICE_HANDLE service,
         uint32_t broadcast_interval_ms);
 
     /**
-     * @brief Sets the last seen timestamp for the SMB service.
+     * @brief Records when the service was last observed.
      *
-     * This function updates the record of when the SMB service was last accessed or observed.
+     * The timestamp is used by liveness checks and stale-entry cleanup logic.
      *
-        * @param service Service handle to update.
-        * @param last_seen Last-seen timestamp in milliseconds.
+     * @param service Service handle to update.
+     * @param last_seen Last seen timestamp in milliseconds.
      */
     void zoo_smb_service_set_last_seen(
         ZOO_SMB_SERVICE_HANDLE service,
         uint64_t last_seen);
 
     /**
-     * @brief Sets the online status for the SMB service information.
+     * @brief Updates the service online state.
      *
-     * This function updates the online status of the SMB (Soft Message Bus) service,
-     * indicating whether the service is currently online or offline.
-     *
-    * @param service Service handle to update.
-    * @param is_online Online state flag.
+     * @param service Service handle to update.
+     * @param is_online New online status flag.
      */
     void zoo_smb_service_set_online_status(
         ZOO_SMB_SERVICE_HANDLE service,
         ZOO_BOOL is_online);
 
     /**
-     * @brief Sets the transport type for the SMB service information.
+     * @brief Updates the transport type used by the service.
      *
-     * This function configures the transport type used by the SMB service.
-     *
-        * @param service Service handle to update.
-        * @param transport_type Transport type value.
+     * @param service Service handle to update.
+     * @param transport_type Transport mode used for communication.
      */
     void zoo_smb_service_set_transport_type(
         ZOO_SMB_SERVICE_HANDLE service,
         ZOO_SMB_TRANSPORT_TYPE_ENUM transport_type);
 
     /**
-     * @brief Retrieves the name of the SMB service.
+     * @brief Retrieves the service name string.
      *
-     * @return A constant pointer to a null-terminated string representing the name of the SMB service.
+     * @param service Service handle to query.
+     * @return Pointer to the null-terminated service name, or NULL if invalid.
      */
     const char* zoo_smb_service_get_name(
         ZOO_SMB_SERVICE_HANDLE service);
 
     /**
-     * @brief Sets the type for the SMB service.
+     * @brief Sets the service classification category.
      *
-     * This function configures the type of the SMB (Soft Message Bus) service.
-     *
-     * @param type The type to set for the SMB service.
+     * @param service Service handle to update.
+     * @param service_type Category to assign to the service record.
      */
     void zoo_smb_service_set_type(
         ZOO_SMB_SERVICE_HANDLE service,

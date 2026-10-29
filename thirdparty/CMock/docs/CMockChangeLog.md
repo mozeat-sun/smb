@@ -2,11 +2,11 @@
 
 ## A Note
 
-This document captures significant features and fixes to the CMock project core source files 
-and scripts. More detail can be found in the history on Github. 
+This document captures significant features and fixes to the CMock project core source files
+and scripts. More detail can be found in the history on Github.
 
 This project is now tracking changes in more detail. Previous releases get less detailed as
-we move back in histroy. 
+we move back in histroy.
 
 Prior to 2012, the project was hosted on SourceForge.net
 Prior to 2008, the project was an internal project and not released to the public.
@@ -49,7 +49,7 @@ Significant Bugfixes:
   - Improvements towards making generated code fully C-compliant and warning free
 
 Other:
-  
+
   - Really basic mocking of cpp files (like C files with extern C)
 
 ### CMock 2.5.2 (May 2020)
@@ -70,7 +70,7 @@ New Features:
 Significant Bugfixes:
 
   - Convert internal handling of bools to chars from ints for memory savings
-  - Convert CMOCK_MEM_INDEX_TYPE default type to size_t 
+  - Convert CMOCK_MEM_INDEX_TYPE default type to size_t
   - Switch to old-school comments for supporting old C compilers
   - Significant improvements to handling array length expressions
   - Significant improvements to our "C parser"
@@ -121,7 +121,7 @@ New Features:
   - Simple threading of mocks introduced.
 
 Significant Bugfixes:
-  
+
   - Improvements to handling pointer const arguments.
   - Treat `char*` separately from an array of bytes.
   - Fixed handling of string arguments.

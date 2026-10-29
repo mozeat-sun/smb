@@ -26,6 +26,14 @@ extern "C"
 #include "zoo_smb_node.h"
 #include "zoo_smb_config.h"
 #include "zoo_list.h"
+
+    /**
+     * @typedef ZOO_SMB_SERVICE_MANAGER_HANDLE
+     * @brief Opaque handle to the SMB service manager.
+     *
+     * The manager owns the registry of known services, observer list, and the
+     * indexing structures used to resolve services by name at runtime.
+     */
     typedef struct ZOO_SMB_SERVICE_MANAGER_STRUCT* ZOO_SMB_SERVICE_MANAGER_HANDLE;
 
     /**

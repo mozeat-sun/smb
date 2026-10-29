@@ -2,11 +2,11 @@
 
 ## A Note
 
-This document captures significant features and fixes to the Unity project core source files 
-and scripts. More detail can be found in the history on Github. 
+This document captures significant features and fixes to the Unity project core source files
+and scripts. More detail can be found in the history on Github.
 
 This project is now tracking changes in more detail. Previous releases get less detailed as
-we move back in histroy. 
+we move back in histroy.
 
 Prior to 2012, the project was hosted on SourceForge.net
 Prior to 2008, the project was an internal project and not released to the public.
@@ -16,7 +16,7 @@ Prior to 2008, the project was an internal project and not released to the publi
 ### Unity 2.6.1 (Jan 2025)
 
 New Features:
-  
+
   - Add `-n` comand line option as strict matcher again
 
 Significant Bugfixes:
@@ -33,14 +33,14 @@ Other:
 
 New Features:
 
-  - Fill out missing variations of arrays, within, etc. 
+  - Fill out missing variations of arrays, within, etc.
   - Add `TEST_PRINTF()`
   - Add `TEST_MATRIX()` and `TEST_RANGE()` options and documentation
   - Add support for searching `TEST_SOURCE_FILE()` for determining test dependencies
   - Add Unity BDD plugin
   - Add `UNITY_INCLUDE_EXEC_TIME` option to report test times
   - Allow user to override test abort underlying mechanism
-  - Add `NOT_EQUAL*` and `NOT_WITHIN*` checks for floats and doubles 
+  - Add `NOT_EQUAL*` and `NOT_WITHIN*` checks for floats and doubles
 
 Significant Bugfixes:
 

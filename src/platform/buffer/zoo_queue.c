@@ -63,29 +63,29 @@ typedef struct ZOO_QUEUE_STRUCT
 /**
  * @brief Compare messages based on strategy
  * @param a First message node
- * @param b Second message node  
+ * @param b Second message node
  * @param strategy Comparison strategy
  * @return -1 if a < b, 0 if a == b, 1 if a > b
  */
 static ZOO_INT32 compare_messages(void* a, void* b, ZOO_INT32 strategy)
 {
     if (!a || !b) return 0;
-    
+
     QUEUE_NODE_STRUCT* node_a = (QUEUE_NODE_STRUCT*)a;
     QUEUE_NODE_STRUCT* node_b = (QUEUE_NODE_STRUCT*)b;
-    
+
     switch (strategy)
     {
         case ZOO_QUEUE_SORT_STRATEGY_PRIORITY:
             if (node_a->priority < node_b->priority) return -1;
             if (node_a->priority > node_b->priority) return 1;
             return 0;
-            
+
         case ZOO_QUEUE_SORT_STRATEGY_TIMESTAMP:
             if (node_a->arrived_timestamp < node_b->arrived_timestamp) return -1;
             if (node_a->arrived_timestamp > node_b->arrived_timestamp) return 1;
             return 0;
-            
+
         case ZOO_QUEUE_SORT_STRATEGY_FIFO:
         default:
             return 0; // FIFO maintains insertion order
@@ -106,10 +106,10 @@ static void notify_observers(
     ZOO_QUEUED_HANDLER handler)
 {
     if (!queue || !queue->observers) return;
-    
+
     ZOO_MUTEX_LOCK(&queue->observers_mutex);
     ZOO_SIZE_T observer_count = zoo_list_size(queue->observers);
-    
+
     for (ZOO_SIZE_T i = 0; i < observer_count; i++)
     {
         QUEUE_OBSERVER_STRUCT* observer = (QUEUE_OBSERVER_STRUCT*)zoo_list_at(queue->observers, i);
@@ -209,7 +209,7 @@ void zoo_destroy_queue(ZOO_QUEUE_HANDLE queue_handle)
     if (queue->messages)
     {
         ZOO_MUTEX_LOCK(&queue->messages_mutex);
-        
+
         // Free all message nodes
         ZOO_SIZE_T size = zoo_list_size(queue->messages);
         for (ZOO_SIZE_T i = 0; i < size; i++)
@@ -220,7 +220,7 @@ void zoo_destroy_queue(ZOO_QUEUE_HANDLE queue_handle)
                 zoo_free_to_pool(node);
             }
         }
-        
+
         zoo_list_destroy(queue->messages);
         ZOO_MUTEX_UNLOCK(&queue->messages_mutex);
     }
@@ -229,7 +229,7 @@ void zoo_destroy_queue(ZOO_QUEUE_HANDLE queue_handle)
     if (queue->observers)
     {
         ZOO_MUTEX_LOCK(&queue->observers_mutex);
-        
+
         // Free all observer nodes
         ZOO_SIZE_T size = zoo_list_size(queue->observers);
         for (ZOO_SIZE_T i = 0; i < size; i++)
@@ -240,7 +240,7 @@ void zoo_destroy_queue(ZOO_QUEUE_HANDLE queue_handle)
                 zoo_free_to_pool(observer);
             }
         }
-        
+
         zoo_list_destroy(queue->observers);
         ZOO_MUTEX_UNLOCK(&queue->observers_mutex);
     }
@@ -325,7 +325,7 @@ ZOO_BOOL zoo_queue_enqueue(
  * @brief Dequeue a message from the message queue
  * @param queue_handle Handle to the message queue
  * @param[out] msg Pointer to store message data
- * @param[out] context Pointer to store message context  
+ * @param[out] context Pointer to store message context
  * @param[out] handler Pointer to store message handler
  * @param[out] user_data Pointer to store user data
  * @param block_if_empty Whether to block if queue is empty
@@ -348,7 +348,7 @@ bool zoo_queue_dequeue(
     ZOO_MUTEX_LOCK(&queue->messages_mutex);
 
     // Wait for messages if blocking is enabled
-    while (queue->messages && zoo_list_size(queue->messages) == 0 && 
+    while (queue->messages && zoo_list_size(queue->messages) == 0 &&
            block_if_empty && !ZOO_ATOMIC_LOAD(&queue->exit_flag))
     {
         ZOO_COND_WAIT(&queue->cond, &queue->messages_mutex);
@@ -394,12 +394,12 @@ void zoo_queue_exit_blocking(ZOO_QUEUE_HANDLE queue_handle)
     }
 
     ZOO_QUEUE_STRUCT* queue = (ZOO_QUEUE_STRUCT*)queue_handle;
-    
+
     ZOO_MUTEX_LOCK(&queue->messages_mutex);
     ZOO_ATOMIC_STORE(&queue->exit_flag, ZOO_TRUE);
     ZOO_COND_BROADCAST(&queue->cond);
     ZOO_MUTEX_UNLOCK(&queue->messages_mutex);
-    
+
     ZOO_SLEEP_MS(200);
 }
 
@@ -584,7 +584,7 @@ static ZOO_SIZE_T partition(void** nodes, ZOO_SIZE_T low, ZOO_SIZE_T high, ZOO_I
     void* temp = nodes[i];
     nodes[i] = nodes[high];
     nodes[high] = temp;
-    
+
     return i;
 }
 

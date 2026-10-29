@@ -95,21 +95,21 @@ void tearDown(void)
 void test_thread_pool_creation(void)
 {
     printf("Testing thread pool creation...\n");
-    
+
     ZOO_THREAD_POOL_HANDLE pool = zoo_create_thread_pool(4, 10);
     TEST_ASSERT_NOT_NULL_MESSAGE(pool, "Thread pool creation should succeed");
-    
+
     zoo_destroy_thread_pool(ZOO_TRUE);
 }
 
 void test_thread_pool_creation_invalid_params(void)
 {
     printf("Testing thread pool creation with invalid parameters...\n");
-    
+
     // Test with zero threads
     ZOO_THREAD_POOL_HANDLE pool1 = zoo_create_thread_pool(0, 10);
     TEST_ASSERT_NULL_MESSAGE(pool1, "Thread pool creation with 0 threads should fail");
-    
+
     // Test with zero queue size
     ZOO_THREAD_POOL_HANDLE pool2 = zoo_create_thread_pool(4, 0);
     TEST_ASSERT_NULL_MESSAGE(pool2, "Thread pool creation with 0 queue size should fail");
@@ -118,10 +118,10 @@ void test_thread_pool_creation_invalid_params(void)
 void test_simple_task_submission(void)
 {
     printf("Testing simple task submission...\n");
-    
+
     ZOO_THREAD_POOL_HANDLE pool = zoo_create_thread_pool(2, 5);
     TEST_ASSERT_NOT_NULL_MESSAGE(pool, "Thread pool creation should succeed");
-    
+
     int test_data = 0;
     ZOO_ERROR_TYPE result = zoo_thread_pool_submit_task(
         "simple_test_task",
@@ -130,38 +130,38 @@ void test_simple_task_submission(void)
         &test_data,
         ZOO_TRUE
     );
-    
+
     TEST_ASSERT_EQUAL_MESSAGE(ZOO_OK, result, "Task submission should succeed");
-    
+
     // Wait a bit for task execution
     usleep(50000); // 50ms
-    
+
     TEST_ASSERT_EQUAL_MESSAGE(1, test_data, "Task should have executed and incremented data");
     TEST_ASSERT_EQUAL_MESSAGE(1, task_counter, "Task counter should be incremented");
-    
+
     zoo_destroy_thread_pool(ZOO_TRUE);
 }
 
 void test_multiple_task_submission(void)
 {
     printf("Testing multiple task submission...\n");
-    
+
     ZOO_THREAD_POOL_HANDLE pool = zoo_create_thread_pool(2, 10);
     TEST_ASSERT_NOT_NULL_MESSAGE(pool, "Thread pool creation should succeed");
-    
+
     const int num_tasks = 5;
     int test_data[num_tasks];
-    
+
     // Initialize test data
     for (int i = 0; i < num_tasks; i++) {
         test_data[i] = 0;
     }
-    
+
     // Submit multiple tasks
     for (int i = 0; i < num_tasks; i++) {
         char task_name[32];
         snprintf(task_name, sizeof(task_name), "task_%d", i);
-        
+
         ZOO_ERROR_TYPE result = zoo_thread_pool_submit_task(
             task_name,
             simple_task,
@@ -169,30 +169,30 @@ void test_multiple_task_submission(void)
             &test_data[i],
             ZOO_TRUE
         );
-        
+
         TEST_ASSERT_EQUAL_MESSAGE(ZOO_OK, result, "Each task submission should succeed");
     }
-    
+
     // Wait for all tasks to complete
     usleep(100000); // 100ms
-    
+
     // Verify all tasks executed
     for (int i = 0; i < num_tasks; i++) {
         TEST_ASSERT_EQUAL_MESSAGE(1, test_data[i], "Each task should have executed");
     }
-    
+
     TEST_ASSERT_EQUAL_MESSAGE(num_tasks, task_counter, "All tasks should have been counted");
-    
+
     zoo_destroy_thread_pool(ZOO_TRUE);
 }
 
 void test_task_with_callback(void)
 {
     printf("Testing task with callback...\n");
-    
+
     ZOO_THREAD_POOL_HANDLE pool = zoo_create_thread_pool(2, 5);
     TEST_ASSERT_NOT_NULL_MESSAGE(pool, "Thread pool creation should succeed");
-    
+
     int test_data = 0;
     ZOO_ERROR_TYPE result = zoo_thread_pool_submit_task_ex(
         "task_with_callback",
@@ -204,26 +204,26 @@ void test_task_with_callback(void)
         NULL,
         ZOO_TRUE
     );
-    
+
     TEST_ASSERT_EQUAL_MESSAGE(ZOO_OK, result, "Task submission with callback should succeed");
-    
+
     // Wait for task and callback execution
     usleep(100000); // 100ms
-    
+
     TEST_ASSERT_EQUAL_MESSAGE(1, test_data, "Task should have executed");
     TEST_ASSERT_EQUAL_MESSAGE(1, task_counter, "Task counter should be incremented");
     TEST_ASSERT_EQUAL_MESSAGE(1, callback_counter, "Callback should have executed");
-    
+
     zoo_destroy_thread_pool(ZOO_TRUE);
 }
 
 void test_null_task_function(void)
 {
     printf("Testing NULL task function...\n");
-    
+
     ZOO_THREAD_POOL_HANDLE pool = zoo_create_thread_pool(2, 5);
     TEST_ASSERT_NOT_NULL_MESSAGE(pool, "Thread pool creation should succeed");
-    
+
     ZOO_ERROR_TYPE result = zoo_thread_pool_submit_task(
         "null_task",
         NULL,
@@ -231,19 +231,19 @@ void test_null_task_function(void)
         NULL,
         ZOO_TRUE
     );
-    
+
     TEST_ASSERT_NOT_EQUAL_MESSAGE(ZOO_OK, result, "NULL task function should fail");
-    
+
     zoo_destroy_thread_pool(ZOO_TRUE);
 }
 
 void test_thread_pool_destruction(void)
 {
     printf("Testing thread pool destruction...\n");
-    
+
     ZOO_THREAD_POOL_HANDLE pool = zoo_create_thread_pool(2, 5);
     TEST_ASSERT_NOT_NULL_MESSAGE(pool, "Thread pool creation should succeed");
-    
+
     // Submit some tasks
     for (int i = 0; i < 3; i++) {
         zoo_thread_pool_submit_task(
@@ -254,10 +254,10 @@ void test_thread_pool_destruction(void)
             ZOO_FALSE
         );
     }
-    
+
     // Graceful destruction should wait for tasks to complete
     zoo_destroy_thread_pool(ZOO_TRUE);
-    
+
     // After graceful destruction, task counter should reflect completed tasks
     printf("Task counter after graceful destruction: %d\n", task_counter);
     TEST_ASSERT_GREATER_OR_EQUAL_MESSAGE(0, task_counter, "Some tasks should have completed");

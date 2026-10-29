@@ -317,7 +317,7 @@ void test_ObserverTest(void)
 int main(void)
 {
     UNITY_BEGIN();
-    
+
     RUN_TEST(test_InitializationTest);
     RUN_TEST(test_InvalidParametersTest);
     RUN_TEST(test_ServerStartStopTest);
@@ -326,6 +326,6 @@ int main(void)
     RUN_TEST(test_ErrorConditionsTest);
     RUN_TEST(test_LargeMessageTest);
     RUN_TEST(test_ObserverTest);
-    
+
     return UNITY_END();
 }
