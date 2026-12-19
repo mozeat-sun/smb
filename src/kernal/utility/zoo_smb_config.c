@@ -84,6 +84,20 @@ static const ZOO_SMB_CONFIG_STRUCT ZOO_SMB_CONFIG_DEFAULT = {
         .from_transport_type = 0,
         .to_transport_type = 0
     },
+    .mqtt = {
+        .enabled = ZOO_FALSE,
+        .broker_address = "127.0.0.1",
+        .broker_port = 1883,
+        .client_id = "",
+        .username = "",
+        .password = "",
+        .topic_prefix = "smb",
+        .keepalive_seconds = 30,
+        .reconnect_interval_ms = 1000,
+        .connect_timeout_ms = 5000,
+        .default_qos = 1,
+        .clean_session = ZOO_FALSE
+    },
     .sys = {
         .default_thread_numbers = 4,
         .max_thread_queue_size = 128,
@@ -759,6 +773,28 @@ static void load_bridge_config(config_t* cfg, ZOO_SMB_CONFIG_STRUCT* config)
     // printf removed
 }
 
+static void load_mqtt_config(config_t* cfg, ZOO_SMB_CONFIG_STRUCT* config)
+{
+    config_setting_t* section = config_lookup(cfg, "mqtt");
+    if (!section)
+        return;
+
+    config->mqtt.enabled = get_config_bool(section, "enabled", config->mqtt.enabled);
+    load_string_setting(section, "broker_address", config->mqtt.broker_address, sizeof(config->mqtt.broker_address));
+    config->mqtt.broker_port = (uint16_t)get_config_int(section, "broker_port", config->mqtt.broker_port);
+    load_string_setting(section, "client_id", config->mqtt.client_id, sizeof(config->mqtt.client_id));
+    load_string_setting(section, "username", config->mqtt.username, sizeof(config->mqtt.username));
+    load_string_setting(section, "password", config->mqtt.password, sizeof(config->mqtt.password));
+    load_string_setting(section, "topic_prefix", config->mqtt.topic_prefix, sizeof(config->mqtt.topic_prefix));
+    config->mqtt.keepalive_seconds = (uint16_t)get_config_int(section, "keepalive_seconds", config->mqtt.keepalive_seconds);
+    config->mqtt.reconnect_interval_ms = (uint32_t)get_config_int(
+        section, "reconnect_interval_ms", (int)config->mqtt.reconnect_interval_ms);
+    config->mqtt.connect_timeout_ms = (uint32_t)get_config_int(
+        section, "connect_timeout_ms", (int)config->mqtt.connect_timeout_ms);
+    config->mqtt.default_qos = (uint8_t)get_config_int(section, "default_qos", config->mqtt.default_qos);
+    config->mqtt.clean_session = get_config_bool(section, "clean_session", config->mqtt.clean_session);
+}
+
 /**
  * @brief Load all supported configuration sections into target config.
  * @param cfg Parsed libconfig object.
@@ -778,6 +814,7 @@ static void load_config_sections(config_t* cfg, ZOO_SMB_CONFIG_STRUCT* config)
     load_sys_config(cfg, config);
     load_log_config(cfg, config);
     load_bridge_config(cfg, config);
+    load_mqtt_config(cfg, config);
 }
 
 /**
@@ -939,6 +976,36 @@ static void create_bridge_section(config_setting_t* root)
                            ZOO_SMB_CONFIG_DEFAULT.bridge.to_transport_type);
 }
 
+static void create_mqtt_section(config_setting_t* root)
+{
+    config_setting_t* section = config_setting_add(root, "mqtt", CONFIG_TYPE_GROUP);
+
+    config_setting_set_bool(config_setting_add(section, "enabled", CONFIG_TYPE_BOOL),
+                            ZOO_SMB_CONFIG_DEFAULT.mqtt.enabled);
+    config_setting_set_string(config_setting_add(section, "broker_address", CONFIG_TYPE_STRING),
+                              ZOO_SMB_CONFIG_DEFAULT.mqtt.broker_address);
+    config_setting_set_int(config_setting_add(section, "broker_port", CONFIG_TYPE_INT),
+                           ZOO_SMB_CONFIG_DEFAULT.mqtt.broker_port);
+    config_setting_set_string(config_setting_add(section, "client_id", CONFIG_TYPE_STRING),
+                              ZOO_SMB_CONFIG_DEFAULT.mqtt.client_id);
+    config_setting_set_string(config_setting_add(section, "username", CONFIG_TYPE_STRING),
+                              ZOO_SMB_CONFIG_DEFAULT.mqtt.username);
+    config_setting_set_string(config_setting_add(section, "password", CONFIG_TYPE_STRING),
+                              ZOO_SMB_CONFIG_DEFAULT.mqtt.password);
+    config_setting_set_string(config_setting_add(section, "topic_prefix", CONFIG_TYPE_STRING),
+                              ZOO_SMB_CONFIG_DEFAULT.mqtt.topic_prefix);
+    config_setting_set_int(config_setting_add(section, "keepalive_seconds", CONFIG_TYPE_INT),
+                           ZOO_SMB_CONFIG_DEFAULT.mqtt.keepalive_seconds);
+    config_setting_set_int(config_setting_add(section, "reconnect_interval_ms", CONFIG_TYPE_INT),
+                           (int)ZOO_SMB_CONFIG_DEFAULT.mqtt.reconnect_interval_ms);
+    config_setting_set_int(config_setting_add(section, "connect_timeout_ms", CONFIG_TYPE_INT),
+                           (int)ZOO_SMB_CONFIG_DEFAULT.mqtt.connect_timeout_ms);
+    config_setting_set_int(config_setting_add(section, "default_qos", CONFIG_TYPE_INT),
+                           ZOO_SMB_CONFIG_DEFAULT.mqtt.default_qos);
+    config_setting_set_bool(config_setting_add(section, "clean_session", CONFIG_TYPE_BOOL),
+                            ZOO_SMB_CONFIG_DEFAULT.mqtt.clean_session);
+}
+
 /**
  * @brief Load configuration from file using libconfig library
  * @param config Configuration structure to populate
@@ -1026,6 +1093,7 @@ static ZOO_BOOL create_default_config_file(const char* file_path)
     create_sys_section(root);
     create_log_section(root);
     create_bridge_section(root);
+    create_mqtt_section(root);
 
     ZOO_BOOL success = (config_write_file(&cfg, file_path) == CONFIG_TRUE);
     if (!success)
@@ -1054,6 +1122,20 @@ static ZOO_ERROR_TYPE validate_config(void)
         // printf removed
         return ZOO_SMB_ERROR_INVALID_PARAM;
     }
+
+    if (g_smb_config.mqtt.default_qos > 1)
+    {
+        ZOO_LOG_WARN("Invalid MQTT QoS %u; using QoS 1", g_smb_config.mqtt.default_qos);
+        g_smb_config.mqtt.default_qos = 1;
+    }
+    if (g_smb_config.mqtt.broker_port == 0)
+        g_smb_config.mqtt.broker_port = 1883;
+    if (g_smb_config.mqtt.keepalive_seconds == 0)
+        g_smb_config.mqtt.keepalive_seconds = 30;
+    if (g_smb_config.mqtt.reconnect_interval_ms == 0)
+        g_smb_config.mqtt.reconnect_interval_ms = 1000;
+    if (g_smb_config.mqtt.connect_timeout_ms == 0)
+        g_smb_config.mqtt.connect_timeout_ms = 5000;
 
     // System configuration corrections
     if (g_smb_config.sys.default_thread_numbers == 0)
@@ -1183,6 +1265,13 @@ static void log_config_summary(void)
     ZOO_LOG_INFO("  interface: %s", g_smb_config.multicast.interface);
     ZOO_LOG_INFO("  loopback: %s", g_smb_config.multicast.loopback ? "ZOO_TRUE" : "ZOO_FALSE");
     log_transport_capability_matrix();
+
+    ZOO_LOG_INFO("MQTT Configuration:");
+    ZOO_LOG_INFO("  enabled: %s", g_smb_config.mqtt.enabled ? "ZOO_TRUE" : "ZOO_FALSE");
+    ZOO_LOG_INFO("  broker: %s:%u", g_smb_config.mqtt.broker_address,
+                 g_smb_config.mqtt.broker_port);
+    ZOO_LOG_INFO("  topic_prefix: %s", g_smb_config.mqtt.topic_prefix);
+    ZOO_LOG_INFO("  default_qos: %u", g_smb_config.mqtt.default_qos);
 
     // System configuration
     ZOO_LOG_INFO("System Configuration:");

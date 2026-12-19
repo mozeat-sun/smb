@@ -15,6 +15,9 @@
 #include "zoo_smb_transport_udp_broadcast.h"
 #include "zoo_smb_transport_tcp.h"
 #include "zoo_smb_transport_shm.h"
+#if ZOO_SMB_MQTT_ENABLED
+#include "zoo_smb_transport_mqtt.h"
+#endif
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -153,6 +156,11 @@ static ZOO_ERROR_TYPE zoo_smb_transport_init_impl(ZOO_SMB_TRANSPORT_STRUCT* tran
         case ZOO_SMB_TRANSPORT_TYPE_SHM:
             zoo_smb_transport_shm_init();
             break;
+#if ZOO_SMB_MQTT_ENABLED
+        case ZOO_SMB_TRANSPORT_TYPE_MQTT:
+            zoo_smb_transport_mqtt_init();
+            break;
+#endif
         default:
             ZOO_LOG_ERROR("Unsupported transport type %d", config->type);
             return ZOO_SMB_ERROR_NOT_SUPPORTED;

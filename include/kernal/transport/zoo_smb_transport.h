@@ -22,6 +22,7 @@ extern "C"
 
 #include "zoo_util.h"
 #include "zoo_smb_transport_observer.h"
+#include "zoo_smb_config.h"
 #include "zoo_list.h"
 #include <pthread.h>
 
@@ -71,6 +72,7 @@ extern "C"
         ZOO_BOOL is_server;                             /**< Indicates if the transport instance is a server */
         uint8_t retry_interval_s;                   /**< Retry interval in seconds for reconnection attempts */
         uint32_t max_send_attempts;                 /**< Maximum number of send attempts */
+        MQTT_CONFIG_STRUCT mqtt;                    /**< MQTT backend profile copied from global configuration */
     } ZOO_SMB_TRANSPORT_CONFIG_STRUCT;
 
     // Connection states

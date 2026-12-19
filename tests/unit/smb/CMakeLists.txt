@@ -75,6 +75,10 @@ function(zoo_add_smb_unit_test target_name source_file)
     )
 endfunction()
 
+if(ZOO_SMB_ENABLE_MQTT)
+    zoo_add_smb_unit_test(test_zoo_smb_transport_mqtt_unit test_zoo_smb_transport_mqtt.c)
+endif()
+
 # ==============================================================================
 # Session manager, assurance, and runtime assurance (existing registered tests)
 # ==============================================================================

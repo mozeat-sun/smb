@@ -13,6 +13,10 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
     ${CMAKE_CURRENT_SOURCE_DIR}/*.c
 )
 
+if(NOT ZOO_SMB_ENABLE_MQTT)
+    list(FILTER SOURCES EXCLUDE REGEX ".*/zoo_smb_transport_mqtt\\.c$")
+endif()
+
 # Domain implementation sources are selected explicitly by profile and are
 # excluded from the baseline source glob to prevent accidental cross-domain
 # linkage when domain folders are introduced.
@@ -33,6 +37,7 @@ target_compile_definitions(zoo_smb_static PRIVATE
     _GNU_SOURCE
     _POSIX_C_SOURCE=200809L
     ZOO_DOMAIN_PROFILE_${ZOO_DOMAIN_PROFILE}=1
+    ZOO_SMB_MQTT_ENABLED=$<BOOL:${ZOO_SMB_ENABLE_MQTT}>
 )
 target_compile_options(zoo_smb_static PRIVATE -Wno-pedantic -Wno-unused-value)
 target_include_directories(zoo_smb_static PUBLIC
@@ -75,6 +80,7 @@ target_compile_definitions(zoo_smb_shared PRIVATE
     _GNU_SOURCE
     _POSIX_C_SOURCE=200809L
     ZOO_DOMAIN_PROFILE_${ZOO_DOMAIN_PROFILE}=1
+    ZOO_SMB_MQTT_ENABLED=$<BOOL:${ZOO_SMB_ENABLE_MQTT}>
 )
 target_compile_options(zoo_smb_shared PRIVATE -Wno-pedantic -Wno-unused-value)
 target_include_directories(zoo_smb_shared PUBLIC

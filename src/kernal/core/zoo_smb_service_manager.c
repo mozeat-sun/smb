@@ -492,6 +492,45 @@ ZOO_SMB_SERVICE_HANDLE zoo_smb_service_manager_make_service(
 {
     ZOO_SMB_SERVICE_TYPE_ENUM service_type = ZOO_SMB_SERVICE_TYPE_MAX;
     ZOO_SMB_TRANSPORT_TYPE_ENUM lookup_transport = node->transport_type;
+#if ZOO_SMB_MQTT_ENABLED
+    if (node->transport_type == ZOO_SMB_TRANSPORT_TYPE_MQTT)
+    {
+        if (!manager || !manager->config || !manager->config->mqtt.enabled)
+        {
+            ZOO_LOG_ERROR("MQTT transport requested while MQTT configuration is disabled");
+            return NULL;
+        }
+
+        if (node->node_type == ZOO_SMB_NODE_TYPE_PUBLISHER)
+            service_type = ZOO_SMB_SERVICE_TYPE_BROADCAST;
+        else if (node->node_type == ZOO_SMB_NODE_TYPE_SUBSCRIBER)
+            service_type = ZOO_SMB_SERVICE_TYPE_REGISTRATION;
+        else
+            return NULL;
+
+        ZOO_SMB_SERVICE_HANDLE service =
+            manager_find_service(manager->service_list[service_type], node->target, node->topic, lookup_transport);
+        if (!service)
+        {
+            service = zoo_smb_create_service(
+                service_type,
+                node->target,
+                node->topic,
+                manager->config->mqtt.broker_address,
+                manager->config->mqtt.broker_port,
+                NULL,
+                0,
+                ZOO_SMB_TRANSPORT_TYPE_MQTT,
+                0);
+            if (service)
+            {
+                service->is_server = ZOO_FALSE;
+                zoo_list_push_back(manager->service_list[service_type], service);
+            }
+        }
+        return service;
+    }
+#endif
     if (node->node_type == ZOO_SMB_NODE_TYPE_SERVER || node->node_type == ZOO_SMB_NODE_TYPE_PUBLISHER)
     {
         service_type = ZOO_SMB_SERVICE_TYPE_BROADCAST;

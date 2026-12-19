@@ -288,6 +288,13 @@ static TRANSPORT_SELECTION_RESULT_STRUCT resolve_transport_selection(
         return out;
     }
 
+    if (service->transport_type == ZOO_SMB_TRANSPORT_TYPE_MQTT)
+    {
+        snprintf(out.reason, sizeof(out.reason), "mqtt-explicit");
+        out.latency_us = transport_now_monotonic_us() - begin_us;
+        return out;
+    }
+
     if (service->transport_type == ZOO_SMB_TRANSPORT_TYPE_SHM)
     {
         snprintf(out.reason, sizeof(out.reason), "explicit-shm-service");
@@ -998,6 +1005,7 @@ static void init_transport_config(
     strncpy(config->name, service->name, sizeof(config->name) - 1);
     config->name[sizeof(config->name) - 1] = '\0';
     config->max_send_attempts = 3;  // Default maximum send attempts
+    config->mqtt = global_config->mqtt;
     snprintf(config->multicast_address, sizeof(config->multicast_address), "%s", service->multicast_address);
     config->multicast_address[MAX_TRANSPORT_ADDRESS_LENGTH - 1] = '\0';  // Ensure null-termination
     config->multicast_port = service->multicast_port;

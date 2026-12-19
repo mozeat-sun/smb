@@ -53,8 +53,9 @@ extern "C"
         ZOO_SMB_TRANSPORT_TYPE_UDP_BROADCAST = 2,
         ZOO_SMB_TRANSPORT_TYPE_TCP = 3,
         ZOO_SMB_TRANSPORT_TYPE_SHM = 4,
+        ZOO_SMB_TRANSPORT_TYPE_MQTT = 5,
         ZOO_SMB_TRANSPORT_TYPE_DEFAULT = ZOO_SMB_TRANSPORT_TYPE_UDP, /**< Default transport type */
-        ZOO_SMB_TRANSPORT_TYPE_MAX = 5,
+        ZOO_SMB_TRANSPORT_TYPE_MAX = 6,
     } ZOO_SMB_TRANSPORT_TYPE_ENUM;
 
     /**
@@ -92,6 +93,7 @@ extern "C"
     (type) == ZOO_SMB_TRANSPORT_TYPE_UDP ? "UDP" : (type) == ZOO_SMB_TRANSPORT_TYPE_UDP_BROADCAST ? "UDP_BROADCAST" \
                                                : (type) == ZOO_SMB_TRANSPORT_TYPE_TCP             ? "TCP"           \
                                                : (type) == ZOO_SMB_TRANSPORT_TYPE_SHM             ? "SHM"           \
+                                               : (type) == ZOO_SMB_TRANSPORT_TYPE_MQTT            ? "MQTT"          \
                                                : (type) == ZOO_SMB_TRANSPORT_TYPE_MIN             ? "MIN"           \
                                                : (type) == ZOO_SMB_TRANSPORT_TYPE_MAX             ? "MAX"           \
                                                                                                   : "UNKNOWN")

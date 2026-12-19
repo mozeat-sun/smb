@@ -38,6 +38,25 @@ extern "C"
  */
 #define ZOO_SMB_MEMORY_LOW_WATERMARK_PCT_DEFAULT 70U
     /**
+     * @brief Optional MQTT client transport profile.
+     */
+    typedef struct
+    {
+        ZOO_BOOL enabled;               /**< Enable MQTT service registration */
+        char broker_address[128];       /**< MQTT broker hostname or IPv4 address */
+        uint16_t broker_port;           /**< MQTT broker TCP port */
+        char client_id[128];            /**< Stable MQTT client identifier; transport name is used when empty */
+        char username[128];             /**< Optional MQTT username */
+        char password[128];             /**< Optional MQTT password */
+        char topic_prefix[128];         /**< Optional prefix prepended to SMB topics */
+        uint16_t keepalive_seconds;     /**< MQTT keepalive interval */
+        uint32_t reconnect_interval_ms; /**< Reconnect delay after a broken connection */
+        uint32_t connect_timeout_ms;    /**< Broker connection and CONNACK timeout */
+        uint8_t default_qos;            /**< MQTT publication/subscription QoS, 0 or 1 */
+        ZOO_BOOL clean_session;        /**< Request a clean MQTT session */
+    } MQTT_CONFIG_STRUCT;
+
+    /**
      * @struct LOCAL_MACHINE_CONFIG_STRUCT
      * @brief Local routing endpoint binding information.
      */
@@ -147,6 +166,7 @@ extern "C"
         MULTICAST_CONFIG_STRUCT multicast;         /**< Multicast configuration */
         LOG_CONFIG_STRUCT log;                     /**< Log configuration */
         BRIDGE_CONFIG_STRUCT bridge;               /**< Bridge configuration */
+        MQTT_CONFIG_STRUCT mqtt;                   /**< Optional MQTT transport configuration */
         SYS_CONFIG_STRUCT sys;                     /**< System configuration */
     } ZOO_SMB_CONFIG_STRUCT;
 
