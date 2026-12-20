@@ -596,3 +596,51 @@ ZOO_ERROR_TYPE zoo_smb_send_message(IN const ZOO_SMB_NODE_HANDLE node,
     ZOO_SMB_RULE_HANDLE rule = zoo_smb_rule_manager_get_rule(_RULE_MANAGER_, node->rule_name);
     return zoo_smb_routing_engine_handle_route_message(_ROUTING_ENGINE_, rule, msg, receiver, delete_after_send);
 }
+
+/**
+ * @brief Sends a message synchronously through the node's transport.
+ *
+ * Bypasses the shared routing queue so callbacks running on the routing
+ * dispatcher (such as PUBACK) cannot block on queue saturation.
+ */
+ZOO_ERROR_TYPE zoo_smb_send_message_direct(IN const ZOO_SMB_NODE_HANDLE node,
+                                               IN const ZOO_SMB_MSG_STRUCT* msg,
+                                               IN const char* receiver_name,
+                                               IN ZOO_BOOL delete_after_send)
+{
+    if (!(__SMB__)->is_running)
+    {
+        ZOO_LOG_ERROR("SMB instance is not running, cannot route message.");
+        return ZOO_SMB_ERROR_NOT_INITIALIZED;
+    }
+
+    if (!node || !msg)
+    {
+        return ZOO_SMB_ERROR_INVALID_PARAM;
+    }
+
+    if (!node->active)
+    {
+        ZOO_ERROR_TYPE associate_result = make_node_associate_with_bus(g_smb_instance, node);
+        if (associate_result != ZOO_SMB_OK)
+        {
+            return associate_result;
+        }
+    }
+
+    ZOO_SMB_RULE_HANDLE rule = zoo_smb_rule_manager_get_rule(_RULE_MANAGER_, node->rule_name);
+    if (!rule || !rule->transport)
+    {
+        return ZOO_SMB_ERROR_INVALID_PARAM;
+    }
+
+    ZOO_ERROR_TYPE result = zoo_smb_transport_manager_send_message(
+        _TRANSPORT_MANAGER_, rule->transport, msg, receiver_name);
+
+    if (delete_after_send)
+    {
+        zoo_smb_destroy_message((ZOO_SMB_MSG_STRUCT*)msg);
+    }
+
+    return result;
+}

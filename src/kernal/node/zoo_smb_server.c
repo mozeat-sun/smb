@@ -91,7 +91,7 @@ static void server_on_handle_REPLACK_msg_cb(void* context, const void* msg, ZOO_
                       message->header.request_id,
                       message->header.sender);
     ZOO_SMB_QOS_POLICY_HANDLE qos_policy = zoo_smb_qos_get_policy(server->qos_entity);
-    if (qos_policy && qos_policy->reliability_enabled)
+    if (zoo_smb_qos_policy_requires_ack(qos_policy))
     {
         ZOO_SMB_QOS_CTX_HANDLE qos_ctx = zoo_smb_qos_get_ctx(server->qos_entity);
         zoo_smb_qos_ctx_set_msg_status(qos_ctx, message->header.request_id, ZOO_SMB_MSG_ST_ACKED);
@@ -119,7 +119,7 @@ static void server_on_handle_REQ_msg_cb(void* context, const void* msg, ZOO_USIZ
     ZOO_SMB_SERVER_STRUCT* server = (ZOO_SMB_SERVER_STRUCT*)context;
     ZOO_SMB_MSG_STRUCT* message = (ZOO_SMB_MSG_STRUCT*)msg;
     ZOO_SMB_QOS_POLICY_HANDLE qos_policy = zoo_smb_qos_get_policy(server->qos_entity);
-    if (qos_policy && qos_policy->reliability_enabled)
+    if (zoo_smb_qos_policy_requires_ack(qos_policy))
     {
         server_send_request_ack(
             server, message->header.msg_id, message->header.request_id, message->header.sender);
@@ -289,17 +289,17 @@ ZOO_ERROR_T zoo_smb_server_send_reply(
         return ZOO_SMB_ERROR_OUT_OF_MEMORY;
     }
 
-    ZOO_BOOL delete_message_after_send = ZOO_TRUE;
+    /* The routing engine owns the message once it is enqueued. QoS state tracking
+     * records lifecycle status only and must not retain the message payload. */
     ZOO_SMB_QOS_POLICY_HANDLE qos_policy = zoo_smb_qos_get_policy(server->qos_entity);
-    if (qos_policy && qos_policy->reliability_enabled)
+    if (zoo_smb_qos_policy_requires_ack(qos_policy))
     {
-        delete_message_after_send = ZOO_FALSE;
         ZOO_SMB_QOS_CTX_HANDLE qos_ctx = zoo_smb_qos_get_ctx(server->qos_entity);
-        zoo_smb_qos_ctx_set_state(qos_ctx, repl_msg->header.request_id, ZOO_SMB_MSG_ST_CREATED, repl_msg);
+        zoo_smb_qos_ctx_set_state(qos_ctx, repl_msg->header.request_id, ZOO_SMB_MSG_ST_CREATED, NULL);
     }
 
     ZOO_LOG_INFO("receiver:%s, topic:%s, msg_id: %u, payload_size: %zu", receiver, server->node->topic, msg_id, payload_size);
-    return zoo_smb_send_message(server->node, repl_msg, receiver, delete_message_after_send);
+    return zoo_smb_send_message(server->node, repl_msg, receiver, ZOO_TRUE);
 }
 
 /**

@@ -61,6 +61,57 @@ static const ZOO_UINT32 crc32_table[256] = {
     0xB40BBE37, 0xC30C8EA1, 0x5A05DF1B, 0x2D02EF8D
 };
 
+#include <string.h>
+#include <stdatomic.h>
+
+#if !defined(__BYTE_ORDER__) || (__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+#define ZOO_CRC32_SLICE8_LITTLE_ENDIAN 1
+#else
+#define ZOO_CRC32_SLICE8_LITTLE_ENDIAN 0
+#endif
+
+static ZOO_UINT32 crc32_tables[8][256];
+static atomic_flag crc32_init_lock = ATOMIC_FLAG_INIT;
+static atomic_int crc32_tables_ready = 0;
+
+/**
+ * @brief Build the slicing-by-8 lookup tables from the base table.
+ *
+ * Initialization is idempotent and guarded by an atomic flag so concurrent
+ * callers can compute CRCs safely.
+ */
+static void crc32_init_tables(void)
+{
+    if (atomic_load_explicit(&crc32_tables_ready, memory_order_acquire))
+    {
+        return;
+    }
+
+    while (atomic_flag_test_and_set_explicit(&crc32_init_lock, memory_order_acquire))
+    {
+        /* Spin until the other initializer finishes. */
+    }
+
+    if (!atomic_load_explicit(&crc32_tables_ready, memory_order_relaxed))
+    {
+        for (int i = 0; i < 256; ++i)
+        {
+            crc32_tables[0][i] = crc32_table[i];
+        }
+        for (int t = 1; t < 8; ++t)
+        {
+            for (int i = 0; i < 256; ++i)
+            {
+                ZOO_UINT32 prev = crc32_tables[t - 1][i];
+                crc32_tables[t][i] = (prev >> 8) ^ crc32_tables[0][prev & 0xFFu];
+            }
+        }
+        atomic_store_explicit(&crc32_tables_ready, 1, memory_order_release);
+    }
+
+    atomic_flag_clear_explicit(&crc32_init_lock, memory_order_release);
+}
+
 /**
  * @brief Calculates the CRC32 checksum for a given data buffer.
  *
@@ -78,14 +129,41 @@ ZOO_UINT32 zoo_calc_crc32(const void* data, ZOO_SIZE_T size)
         return 0;
     }
 
-    const uint8_t* p = (const uint8_t*)data;
-    ZOO_UINT32 crc = 0xFFFFFFFF;
+    crc32_init_tables();
 
-    for (ZOO_SIZE_T i = 0; i < size; ++i)
+    const uint8_t* p = (const uint8_t*)data;
+    ZOO_UINT32 crc = 0xFFFFFFFFu;
+    ZOO_SIZE_T remaining = size;
+
+#if ZOO_CRC32_SLICE8_LITTLE_ENDIAN
+    while (remaining >= 8)
     {
-        crc = (crc >> 8) ^ crc32_table[(crc ^ p[i]) & 0xFF];
+        ZOO_UINT32 lo;
+        ZOO_UINT32 hi;
+        memcpy(&lo, p, sizeof(lo));
+        memcpy(&hi, p + 4, sizeof(hi));
+
+        lo ^= crc;
+        crc = crc32_tables[7][lo & 0xFFu] ^
+              crc32_tables[6][(lo >> 8) & 0xFFu] ^
+              crc32_tables[5][(lo >> 16) & 0xFFu] ^
+              crc32_tables[4][(lo >> 24) & 0xFFu] ^
+              crc32_tables[3][hi & 0xFFu] ^
+              crc32_tables[2][(hi >> 8) & 0xFFu] ^
+              crc32_tables[1][(hi >> 16) & 0xFFu] ^
+              crc32_tables[0][(hi >> 24) & 0xFFu];
+
+        p += 8;
+        remaining -= 8;
+    }
+#endif
+
+    while (remaining > 0)
+    {
+        crc = (crc >> 8) ^ crc32_tables[0][(crc ^ *p) & 0xFFu];
+        ++p;
+        --remaining;
     }
 
-    ZOO_UINT32 result = crc ^ 0xFFFFFFFF;
-    return result;
+    return crc ^ 0xFFFFFFFFu;
 }

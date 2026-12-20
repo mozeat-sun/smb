@@ -32,6 +32,10 @@
 #define ROUTING_ENGINE_TASK_SUBMIT_MAX_RETRIES 100
 #define ROUTING_ENGINE_TASK_SUBMIT_BACKOFF_MS 10
 
+/* Bounded ingress backpressure: wait briefly for dispatch capacity before dropping. */
+#define ROUTING_INGRESS_BACKPRESSURE_RETRIES 200
+#define ROUTING_INGRESS_BACKPRESSURE_SLEEP_US 100U
+
 /**
  * @brief Mutex macros for thread safety
  */
@@ -360,10 +364,8 @@ static void handle_transport_incoming_data(
     }
 
     ZOO_U32 in_flight = (ZOO_U32)atomic_fetch_add(&e->ingress_in_flight, 1) + 1;
-    if (in_flight > e->ingress_high_watermark)
+    for (int attempt = 0; in_flight > e->ingress_high_watermark && attempt < ROUTING_INGRESS_BACKPRESSURE_RETRIES; ++attempt)
     {
-        (void)atomic_fetch_sub(&e->ingress_in_flight, 1);
-        routing_engine_record_drop(e, ZOO_SMB_INGRESS_DROP_BACKPRESSURE);
         if (!atomic_exchange(&e->ingress_backpressure_active, ZOO_TRUE))
         {
             ZOO_LOG_WARN("routing ingress backpressure active: inflight=%u high=%u low=%u",
@@ -371,6 +373,14 @@ static void handle_transport_incoming_data(
                              e->ingress_high_watermark,
                              e->ingress_low_watermark);
         }
+        (void)atomic_fetch_sub(&e->ingress_in_flight, 1);
+        usleep(ROUTING_INGRESS_BACKPRESSURE_SLEEP_US);
+        in_flight = (ZOO_U32)atomic_fetch_add(&e->ingress_in_flight, 1) + 1;
+    }
+    if (in_flight > e->ingress_high_watermark)
+    {
+        (void)atomic_fetch_sub(&e->ingress_in_flight, 1);
+        routing_engine_record_drop(e, ZOO_SMB_INGRESS_DROP_BACKPRESSURE);
         return;
     }
 
@@ -397,7 +407,13 @@ static void handle_transport_incoming_data(
         return;
     }
 
-    if (!zoo_queue_enqueue(e->message_queue, msg, NULL, process_message_and_notify_observer, rule))
+    ZOO_BOOL enqueued = zoo_queue_enqueue(e->message_queue, msg, NULL, process_message_and_notify_observer, rule);
+    for (int attempt = 0; !enqueued && attempt < ROUTING_INGRESS_BACKPRESSURE_RETRIES; ++attempt)
+    {
+        usleep(ROUTING_INGRESS_BACKPRESSURE_SLEEP_US);
+        enqueued = zoo_queue_enqueue(e->message_queue, msg, NULL, process_message_and_notify_observer, rule);
+    }
+    if (!enqueued)
     {
         (void)atomic_fetch_sub(&e->ingress_in_flight, 1);
         routing_engine_record_drop(e, ZOO_SMB_INGRESS_DROP_QUEUE_FULL);

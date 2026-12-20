@@ -58,7 +58,9 @@ extern "C"
         TRANSPORT_CONNECTION_STATE_ENUM state;     /**< Connection state */
         time_t last_heartbeat;                     /**< Last heartbeat */
         time_t connect_time;                       /**< Connect time */
-        uint32_t reserved[8];                      /**< Reserved for future use */
+        volatile uint32_t wakeup_pending;           /**< Wakeup already signaled for server->client */
+        volatile uint32_t wakeup_armed;             /**< Receiver is blocked waiting for a wakeup */
+        uint32_t reserved[6];                      /**< Reserved for future use */
     } SHM_CLIENT_HEADER_STRUCT;
 
     /**
@@ -85,6 +87,7 @@ extern "C"
 
         // File descriptor for event notification
         int event_fd; /**< Event file descriptor */
+        int wake_tx_fd; /**< Connected wakeup sender socket used to wake this client (server side) */
 
     } SHM_CLIENT_INFO_STRUCT;
 
@@ -101,12 +104,14 @@ extern "C"
         volatile ZOO_BOOL server_running;       /**< Server running flag */
         volatile ZOO_BOOL has_pending_messages; /**< Flag indicating pending messages */
         int server_event_fd;                /**< Server event file descriptor for notifications */
+        volatile uint32_t wakeup_pending;      /**< Wakeup already signaled for client->server */
+        volatile uint32_t wakeup_armed;        /**< Receiver is blocked waiting for a wakeup */
 
         // Client registration area (for new client requests)
         volatile int registration_lock; /**< Registration mutex */
         volatile int next_available_id; /**< Next available client ID */
 
-        uint32_t reserved[16]; /**< Reserved for future use */
+        uint32_t reserved[14]; /**< Reserved for future use */
 
     } SHM_SERVER_HEADER_STRUCT;
 
@@ -246,6 +251,88 @@ extern "C"
      * @param client Client info structure
      */
     void shm_notify_client(SHM_CLIENT_INFO_STRUCT* client);
+
+    /**
+     * @brief Bind a cross-process wakeup channel for the given channel key.
+     * @param key Channel key (server or client shared memory key).
+     * @return Non-blocking fd, or -1 on failure.
+     */
+    int shm_wakeup_channel_bind(key_t key);
+
+    /**
+     * @brief Connect a sender socket to a cross-process wakeup channel.
+     * @param key Channel key of the peer.
+     * @return Non-blocking connected fd, or -1 on failure.
+     */
+    int shm_wakeup_channel_connect(key_t key);
+
+    /**
+     * @brief Close a bound wakeup channel and remove its socket path.
+     * @param fd Channel fd.
+     * @param key Channel key.
+     */
+    void shm_wakeup_channel_close(int fd, key_t key);
+
+    /**
+     * @brief Send a wakeup token on a connected wakeup socket.
+     * @param fd Sender socket fd.
+     * @return 0 on success (including coalesced wakeups), -1 on failure.
+     */
+    int shm_wakeup_notify_fd(int fd);
+
+    /**
+     * @brief Drain all pending wakeup datagrams from a bound channel.
+     * @param fd Bound channel fd.
+     */
+    void shm_wakeup_drain_fd(int fd);
+
+    /**
+     * @brief Claim the right to send a wakeup for a shared-memory handshake flag.
+     *
+     * Sender calls this before signaling: returns ZOO_TRUE if no wakeup is
+     * pending (so a datagram should be sent), ZOO_FALSE if one is already
+     * pending (coalesced).
+     *
+     * @param flag Shared-memory flag.
+     * @return ZOO_TRUE when the caller should send the wakeup.
+     */
+    ZOO_BOOL shm_wakeup_flag_acquire(volatile uint32_t* flag);
+
+    /**
+     * @brief Clear the shared-memory handshake flag before checking for data.
+     * @param flag Shared-memory flag.
+     */
+    void shm_wakeup_flag_release(volatile uint32_t* flag);
+
+    /**
+     * @brief Announce that the receiver is about to block waiting for a wakeup.
+     *
+     * Sets the armed flag and clears the pending handshake in one step so a
+     * sender that writes afterwards must notify. Combined with a data re-check
+     * after arming this prevents lost wakeups.
+     *
+     * @param armed Receiver armed flag.
+     * @param pending Per-channel wakeup pending flag.
+     */
+    void shm_wakeup_arm(volatile uint32_t* armed, volatile uint32_t* pending);
+
+    /**
+     * @brief Withdraw the armed flag when the receiver starts processing again.
+     * @param armed Receiver armed flag.
+     */
+    void shm_wakeup_disarm(volatile uint32_t* armed);
+
+    /**
+     * @brief Decide whether a sender must emit a wakeup token.
+     *
+     * Only sends when the peer announced it is blocked, and coalesces multiple
+     * sends while a wakeup is still pending.
+     *
+     * @param armed Receiver armed flag (may be NULL, treated as armed).
+     * @param pending Per-channel wakeup pending flag (may be NULL).
+     * @return ZOO_TRUE when the caller should send the wakeup token.
+     */
+    ZOO_BOOL shm_wakeup_should_notify(volatile uint32_t* armed, volatile uint32_t* pending);
 
     /**
      * @brief Request client registration with server

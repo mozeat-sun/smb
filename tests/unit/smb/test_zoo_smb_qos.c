@@ -130,6 +130,30 @@ void test_qos_policy_match_compatible(void)
     zoo_smb_destroy_qos_entity(sub_entity);
 }
 
+void test_qos_policy_requires_ack(void)
+{
+    ZOO_SMB_QOS_ENTITY_HANDLE entity = zoo_smb_create_qos_default_entity();
+    TEST_ASSERT_NOT_NULL(entity);
+
+    ZOO_SMB_QOS_POLICY_HANDLE policy = zoo_smb_qos_get_policy(entity);
+    TEST_ASSERT_NOT_NULL(policy);
+
+    /* Default policy is best-effort: no ACK traffic or per-message state tracking. */
+    TEST_ASSERT_FALSE(zoo_smb_qos_policy_requires_ack(policy));
+    TEST_ASSERT_FALSE(zoo_smb_qos_policy_requires_ack(NULL));
+
+    zoo_smb_qos_policy_set_reliability(policy, ZOO_SMB_QOS_RELIABILITY_RELIABLE, 1000, 3, 500);
+    TEST_ASSERT_TRUE(zoo_smb_qos_policy_requires_ack(policy));
+
+    zoo_smb_qos_policy_set_reliability(policy, ZOO_SMB_QOS_RELIABILITY_BEST_EFFORT, 1000, 3, 500);
+    TEST_ASSERT_FALSE(zoo_smb_qos_policy_requires_ack(policy));
+
+    policy->reliability_enabled = ZOO_FALSE;
+    TEST_ASSERT_FALSE(zoo_smb_qos_policy_requires_ack(policy));
+
+    zoo_smb_destroy_qos_entity(entity);
+}
+
 void run_qos_tests(void)
 {
     RUN_TEST(test_create_and_destroy_qos_entity);
@@ -139,6 +163,7 @@ void run_qos_tests(void)
     RUN_TEST(test_qos_policy_reliability_settings);
     RUN_TEST(test_qos_policy_durability_settings);
     RUN_TEST(test_qos_policy_match_compatible);
+    RUN_TEST(test_qos_policy_requires_ack);
 }
 
 TEST_SETUP()

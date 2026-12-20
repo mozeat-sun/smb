@@ -555,13 +555,20 @@ static ZOO_ERROR_TYPE transport_index_upsert(
     char key[2 * MAX_TRANSPORT_ADDRESS_LENGTH + 40] = {0};
     make_transport_index_key(key, sizeof(key), address, port, type, is_server);
     ZOO_USIZE bucket = transport_index_hash(key);
+
+    LOCK_MANAGER(manager);
+
     ZOO_LIST_HANDLE bucket_list = manager->transport_index_buckets[bucket];
     if (!bucket_list)
     {
-        return ZOO_SMB_ERROR_INVALID_PARAM;
+        bucket_list = zoo_list_create(16);
+        if (!bucket_list)
+        {
+            UNLOCK_MANAGER(manager);
+            return ZOO_SMB_ERROR_OUT_OF_MEMORY;
+        }
+        manager->transport_index_buckets[bucket] = bucket_list;
     }
-
-    LOCK_MANAGER(manager);
 
     ZOO_SMB_TRANSPORT_INDEX_ENTRY_STRUCT* entry = (ZOO_SMB_TRANSPORT_INDEX_ENTRY_STRUCT*)zoo_list_find_if(
         bucket_list,
@@ -812,6 +819,15 @@ ZOO_ERROR_TYPE init_broadcast_transport(
 
     init_transport_config(
         &config, global_config, discovery_service);
+    if (global_config->broadcast.address[0] != '\0')
+    {
+        snprintf(config.address, sizeof(config.address), "%s", global_config->broadcast.address);
+        config.address[sizeof(config.address) - 1] = '\0';
+    }
+    if (global_config->broadcast.port > 0)
+    {
+        config.port = (uint16_t)global_config->broadcast.port;
+    }
     ZOO_SMB_TRANSPORT_HANDLE transport = zoo_smb_create_transport(&config);
     if (!transport)
     {
@@ -909,24 +925,7 @@ ZOO_SMB_TRANSPORT_MANAGER_HANDLE zoo_smb_create_transport_manager(
         return NULL;
     }
 
-    for (ZOO_USIZE i = 0; i < TRANSPORT_INDEX_BUCKET_COUNT; i++)
-    {
-        manager->transport_index_buckets[i] = zoo_list_create(16);
-        if (!manager->transport_index_buckets[i])
-        {
-            ZOO_LOG_ERROR("failed to create transport index bucket");
-            for (ZOO_USIZE j = 0; j < i; j++)
-            {
-                zoo_list_destroy(manager->transport_index_buckets[j]);
-                manager->transport_index_buckets[j] = NULL;
-            }
-            zoo_list_destroy(manager->data_observer_list);
-            zoo_list_destroy(manager->transport_list);
-            ZOO_MUTEX_DESTROY(&manager->mutex);
-            zoo_free_to_pool(manager);
-            return NULL;
-        }
-    }
+    memset(manager->transport_index_buckets, 0, sizeof(manager->transport_index_buckets));
 
     if (ZOO_SMB_OK != init_broadcast_transport(manager, service_manager, config))
     {

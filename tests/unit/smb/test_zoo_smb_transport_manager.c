@@ -6,7 +6,10 @@
 #include "zoo_smb_transport.h"
 #include "zoo_smb_config.h"
 #include "zoo_smb_transport_shm_common.h"
+#include <errno.h>
+#include <stdint.h>
 #include <string.h>
+#include <unistd.h>
 #if defined(__unix__) || defined(__APPLE__)
 #include <sys/ipc.h>
 #include <sys/shm.h>
@@ -198,6 +201,50 @@ void test_resolver_matrix_explicit_shm_service_stays_shm(void)
     zoo_smb_destroy_service_manager(sm);
 }
 
+void test_shm_key_generation_with_large_segment_is_usable(void)
+{
+#if !(defined(__unix__) || defined(__APPLE__))
+    TEST_IGNORE_MESSAGE("SHM key usability probe requires SysV IPC support");
+#else
+    char endpoint[64];
+    snprintf(endpoint, sizeof(endpoint), "key_probe_%ld", (long)getpid());
+    key_t probe_key = shm_generate_key(endpoint, 55305);
+
+    TEST_ASSERT_NOT_EQUAL((key_t)-1, probe_key);
+    TEST_ASSERT_TRUE((long)probe_key > 0L);
+
+    errno = 0;
+    int shm_id = shmget(probe_key, 256, IPC_CREAT | IPC_EXCL | 0666);
+    TEST_ASSERT_NOT_EQUAL_MESSAGE(-1, shm_id, "Expected shmget to accept generated key");
+
+    if (shm_id >= 0)
+    {
+        (void)shmctl(shm_id, IPC_RMID, NULL);
+    }
+#endif
+}
+
+void test_memory_pool_tiny_allocations_unique(void)
+{
+    uintptr_t marker = (uintptr_t)0x5A5A5A5A12345678ULL;
+
+    void* first = zoo_allocate_from_pool(sizeof(void*));
+    TEST_ASSERT_NOT_NULL(first);
+    *(uintptr_t*)first = marker;
+
+    for (int i = 0; i < 64; ++i)
+    {
+        void* tmp = zoo_allocate_from_pool(sizeof(void*));
+        TEST_ASSERT_NOT_NULL(tmp);
+        TEST_ASSERT_NOT_EQUAL(first, tmp);
+        zoo_free_to_pool(tmp);
+    }
+
+    TEST_ASSERT_EQUAL_UINT64(marker, (uintptr_t)(*(uintptr_t*)first));
+
+    zoo_free_to_pool(first);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -206,6 +253,8 @@ int main(void)
     RUN_TEST(test_resolver_matrix_same_host_shm_ready_prefers_shm);
     RUN_TEST(test_resolver_matrix_same_host_shm_not_ready_falls_back_to_network);
     RUN_TEST(test_resolver_matrix_explicit_shm_service_stays_shm);
+    RUN_TEST(test_shm_key_generation_with_large_segment_is_usable);
+    RUN_TEST(test_memory_pool_tiny_allocations_unique);
 
     return UNITY_END();
 }

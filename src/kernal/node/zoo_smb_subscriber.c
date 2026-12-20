@@ -142,7 +142,7 @@ static void subscriber_send_ack(ZOO_SMB_SUBSCRIBER_STRUCT* subscriber, uint32_t 
         return;
     }
 
-    zoo_smb_send_message(subscriber->node, message, receiver, ZOO_TRUE);
+    zoo_smb_send_message_direct(subscriber->node, message, receiver, ZOO_TRUE);
 }
 
 /**
@@ -164,7 +164,7 @@ static void subscriber_on_handle_PUB_msg_cb(IN void* context, IN const void* msg
     if (subscriber->qos_entity)
     {
         ZOO_SMB_QOS_POLICY_HANDLE qos_policy = zoo_smb_qos_get_policy(subscriber->qos_entity);
-        if (qos_policy->reliability_enabled)
+        if (zoo_smb_qos_policy_requires_ack(qos_policy))
         {
             subscriber_send_ack(subscriber, message->header.msg_id, message->header.request_id, message->header.sender);
         }

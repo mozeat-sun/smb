@@ -95,6 +95,39 @@ cmake -S . -B build -G Ninja
 cmake --build build -j"$(nproc)"
 ```
 
+## 5.5 启用 MQTT 3.1.1 传输
+
+MQTT 是编译时可选后端，默认关闭且不引入第三方依赖：
+
+```bash
+cmake -S . -B build -DZOO_SMB_ENABLE_MQTT=ON
+cmake --build build -j"$(nproc)"
+```
+
+在 `/etc/zoo/smb.conf` 中启用 Broker 配置：
+
+```cfg
+mqtt: {
+    enabled: true;
+    broker_address: "127.0.0.1";
+    broker_port: 1883;
+    client_id: "";
+    username: "";
+    password: "";
+    topic_prefix: "smb";
+    keepalive_seconds: 30;
+    reconnect_interval_ms: 1000;
+    connect_timeout_ms: 5000;
+    default_qos: 1;
+    clean_session: false;
+};
+```
+
+Publisher 或 Subscriber 使用 `ZOO_SMB_TRANSPORT_TYPE_MQTT`。SMB topic 会映射为
+`<topic_prefix>/<topic>`，入站普通 MQTT payload 对应 SMB `msg_id = 0`。
+当前实现支持 MQTT 3.1.1、TCP、QoS 0/1、PUB/SUB/UNSUB、自动重连和重新订阅；
+TLS、MQTT 5 属性和 QoS 2 尚未启用。
+
 ---
 
 ## 6. 测试与验证
@@ -141,23 +174,24 @@ SMB 的一线使用者通常是 Node 角色开发者。仓库中的 [examples/](
 ### 7.1 Node 角色与典型 API
 
 - Client
+
   - 创建：`zoo_smb_create_client(...)`
   - 请求：`zoo_smb_client_send_request(...)`
   - 收包：`zoo_smb_client_recv_reply(...)`
   - 销毁：`zoo_smb_destroy_client(...)`
-
 - Server
+
   - 创建：`zoo_smb_create_server(...)`
   - 注册处理器：`zoo_smb_server_set_message_handler(...)`
   - 回复：`zoo_smb_server_send_reply(...)`
   - 销毁：`zoo_smb_destroy_server(...)`
-
 - Publisher
+
   - 创建：`zoo_smb_create_publisher(...)`
   - 发布：`zoo_smb_publish_message(...)`
   - 销毁：`zoo_smb_destroy_publisher(...)`
-
 - Subscriber
+
   - 创建：`zoo_smb_create_subscriber(...)`
   - 订阅：`zoo_smb_subscribe_message(...)`
   - 取消订阅：`zoo_smb_unsubscribe_message(...)`

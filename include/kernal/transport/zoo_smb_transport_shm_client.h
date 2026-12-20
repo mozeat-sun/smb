@@ -43,6 +43,12 @@ extern "C"
         int client_shm_id;                    /**< Client shared memory ID */
         SHM_CLIENT_INFO_STRUCT* client_info; /**< Own client info */
 
+        uint32_t idle_wait_us;                /**< Adaptive wait between RX ring polls (microseconds) */
+        uint8_t* rx_scratch;                  /**< Reusable buffer for ring reads (sized rx_scratch_size) */
+        size_t rx_scratch_size;               /**< Size of rx_scratch in bytes */
+        uint8_t* tx_scratch;                  /**< Reusable buffer for serializing sends */
+        size_t tx_scratch_size;               /**< Size of tx_scratch in bytes */
+
     } ZOO_SMB_SHM_CLIENT_IMPL;
 
     // ==============================================================================

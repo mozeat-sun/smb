@@ -18,7 +18,7 @@
 #include "zoo_list.h"
 #include "zoo_util.h"
 #define MAX_QOS_MSG_LIST_SIZE (10240)
-#define QOS_STATE_INDEX_BUCKET_COUNT (257)
+#define QOS_STATE_INDEX_BUCKET_COUNT (2053)
 #define QOS_PRUNE_INTERVAL_MS (1000)
 
 /**
@@ -59,6 +59,11 @@ typedef struct ZOO_SMB_QOS_CTX_STRUCT
     ZOO_LIST_HANDLE messages;       /**< Unique identifier for the QoS request */
     ZOO_LIST_HANDLE state_index_buckets[QOS_STATE_INDEX_BUCKET_COUNT];
     ZOO_SMB_QOS_POLICY_HANDLE qos_policy; /**< Handle to the QoS policy */
+    ZOO_SMB_QOS_STATE_STRUCT* free_states; /**< Recycled state entries */
+    ZOO_SIZE_T free_state_count;
+    ZOO_SIZE_T state_capacity; /**< Maximum tracked states */
+    ZOO_SIZE_T state_count;    /**< Currently tracked states */
+    ZOO_SIZE_T bucket_capacity; /**< Per-bucket index capacity */
     uint64_t next_prune_deadline_ms;
     uint64_t lock_hold_total_ms;
     uint64_t lock_acquire_count;
@@ -121,10 +126,17 @@ static ZOO_ERROR_TYPE qos_ctx_index_insert_locked(
         return ZOO_SMB_ERROR_INVALID_PARAM;
     }
 
-    ZOO_LIST_HANDLE bucket = qos_ctx->state_index_buckets[qos_state_bucket_of(state->request_id)];
+    ZOO_USIZE bucket_index = qos_state_bucket_of(state->request_id);
+    ZOO_LIST_HANDLE bucket = qos_ctx->state_index_buckets[bucket_index];
     if (!bucket)
     {
-        return ZOO_SMB_ERROR_INVALID_PARAM;
+        /* Lazily create buckets so lightly used contexts stay compact. */
+        bucket = zoo_list_create(qos_ctx->bucket_capacity);
+        if (!bucket)
+        {
+            return ZOO_SMB_ERROR_OUT_OF_MEMORY;
+        }
+        qos_ctx->state_index_buckets[bucket_index] = bucket;
     }
 
     return zoo_list_push_back(bucket, state);
@@ -150,6 +162,112 @@ static void qos_ctx_index_remove_locked(
     {
         (void)zoo_list_remove(bucket, state);
     }
+}
+
+/**
+ * @brief Acquires a state entry from the context's recycle list or the pool.
+ *
+ * @param qos_ctx QoS context whose lock is held.
+ * @param request_id Request identifier.
+ * @param status Initial message status.
+ * @param msg Optional associated message pointer.
+ * @return ZOO_SMB_QOS_STATE_STRUCT* Initialized state entry, or NULL on failure.
+ */
+static ZOO_SMB_QOS_STATE_STRUCT* qos_ctx_acquire_state_locked(
+    IN ZOO_SMB_QOS_CTX_HANDLE qos_ctx,
+    IN uint64_t request_id,
+    IN ZOO_SMB_MSG_ST_ENUM status,
+    IN void* msg)
+{
+    ZOO_SMB_QOS_STATE_STRUCT* state = qos_ctx->free_states;
+    if (state)
+    {
+        qos_ctx->free_states = (ZOO_SMB_QOS_STATE_STRUCT*)state->msg;
+        qos_ctx->free_state_count--;
+    }
+    else
+    {
+        state = (ZOO_SMB_QOS_STATE_STRUCT*)zoo_allocate_from_pool(sizeof(ZOO_SMB_QOS_STATE_STRUCT));
+    }
+
+    if (state)
+    {
+        state->status = status;
+        state->request_id = request_id;
+        state->msg = msg;
+        state->timestamp_ms = zoo_get_timestamp_milliseconds();
+        state->matched = ZOO_FALSE;
+        state->incompatibility_mask = 0;
+    }
+    return state;
+}
+
+/**
+ * @brief Recycles a state entry instead of returning it to the global pool.
+ *
+ * @param qos_ctx QoS context whose lock is held.
+ * @param state State entry to recycle.
+ */
+static void qos_ctx_release_state_locked(
+    IN ZOO_SMB_QOS_CTX_HANDLE qos_ctx,
+    IN ZOO_SMB_QOS_STATE_STRUCT* state)
+{
+    if (!qos_ctx || !state)
+    {
+        return;
+    }
+    /* state->msg doubles as the recycle-list link while the entry is idle. */
+    state->msg = (void*)qos_ctx->free_states;
+    qos_ctx->free_states = state;
+    qos_ctx->free_state_count++;
+}
+
+/**
+ * @brief Tracks a new QoS state in the context while the lock is held.
+ *
+ * Capacity is enforced by evicting the oldest tracked state so tracking stays
+ * bounded without failing the hot publish path once the limit is reached.
+ *
+ * @param qos_ctx QoS context.
+ * @param state New state entry to track.
+ * @return ZOO_ERROR_TYPE ZOO_SMB_OK on success, error code otherwise.
+ */
+static ZOO_ERROR_TYPE qos_ctx_track_new_state_locked(
+    IN ZOO_SMB_QOS_CTX_HANDLE qos_ctx,
+    IN ZOO_SMB_QOS_STATE_STRUCT* state)
+{
+    if (!qos_ctx || !state)
+    {
+        return ZOO_SMB_ERROR_INVALID_PARAM;
+    }
+
+    if (qos_ctx->state_count >= qos_ctx->state_capacity)
+    {
+        ZOO_SMB_QOS_STATE_STRUCT* oldest =
+            (ZOO_SMB_QOS_STATE_STRUCT*)zoo_list_pop_front(qos_ctx->messages);
+        if (oldest)
+        {
+            qos_ctx_index_remove_locked(qos_ctx, oldest);
+            qos_ctx_release_state_locked(qos_ctx, oldest);
+            qos_ctx->state_count--;
+        }
+    }
+
+    ZOO_ERROR_TYPE ret = (ZOO_ERROR_TYPE)zoo_list_push_back(qos_ctx->messages, state);
+    if (ret != (ZOO_ERROR_TYPE)ZOO_SMB_OK)
+    {
+        return ret;
+    }
+
+    ZOO_ERROR_TYPE index_ret = qos_ctx_index_insert_locked(qos_ctx, state);
+    if (index_ret != (ZOO_ERROR_TYPE)ZOO_SMB_OK)
+    {
+        (void)zoo_list_remove(qos_ctx->messages, state);
+        return index_ret;
+    }
+
+    qos_ctx->state_count++;
+    return ZOO_SMB_OK;
 }
 
 /**
@@ -207,6 +325,13 @@ static void qos_ctx_prune_expired_locked(IN ZOO_SMB_QOS_CTX_HANDLE qos_ctx)
         return;
     }
 
+    if (!qos_ctx->qos_policy || !qos_ctx->qos_policy->lifespan_enabled ||
+        qos_ctx->qos_policy->lifespan.duration_ms == 0)
+    {
+        /* No state can expire; avoid rotating the whole tracking list. */
+        return;
+    }
+
     uint64_t now_ms = zoo_get_timestamp_milliseconds();
     if (now_ms < qos_ctx->next_prune_deadline_ms)
     {
@@ -226,7 +351,8 @@ static void qos_ctx_prune_expired_locked(IN ZOO_SMB_QOS_CTX_HANDLE qos_ctx)
         if (qos_state_is_expired(qos_ctx, state, now_ms))
         {
             qos_ctx_index_remove_locked(qos_ctx, state);
-            zoo_free_to_pool(state);
+            qos_ctx_release_state_locked(qos_ctx, state);
+            qos_ctx->state_count--;
             continue;
         }
 
@@ -250,14 +376,23 @@ static void clean_up_resource(IN ZOO_SMB_QOS_CTX_HANDLE qos_ctx)
         return;
     }
 
-    for (size_t i = 0; i < zoo_list_size(qos_ctx->messages); i++)
+    while (!zoo_list_empty(qos_ctx->messages))
     {
-        ZOO_SMB_QOS_STATE_STRUCT* state = (ZOO_SMB_QOS_STATE_STRUCT*)zoo_list_at(qos_ctx->messages, i);
+        ZOO_SMB_QOS_STATE_STRUCT* state = (ZOO_SMB_QOS_STATE_STRUCT*)zoo_list_pop_front(qos_ctx->messages);
         if (state)
         {
             zoo_free_to_pool(state);
         }
     }
+    qos_ctx->state_count = 0;
+
+    while (qos_ctx->free_states)
+    {
+        ZOO_SMB_QOS_STATE_STRUCT* state = qos_ctx->free_states;
+        qos_ctx->free_states = (ZOO_SMB_QOS_STATE_STRUCT*)state->msg;
+        zoo_free_to_pool(state);
+    }
+    qos_ctx->free_state_count = 0;
 
     zoo_list_destroy(qos_ctx->messages);
     for (ZOO_USIZE i = 0; i < QOS_STATE_INDEX_BUCKET_COUNT; i++)
@@ -288,7 +423,8 @@ ZOO_SMB_QOS_CTX_HANDLE zoo_smb_create_qos_ctx(IN const ZOO_SMB_QOS_POLICY_HANDLE
         return NULL;
     }
 
-    qos_ctx->messages = zoo_list_create(get_qos_ctx_capacity(qos_policy));  // Initialize the QoS message context
+    ZOO_SIZE_T state_capacity = get_qos_ctx_capacity(qos_policy);
+    qos_ctx->messages = zoo_list_create(state_capacity);  // Initialize the QoS message context
     if (qos_ctx->messages == NULL)
     {
         ZOO_LOG_ERROR("zoo_smb_create_qos_ctx: Failed to create QoS message list");
@@ -297,21 +433,10 @@ ZOO_SMB_QOS_CTX_HANDLE zoo_smb_create_qos_ctx(IN const ZOO_SMB_QOS_POLICY_HANDLE
     }
 
     memset(qos_ctx->state_index_buckets, 0, sizeof(qos_ctx->state_index_buckets));
-    for (ZOO_USIZE i = 0; i < QOS_STATE_INDEX_BUCKET_COUNT; i++)
+    ZOO_SIZE_T bucket_capacity = (state_capacity / QOS_STATE_INDEX_BUCKET_COUNT) + 16U;
+    if (bucket_capacity < 16U)
     {
-        qos_ctx->state_index_buckets[i] = zoo_list_create(16);
-        if (!qos_ctx->state_index_buckets[i])
-        {
-            ZOO_LOG_ERROR("zoo_smb_create_qos_ctx: Failed to create QoS state index bucket");
-            for (ZOO_USIZE j = 0; j < i; j++)
-            {
-                zoo_list_destroy(qos_ctx->state_index_buckets[j]);
-                qos_ctx->state_index_buckets[j] = NULL;
-            }
-            zoo_list_destroy(qos_ctx->messages);
-            zoo_free_to_pool(qos_ctx);
-            return NULL;
-        }
+        bucket_capacity = 16U;
     }
 
     if (!ZOO_MUTEX_INIT(&qos_ctx->mutex) || !ZOO_COND_INIT(&qos_ctx->cond))
@@ -323,6 +448,11 @@ ZOO_SMB_QOS_CTX_HANDLE zoo_smb_create_qos_ctx(IN const ZOO_SMB_QOS_POLICY_HANDLE
     }
 
     qos_ctx->qos_policy = qos_policy;  // Set the QoS handle in the context
+    qos_ctx->free_states = NULL;
+    qos_ctx->free_state_count = 0;
+    qos_ctx->state_capacity = state_capacity;
+    qos_ctx->state_count = 0;
+    qos_ctx->bucket_capacity = bucket_capacity;
     qos_ctx->next_prune_deadline_ms = 0;
     qos_ctx->lock_hold_total_ms = 0;
     qos_ctx->lock_acquire_count = 0;
@@ -421,17 +551,18 @@ ZOO_ERROR_TYPE zoo_smb_qos_ctx_set_state(IN ZOO_SMB_QOS_CTX_HANDLE qos_ctx, IN u
     ZOO_SMB_QOS_STATE_STRUCT* state = qos_ctx_find_state_locked(qos_ctx, request_id);
     if (!state)
     {
-        state = qos_ctx_new_state(request_id, status, msg);
-        ZOO_LOG_DEBUG("New qos state:  req_id:%llu, status:%d", request_id, status);
-        ZOO_ERROR_TYPE ret = zoo_list_push_back(qos_ctx->messages, state);
-        if (ret == ZOO_SMB_OK)
+        state = qos_ctx_acquire_state_locked(qos_ctx, request_id, status, msg);
+        if (!state)
         {
-            ret = qos_ctx_index_insert_locked(qos_ctx, state);
-            if (ret != ZOO_SMB_OK)
-            {
-                (void)zoo_list_remove(qos_ctx->messages, state);
-                zoo_free_to_pool(state);
-            }
+            ZOO_MUTEX_UNLOCK(&qos_ctx->mutex);
+            qos_ctx->lock_hold_total_ms += (zoo_get_timestamp_milliseconds() - lock_start_ms);
+            return ZOO_SMB_ERROR_OUT_OF_MEMORY;
+        }
+        ZOO_LOG_DEBUG("New qos state:  req_id:%llu, status:%d", request_id, status);
+        ZOO_ERROR_TYPE ret = qos_ctx_track_new_state_locked(qos_ctx, state);
+        if (ret != ZOO_SMB_OK)
+        {
+            qos_ctx_release_state_locked(qos_ctx, state);
         }
         ZOO_COND_BROADCAST(&qos_ctx->cond);
         ZOO_MUTEX_UNLOCK(&qos_ctx->mutex);
@@ -565,7 +696,8 @@ void zoo_smb_qos_ctx_remove_state(IN ZOO_SMB_QOS_CTX_HANDLE qos_ctx, IN uint64_t
     {
         zoo_list_remove(qos_ctx->messages, state);
         qos_ctx_index_remove_locked(qos_ctx, state);
-        zoo_free_to_pool(state);
+        qos_ctx_release_state_locked(qos_ctx, state);
+        qos_ctx->state_count--;
     }
     ZOO_COND_BROADCAST(&qos_ctx->cond);
     ZOO_MUTEX_UNLOCK(&qos_ctx->mutex);
@@ -620,7 +752,8 @@ ZOO_ERROR_TYPE zoo_smb_qos_ctx_set_match_result(
     ZOO_SMB_QOS_STATE_STRUCT* state = qos_ctx_find_state_locked(qos_ctx, request_id);
     if (!state)
     {
-        state = qos_ctx_new_state(request_id, matched ? ZOO_SMB_MSG_ST_ACKED : ZOO_SMB_MSG_ST_FAILED, NULL);
+        state = qos_ctx_acquire_state_locked(
+            qos_ctx, request_id, matched ? ZOO_SMB_MSG_ST_ACKED : ZOO_SMB_MSG_ST_FAILED, NULL);
         if (!state)
         {
             ZOO_MUTEX_UNLOCK(&qos_ctx->mutex);
@@ -629,15 +762,10 @@ ZOO_ERROR_TYPE zoo_smb_qos_ctx_set_match_result(
         }
         state->matched = matched;
         state->incompatibility_mask = incompatibility_mask;
-        ZOO_ERROR_TYPE ret = zoo_list_push_back(qos_ctx->messages, state);
-        if (ret == ZOO_SMB_OK)
+        ZOO_ERROR_TYPE ret = qos_ctx_track_new_state_locked(qos_ctx, state);
+        if (ret != ZOO_SMB_OK)
         {
-            ret = qos_ctx_index_insert_locked(qos_ctx, state);
-            if (ret != ZOO_SMB_OK)
-            {
-                (void)zoo_list_remove(qos_ctx->messages, state);
-                zoo_free_to_pool(state);
-            }
+            qos_ctx_release_state_locked(qos_ctx, state);
         }
         ZOO_COND_BROADCAST(&qos_ctx->cond);
         ZOO_MUTEX_UNLOCK(&qos_ctx->mutex);

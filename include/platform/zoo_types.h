@@ -153,7 +153,7 @@ extern "C"
  * @brief Platform-specific time type
  * @details Time representation varies by operating system
  */
-#if defined(ZOO_OS_WINDOWS) || defined(ZOO_OS_LINUX)
+#if defined(ZOO_OS_WINDOWS) || defined(ZOO_OS_LINUX) || defined(ZOO_OS_MACOS) || defined(__APPLE__) || defined(__unix__)
     #include <time.h>
     typedef time_t ZOO_TIME_T;
     typedef time_t ZOO_TIME; // Legacy compatibility

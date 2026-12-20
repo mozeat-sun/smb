@@ -71,7 +71,12 @@
 
 // Cross-platform mutex type
 #if ZOO_HAS_POSIX
+#if defined(ZOO_OS_MACOS) || defined(__APPLE__)
+#include <os/lock.h>
+typedef os_unfair_lock zoo_pool_mutex_t;
+#else
 typedef pthread_mutex_t zoo_pool_mutex_t;
+#endif
 #elif defined(ZOO_OS_WINDOWS)
 typedef CRITICAL_SECTION zoo_pool_mutex_t;
 #elif defined(ZOO_OS_FREERTOS)
@@ -245,7 +250,12 @@ static ZOO_SIZE_T zoo_get_page_size(void)
 static int zoo_pool_mutex_init(zoo_pool_mutex_t *mutex)
 {
 #if ZOO_HAS_POSIX
+#if defined(ZOO_OS_MACOS) || defined(__APPLE__)
+    *mutex = OS_UNFAIR_LOCK_INIT;
+    return 0;
+#else
     return pthread_mutex_init(mutex, NULL);
+#endif
 #elif defined(ZOO_OS_WINDOWS)
     InitializeCriticalSection(mutex);
     return 0;
@@ -267,7 +277,12 @@ static int zoo_pool_mutex_init(zoo_pool_mutex_t *mutex)
 static int zoo_pool_mutex_lock(zoo_pool_mutex_t *mutex)
 {
 #if ZOO_HAS_POSIX
+#if defined(ZOO_OS_MACOS) || defined(__APPLE__)
+    os_unfair_lock_lock(mutex);
+    return 0;
+#else
     return pthread_mutex_lock(mutex);
+#endif
 #elif defined(ZOO_OS_WINDOWS)
     EnterCriticalSection(mutex);
     return 0;
@@ -291,7 +306,12 @@ static int zoo_pool_mutex_lock(zoo_pool_mutex_t *mutex)
 static int zoo_pool_mutex_unlock(zoo_pool_mutex_t *mutex)
 {
 #if ZOO_HAS_POSIX
+#if defined(ZOO_OS_MACOS) || defined(__APPLE__)
+    os_unfair_lock_unlock(mutex);
+    return 0;
+#else
     return pthread_mutex_unlock(mutex);
+#endif
 #elif defined(ZOO_OS_WINDOWS)
     LeaveCriticalSection(mutex);
     return 0;
@@ -311,7 +331,12 @@ static int zoo_pool_mutex_unlock(zoo_pool_mutex_t *mutex)
 static int zoo_pool_mutex_destroy(zoo_pool_mutex_t *mutex)
 {
 #if ZOO_HAS_POSIX
+#if defined(ZOO_OS_MACOS) || defined(__APPLE__)
+    *mutex = OS_UNFAIR_LOCK_INIT;
+    return 0;
+#else
     return pthread_mutex_destroy(mutex);
+#endif
 #elif defined(ZOO_OS_WINDOWS)
     DeleteCriticalSection(mutex);
     return 0;
@@ -801,7 +826,7 @@ static ZOO_UINTPTR_T smb_slab_init_small_page(ZOO_MEMORY_POOL_STRUCT *pool,
         reserved_words = 1;
     }
 
-    bitmap[0] = (ZOO_UINTPTR_T)((2 << reserved_words) - 1);
+    bitmap[0] = (ZOO_UINTPTR_T)((((ZOO_UINTPTR_T)2) << reserved_words) - 1);
     for (i = 1; i < map; i++)
     {
         bitmap[i] = 0;
@@ -1198,8 +1223,23 @@ void *zoo_allocate_from_pool(
         return NULL;
     }
     void *ptr = NULL;
-    zoo_pool_mutex_lock(&smb_memory_pool_list_mutex);
-    ptr = smb_memory_pool_alloc_locked(smb_memory_pool, size);
+
+    /* Fast path: try the head segment directly, serializing only on the
+     * segment lock instead of the global segment-list lock. */
+    ZOO_MEMORY_POOL_STRUCT *head = smb_memory_pool;
+    if (head)
+    {
+        zoo_pool_mutex_lock(&head->mutex);
+        ptr = smb_slab_alloc_locked(head, size);
+        zoo_pool_mutex_unlock(&head->mutex);
+    }
+
+    if (!ptr)
+    {
+        zoo_pool_mutex_lock(&smb_memory_pool_list_mutex);
+        ptr = smb_memory_pool_alloc_locked(smb_memory_pool, size);
+    }
+
     if (ptr)
     {
         memset(ptr, 0, size);
@@ -1244,6 +1284,18 @@ void zoo_free_to_pool(void *p)
 {
     if (p && smb_memory_pool)
     {
+        /* Fast path: block belongs to the head segment, avoid the global lock. */
+        ZOO_MEMORY_POOL_STRUCT *head = smb_memory_pool;
+        if (head &&
+            (ZOO_UINT8 *)p >= head->start &&
+            (ZOO_UINT8 *)p < head->end)
+        {
+            zoo_pool_mutex_lock(&head->mutex);
+            smb_slab_free_locked(head, p);
+            zoo_pool_mutex_unlock(&head->mutex);
+            return;
+        }
+
         zoo_pool_mutex_lock(&smb_memory_pool_list_mutex);
         smb_memory_pool_free_locked(smb_memory_pool, p);
     }

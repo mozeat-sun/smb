@@ -22,6 +22,7 @@
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
+#include <sys/select.h>
 #if defined(__linux__)
 #include <sys/epoll.h>
 #endif
@@ -43,6 +44,7 @@ typedef struct
     const ZOO_SMB_TRANSPORT_CONFIG_STRUCT* config; /**< Configuration */
 } UDP_BROADCAST_TRANSPORT_STRUCT;
 
+#if defined(__linux__)
 /**
  * @brief Create and configure an epoll instance for the UDP socket.
  * @param udp Pointer to the UDP broadcast transport structure.
@@ -69,6 +71,7 @@ static int create_and_configure_epoll(UDP_BROADCAST_TRANSPORT_STRUCT* udp)
 
     return epoll_fd;
 }
+#endif
 
 /**
  * @brief Notifies all registered observers about transport events
@@ -171,6 +174,7 @@ static void handle_incoming_data(UDP_BROADCAST_TRANSPORT_STRUCT* udp, uint8_t* b
     zoo_smb_destroy_message(msg_out);
 }
 
+#if defined(__linux__)
 /**
  * @brief Handle epoll events for the UDP socket.
  * @param udp Pointer to the UDP broadcast transport structure.
@@ -217,6 +221,7 @@ static void handle_epoll_events(UDP_BROADCAST_TRANSPORT_STRUCT* udp, int epoll_f
         }
     }
 }
+#endif
 
 /**
  * @brief UDP receive thread function.
@@ -232,29 +237,65 @@ static void udp_broadcast_receive_thread(void* arg)
 
     UDP_BROADCAST_TRANSPORT_STRUCT* udp = (UDP_BROADCAST_TRANSPORT_STRUCT*)arg;
 
-    int epoll_fd = create_and_configure_epoll(udp);
-    if (epoll_fd == INVALID_TRANSPORT_FD)
-    {
-        return;
-    }
-
     uint8_t* buffer = (uint8_t*)zoo_allocate_from_pool(MAX_BROADCAST_TRANSPORT_BUFFER_SIZE);
     if (buffer == NULL)
     {
         ZOO_LOG_ERROR("zoo_smb_allocate_from_pool failed");
-        close(epoll_fd);
         return;
     }
 
     ZOO_LOG_TRACE("[UDP] Receive thread started");
+#if defined(__linux__)
+    int epoll_fd = create_and_configure_epoll(udp);
+    if (epoll_fd == INVALID_TRANSPORT_FD)
+    {
+        zoo_free_to_pool((void*)buffer);
+        return;
+    }
+
     while (udp->running)
     {
         handle_epoll_events(udp, epoll_fd, buffer);
     }
+#else
+    while (udp->running)
+    {
+        fd_set read_fds;
+        struct timeval tv;
+        FD_ZERO(&read_fds);
+        FD_SET(udp->sockfd, &read_fds);
+        tv.tv_sec = 1;
+        tv.tv_usec = 0;
+
+        int ready = select(udp->sockfd + 1, &read_fds, NULL, NULL, &tv);
+        if (ready <= 0)
+        {
+            continue;
+        }
+
+        if (FD_ISSET(udp->sockfd, &read_fds))
+        {
+            struct sockaddr_in sender_addr;
+            socklen_t sender_len = sizeof(sender_addr);
+            memset(buffer, 0, MAX_BROADCAST_TRANSPORT_BUFFER_SIZE);
+
+            ssize_t bytes_received = recvfrom(
+                udp->sockfd, buffer, MAX_BROADCAST_TRANSPORT_BUFFER_SIZE, 0, (struct sockaddr*)&sender_addr, &sender_len);
+            if (bytes_received < 0)
+            {
+                continue;
+            }
+
+            handle_incoming_data(udp, buffer, bytes_received, sender_addr);
+        }
+    }
+#endif
     ZOO_LOG_TRACE("[UDP] Receive thread stopping, cleaning up");
 
+#if defined(__linux__)
     // Close the epoll instance
     close(epoll_fd);
+#endif
     if (buffer)
         // Free the buffer
         zoo_free_to_pool((void*)buffer);
@@ -360,7 +401,15 @@ static ZOO_ERROR_TYPE udp_broadcast_init(ZOO_SMB_TRANSPORT_STRUCT* transport)
     memset(&udp->broadcast_addr, 0, sizeof(udp->broadcast_addr));
     udp->broadcast_addr.sin_family = AF_INET;
     udp->broadcast_addr.sin_port = htons(transport->config->port);
-    udp->broadcast_addr.sin_addr.s_addr = htonl(INADDR_BROADCAST);
+    if (transport->config->address[0] != '\0' &&
+        inet_pton(AF_INET, transport->config->address, &udp->broadcast_addr.sin_addr) == 1)
+    {
+        /* Use configured discovery broadcast address (e.g., loopback-local fallback). */
+    }
+    else
+    {
+        udp->broadcast_addr.sin_addr.s_addr = htonl(INADDR_BROADCAST);
+    }
 
     ZOO_LOG_INFO(
         "sockfd=%d, addr=%s:%d, broadcast_addr=%s:%d, running=%d, data_observers=%p, user_data=%p, config=%p",
@@ -471,6 +520,22 @@ static ZOO_ERROR_TYPE udp_broadcast_send(void* impl,
         udp->sockfd, msg_buffer, msg_size, 0, (struct sockaddr*)&udp->broadcast_addr, sizeof(udp->broadcast_addr));
 
     ZOO_LOG_TRACE("udp_broadcast_send to %s ,service_name:%s, send size:%zd", receiver == NULL ? "all" : receiver, msg->header.sender, bytes_sent);
+    if (bytes_sent != (ssize_t)msg_size &&
+        (errno == EHOSTUNREACH || errno == ENETUNREACH || errno == EADDRNOTAVAIL))
+    {
+        struct sockaddr_in loopback_addr = udp->broadcast_addr;
+        if (inet_pton(AF_INET, "127.0.0.1", &loopback_addr.sin_addr) == 1)
+        {
+            ssize_t loopback_sent = sendto(
+                udp->sockfd, msg_buffer, msg_size, 0, (struct sockaddr*)&loopback_addr, sizeof(loopback_addr));
+            if (loopback_sent == (ssize_t)msg_size)
+            {
+                ZOO_LOG_WARN("udp_send: broadcast unreachable, fell back to loopback discovery");
+                bytes_sent = loopback_sent;
+            }
+        }
+    }
+
     if (bytes_sent != (ssize_t)msg_size)
     {
         ZOO_LOG_ERROR("udp_send: sendto failed, sent %zd bytes, expected %zu bytes, error: %s",

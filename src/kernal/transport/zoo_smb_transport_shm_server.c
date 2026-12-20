@@ -37,6 +37,15 @@
 /** @brief Maximum messages processed per cycle to prevent starvation */
 #define MAX_MESSAGES_PER_CYCLE 10
 
+/** @brief Adaptive server RX poll bounds (microseconds) */
+#define SERVER_LISTEN_FAST_TIMEOUT_US 200U
+#define SERVER_LISTEN_MAX_TIMEOUT_US 1000U
+
+
+/** @brief Bounded backpressure retries when a client TX ring is full */
+#define SHM_SEND_FULL_RETRIES 200
+#define SHM_SEND_FULL_RETRY_SLEEP_US 100U
+
 /** @brief Maximum consecutive errors before client disconnection */
 #define MAX_CONSECUTIVE_ERRORS 3
 
@@ -293,6 +302,75 @@ static void shm_log_available_senders(SHM_SERVER_IMPL_STRUCT* impl)
  * @param receiver Target receiver/sender name
  * @return Error code indicating success or failure
  */
+static ZOO_ERROR_TYPE shm_write_client_tx_with_backpressure(SHM_CLIENT_INFO_STRUCT* client,
+                                                                const uint8_t* msg_buffer,
+                                                                size_t msg_size,
+                                                                ZOO_BOOL* was_empty)
+{
+    if (!client || !client->tx_ring || !msg_buffer)
+    {
+        return ZOO_SMB_ERROR_INVALID_PARAM;
+    }
+
+    if (was_empty)
+    {
+        *was_empty = ZOO_FALSE;
+    }
+
+    ZOO_ERROR_TYPE result = ZOO_SMB_ERROR_SHM_BUFFER_FULL;
+    for (int attempt = 0; attempt < SHM_SEND_FULL_RETRIES; ++attempt)
+    {
+        ZOO_BOOL empty_before_write = zoo_smb_ring_buffer_is_empty(client->tx_ring);
+        result = zoo_smb_ring_buffer_write(client->tx_ring, msg_buffer, msg_size);
+        if (ZOO_SMB_IS_SUCCESS(result))
+        {
+            if (was_empty)
+            {
+                *was_empty = empty_before_write;
+            }
+            return result;
+        }
+
+        if (result != (ZOO_ERROR_TYPE)ZOO_SMB_ERROR_RINGBUF_FULL)
+        {
+            return result;
+        }
+
+        if (attempt + 1 < SHM_SEND_FULL_RETRIES)
+        {
+            usleep(SHM_SEND_FULL_RETRY_SLEEP_US);
+        }
+    }
+
+    return ZOO_SMB_ERROR_SHM_BUFFER_FULL;
+}
+
+/**
+ * @brief Return the reusable serialization buffer owned by the server transport.
+ *
+ * The SHM server send path runs on the single routing dispatcher thread, so a
+ * per-transport scratch buffer safely replaces a pooled allocation per send.
+ *
+ * @param impl Server implementation instance
+ * @return Buffer of MAX_TRANSPORT_BUFFER_SIZE bytes, or NULL on allocation failure
+ */
+static uint8_t* shm_server_get_tx_buffer(SHM_SERVER_IMPL_STRUCT* impl)
+{
+    if (!impl)
+    {
+        return NULL;
+    }
+    if (!impl->tx_scratch)
+    {
+        impl->tx_scratch = (uint8_t*)zoo_allocate_from_pool(MAX_TRANSPORT_BUFFER_SIZE);
+        if (impl->tx_scratch)
+        {
+            impl->tx_scratch_size = MAX_TRANSPORT_BUFFER_SIZE;
+        }
+    }
+    return impl->tx_scratch;
+}
+
 static ZOO_ERROR_TYPE shm_send_to_target_client(SHM_SERVER_IMPL_STRUCT* impl,
                                                     const ZOO_SMB_MSG_STRUCT* msg,
                                                     const char* receiver)
@@ -308,7 +386,7 @@ static ZOO_ERROR_TYPE shm_send_to_target_client(SHM_SERVER_IMPL_STRUCT* impl,
         return ZOO_SMB_ERROR_SERVICE_NOT_FOUND;
     }
 
-    uint8_t* msg_buffer = zoo_allocate_from_pool(MAX_TRANSPORT_BUFFER_SIZE);
+    uint8_t* msg_buffer = shm_server_get_tx_buffer(impl);
     if (!msg_buffer)
     {
         ZOO_LOG_ERROR("Failed to allocate memory for message buffer");
@@ -319,14 +397,22 @@ static ZOO_ERROR_TYPE shm_send_to_target_client(SHM_SERVER_IMPL_STRUCT* impl,
     if (msg_size == 0)
     {
         ZOO_LOG_ERROR("Failed to serialize message");
-        zoo_free_to_pool(msg_buffer);
         return ZOO_SMB_ERROR_TRANSPORT_SEND_FAILED;
     }
 
-    ZOO_ERROR_TYPE result = zoo_smb_ring_buffer_write(target_client->tx_ring, msg_buffer, msg_size);
+    ZOO_BOOL was_empty = ZOO_FALSE;
+    ZOO_ERROR_TYPE result = shm_write_client_tx_with_backpressure(target_client, msg_buffer, msg_size, &was_empty);
     if (ZOO_SMB_IS_SUCCESS(result))
     {
-        shm_notify_peer(target_client->event_fd);
+        if (was_empty)
+        {
+            SHM_CLIENT_HEADER_STRUCT* client_header = (SHM_CLIENT_HEADER_STRUCT*)target_client->shm_addr;
+            if (!client_header ||
+                shm_wakeup_should_notify(&client_header->wakeup_armed, &client_header->wakeup_pending))
+            {
+                (void)shm_wakeup_notify_fd(target_client->wake_tx_fd);
+            }
+        }
         ZOO_LOG_DEBUG("Message sent successfully: receiver='%s' -> physical_client='%s' (size=%zu)",
                           receiver,
                           target_client->name,
@@ -334,12 +420,11 @@ static ZOO_ERROR_TYPE shm_send_to_target_client(SHM_SERVER_IMPL_STRUCT* impl,
     }
     else
     {
-        ZOO_LOG_ERROR("Failed to write message to client %s: %s",
+        ZOO_LOG_WARN("Failed to write message to client %s: %s",
                           target_client->name,
                           zoo_smb_get_error_string(result));
     }
 
-    zoo_free_to_pool(msg_buffer);
     return result;
 }
 
@@ -352,7 +437,7 @@ static ZOO_ERROR_TYPE shm_send_to_target_client(SHM_SERVER_IMPL_STRUCT* impl,
 static ZOO_ERROR_TYPE shm_broadcast_to_all_clients(SHM_SERVER_IMPL_STRUCT* impl,
                                                        const ZOO_SMB_MSG_STRUCT* msg)
 {
-    uint8_t* msg_buffer = zoo_allocate_from_pool(MAX_TRANSPORT_BUFFER_SIZE);
+    uint8_t* msg_buffer = shm_server_get_tx_buffer(impl);
     if (!msg_buffer)
     {
         ZOO_LOG_ERROR("Failed to allocate memory for message buffer");
@@ -363,7 +448,6 @@ static ZOO_ERROR_TYPE shm_broadcast_to_all_clients(SHM_SERVER_IMPL_STRUCT* impl,
     if (msg_size == 0)
     {
         ZOO_LOG_ERROR("Failed to serialize message");
-        zoo_free_to_pool(msg_buffer);
         return ZOO_SMB_ERROR_TRANSPORT_SEND_FAILED;
     }
 
@@ -373,10 +457,19 @@ static ZOO_ERROR_TYPE shm_broadcast_to_all_clients(SHM_SERVER_IMPL_STRUCT* impl,
         SHM_CLIENT_INFO_STRUCT* client = (SHM_CLIENT_INFO_STRUCT*)zoo_list_at(impl->client_list, i);
         if (client && client->state == TRANSPORT_CONN_STATE_CONNECTED)
         {
-            ZOO_ERROR_TYPE result = zoo_smb_ring_buffer_write(client->tx_ring, msg_buffer, msg_size);
+            ZOO_BOOL was_empty = ZOO_FALSE;
+            ZOO_ERROR_TYPE result = shm_write_client_tx_with_backpressure(client, msg_buffer, msg_size, &was_empty);
             if (ZOO_SMB_IS_SUCCESS(result))
             {
-                shm_notify_peer(client->event_fd);
+                if (was_empty)
+                {
+                    SHM_CLIENT_HEADER_STRUCT* client_header = (SHM_CLIENT_HEADER_STRUCT*)client->shm_addr;
+                    if (!client_header ||
+                        shm_wakeup_should_notify(&client_header->wakeup_armed, &client_header->wakeup_pending))
+                    {
+                        (void)shm_wakeup_notify_fd(client->wake_tx_fd);
+                    }
+                }
                 sent_count++;
                 ZOO_LOG_DEBUG("Broadcast message sent to client: %s", client->name);
             }
@@ -389,7 +482,6 @@ static ZOO_ERROR_TYPE shm_broadcast_to_all_clients(SHM_SERVER_IMPL_STRUCT* impl,
         }
     }
 
-    zoo_free_to_pool(msg_buffer);
     ZOO_LOG_DEBUG("Broadcast completed: sent to %d clients", sent_count);
     return (sent_count > 0) ? ZOO_SMB_OK : ZOO_SMB_ERROR_PUBLICATION_NO_SUBSCRIBERS;
 }
@@ -464,17 +556,17 @@ static ZOO_ERROR_TYPE shm_server_create_master_segment(SHM_SERVER_IMPL_STRUCT* i
  */
 static ZOO_ERROR_TYPE shm_server_init_event_fd(SHM_SERVER_IMPL_STRUCT* impl)
 {
-    impl->server_event_fd = shm_eventfd_create();
+    impl->server_event_fd = shm_wakeup_channel_bind(impl->common.master_shm_key);
     if (impl->server_event_fd == -1)
     {
-        ZOO_LOG_ERROR("Failed to create server event fd: %s", strerror(errno));
+        ZOO_LOG_ERROR("Failed to create server wakeup channel: %s", strerror(errno));
         return ZOO_SMB_ERROR_EVENTFD_CREATION_FAILED;
     }
 
     if (impl->common.server_header)
     {
         impl->common.server_header->server_event_fd = impl->server_event_fd;
-        ZOO_LOG_DEBUG("Server event fd created and stored in header: %d", impl->server_event_fd);
+        ZOO_LOG_DEBUG("Server wakeup channel created: %d", impl->server_event_fd);
     }
 
     return ZOO_SMB_OK;
@@ -579,6 +671,58 @@ static void shm_server_cleanup_disconnected_clients(SHM_SERVER_IMPL_STRUCT* impl
 // ==============================================================================
 
 /**
+ * @brief Return a reusable read buffer owned by the server transport.
+ *
+ * Avoids a pool allocation/free for every received message. Falls back to a
+ * pooled temporary buffer when the scratch buffer cannot satisfy the request.
+ *
+ * @param impl Server implementation instance
+ * @param size Required buffer size in bytes
+ * @param out_from_pool Set to ZOO_TRUE when caller must zoo_free_to_pool() the buffer
+ * @return Buffer pointer, or NULL on allocation failure
+ */
+static uint8_t* shm_server_get_read_buffer(SHM_SERVER_IMPL_STRUCT* impl, size_t size, ZOO_BOOL* out_from_pool)
+{
+    if (out_from_pool)
+    {
+        *out_from_pool = ZOO_FALSE;
+    }
+
+    if (impl && size > 0)
+    {
+        if (impl->rx_scratch == NULL || impl->rx_scratch_size < size)
+        {
+            size_t new_size = MAX_TRANSPORT_BUFFER_SIZE;
+            if (new_size < size)
+            {
+                new_size = size;
+            }
+            if (impl->rx_scratch)
+            {
+                zoo_free_to_pool(impl->rx_scratch);
+                impl->rx_scratch = NULL;
+                impl->rx_scratch_size = 0;
+            }
+            impl->rx_scratch = (uint8_t*)zoo_allocate_from_pool(new_size);
+            if (impl->rx_scratch)
+            {
+                impl->rx_scratch_size = new_size;
+            }
+        }
+        if (impl->rx_scratch && impl->rx_scratch_size >= size)
+        {
+            return impl->rx_scratch;
+        }
+    }
+
+    if (out_from_pool)
+    {
+        *out_from_pool = ZOO_TRUE;
+    }
+    return (uint8_t*)zoo_allocate_from_pool(size);
+}
+
+/**
  * @brief Process single message from client (enhanced with sender mapping)
  * @param impl Server implementation instance
  * @param client Client information structure
@@ -615,8 +759,9 @@ static ZOO_ERROR_TYPE shm_process_single_message(SHM_SERVER_IMPL_STRUCT* impl,
                       client->name,
                       msg_size);
 
-    // Allocate message buffer
-    uint8_t* msg_buffer = (uint8_t*)zoo_allocate_from_pool(msg_size);
+    // Reuse the server scratch buffer for ring reads when possible
+    ZOO_BOOL msg_buffer_from_pool = ZOO_FALSE;
+    uint8_t* msg_buffer = shm_server_get_read_buffer(impl, msg_size, &msg_buffer_from_pool);
     if (!msg_buffer)
     {
         ZOO_LOG_ERROR("Failed to allocate message buffer of size %zu for client %s",
@@ -632,7 +777,10 @@ static ZOO_ERROR_TYPE shm_process_single_message(SHM_SERVER_IMPL_STRUCT* impl,
         ZOO_LOG_ERROR("Failed to read message from client %s: %s",
                           client->name,
                           zoo_smb_get_error_string(result));
-        zoo_free_to_pool(msg_buffer);
+        if (msg_buffer_from_pool)
+        {
+            zoo_free_to_pool(msg_buffer);
+        }
         return result;
     }
 
@@ -641,7 +789,10 @@ static ZOO_ERROR_TYPE shm_process_single_message(SHM_SERVER_IMPL_STRUCT* impl,
     if (!msg_out)
     {
         ZOO_LOG_ERROR("Failed to get default message structure");
-        zoo_free_to_pool(msg_buffer);
+        if (msg_buffer_from_pool)
+        {
+            zoo_free_to_pool(msg_buffer);
+        }
         return ZOO_SMB_ERROR_ALLOCATION_FAILED;
     }
 
@@ -652,7 +803,10 @@ static ZOO_ERROR_TYPE shm_process_single_message(SHM_SERVER_IMPL_STRUCT* impl,
                           client->name,
                           zoo_smb_get_error_string(result));
         zoo_smb_destroy_message(msg_out);
-        zoo_free_to_pool(msg_buffer);
+        if (msg_buffer_from_pool)
+        {
+            zoo_free_to_pool(msg_buffer);
+        }
         return result;
     }
 
@@ -680,11 +834,22 @@ static ZOO_ERROR_TYPE shm_process_single_message(SHM_SERVER_IMPL_STRUCT* impl,
     size_t observer_count = 0;
     TRANSPORT_DATA_OBSERVER_STRUCT** snapshot = NULL;
 
+    TRANSPORT_DATA_OBSERVER_STRUCT* stack_snapshot[8];
+    ZOO_BOOL using_stack_snapshot = ZOO_FALSE;
+
     ZOO_MUTEX_LOCK(&impl->common.transport->data_observers_lock);
     observer_count = zoo_list_size(observers);
     if (observer_count > 0)
     {
-        snapshot = (TRANSPORT_DATA_OBSERVER_STRUCT**)zoo_allocate_from_pool(sizeof(TRANSPORT_DATA_OBSERVER_STRUCT*) * observer_count);
+        if (observer_count <= (sizeof(stack_snapshot) / sizeof(stack_snapshot[0])))
+        {
+            snapshot = stack_snapshot;
+            using_stack_snapshot = ZOO_TRUE;
+        }
+        else
+        {
+            snapshot = (TRANSPORT_DATA_OBSERVER_STRUCT**)zoo_allocate_from_pool(sizeof(TRANSPORT_DATA_OBSERVER_STRUCT*) * observer_count);
+        }
     }
 
     for (size_t i = 0; i < observer_count; i++)
@@ -700,7 +865,10 @@ static ZOO_ERROR_TYPE shm_process_single_message(SHM_SERVER_IMPL_STRUCT* impl,
     if (observer_count > 0 && snapshot == NULL)
     {
         ZOO_LOG_ERROR("Failed to allocate observer snapshot");
-        zoo_free_to_pool(msg_buffer);
+        if (msg_buffer_from_pool)
+        {
+            zoo_free_to_pool(msg_buffer);
+        }
         zoo_smb_destroy_message(msg_out);
         return ZOO_SMB_ERROR_OUT_OF_MEMORY;
     }
@@ -715,10 +883,16 @@ static ZOO_ERROR_TYPE shm_process_single_message(SHM_SERVER_IMPL_STRUCT* impl,
                 observer->handler(observer->user_data, msg_out);
             }
         }
-        zoo_free_to_pool(snapshot);
+        if (!using_stack_snapshot)
+        {
+            zoo_free_to_pool(snapshot);
+        }
     }
 
-    zoo_free_to_pool(msg_buffer);
+    if (msg_buffer_from_pool)
+    {
+        zoo_free_to_pool(msg_buffer);
+    }
     zoo_smb_destroy_message(msg_out);
     return ZOO_SMB_OK;
 }
@@ -865,6 +1039,8 @@ static ZOO_ERROR_TYPE shm_validate_and_register_client(SHM_SERVER_IMPL_STRUCT* i
     client_info->client_id = impl->next_client_id++;
     client_info->pid = reg_request->client_pid;
     client_info->event_fd = -1;
+    client_info->wake_tx_fd = -1;
+    client_info->shm_key = reg_request->client_shm_key;
     client_info->shm_id = client_shm_id;
     client_info->shm_addr = client_shm_addr;
     client_info->shm_size = shm_info.shm_segsz;
@@ -898,7 +1074,7 @@ static ZOO_ERROR_TYPE shm_validate_and_register_client(SHM_SERVER_IMPL_STRUCT* i
                       ring_buffer_size);
 
     void* tx_ring_addr = base_addr + client_header_size;
-    client_info->tx_ring = zoo_smb_ring_buffer_create_in_memory(tx_ring_addr, ring_buffer_size, ZOO_TRUE);
+    client_info->tx_ring = zoo_smb_ring_buffer_create_in_memory(tx_ring_addr, ring_buffer_size, ZOO_FALSE);
     if (!client_info->tx_ring)
     {
         ZOO_LOG_ERROR("Failed to create TX ring buffer for client: %s", client_info->name);
@@ -909,7 +1085,7 @@ static ZOO_ERROR_TYPE shm_validate_and_register_client(SHM_SERVER_IMPL_STRUCT* i
     }
 
     void* rx_ring_addr = base_addr + client_header_size + ring_buffer_size;
-    client_info->rx_ring = zoo_smb_ring_buffer_create_in_memory(rx_ring_addr, ring_buffer_size, ZOO_TRUE);
+    client_info->rx_ring = zoo_smb_ring_buffer_create_in_memory(rx_ring_addr, ring_buffer_size, ZOO_FALSE);
     if (!client_info->rx_ring)
     {
         ZOO_LOG_ERROR("Failed to create RX ring buffer for client: %s", client_info->name);
@@ -926,6 +1102,13 @@ static ZOO_ERROR_TYPE shm_validate_and_register_client(SHM_SERVER_IMPL_STRUCT* i
                       ring_buffer_size,
                       rx_ring_addr,
                       ring_buffer_size);
+
+    // Connect a sender socket so the server can wake this client's select loop.
+    client_info->wake_tx_fd = shm_wakeup_channel_connect(reg_request->client_shm_key);
+    if (client_info->wake_tx_fd < 0)
+    {
+        ZOO_LOG_WARN("Failed to connect client wakeup channel for %s", client_info->name);
+    }
 
     // Update client state to connected
     shm_server_update_client_state(impl, client_info, TRANSPORT_CONN_STATE_CONNECTED);
@@ -1035,8 +1218,14 @@ ZOO_ERROR_TYPE shm_server_send(void* impl_ptr, const ZOO_SMB_MSG_STRUCT* msg, co
         return ZOO_SMB_ERROR_NOT_STARTED;
     }
 
-    return receiver ? shm_send_to_target_client(impl, msg, receiver)
-                    : shm_broadcast_to_all_clients(impl, msg);
+    if (!receiver ||
+        strcmp(receiver, SMB_MULTICAST) == 0 ||
+        strcmp(receiver, SMB_BROADCAST) == 0)
+    {
+        return shm_broadcast_to_all_clients(impl, msg);
+    }
+
+    return shm_send_to_target_client(impl, msg, receiver);
 }
 
 /**
@@ -1073,6 +1262,7 @@ ZOO_ERROR_TYPE shm_server_init(ZOO_SMB_TRANSPORT_STRUCT* transport)
     impl->common.should_stop = ZOO_FALSE;
     impl->next_client_id = 1;
     impl->server_event_fd = -1;
+    impl->idle_wait_us = SERVER_LISTEN_FAST_TIMEOUT_US;
 
     // Create client list
     impl->client_list = zoo_list_create(ZOO_SMB_SHM_MAX_CLIENTS);
@@ -1096,6 +1286,44 @@ ZOO_ERROR_TYPE shm_server_init(ZOO_SMB_TRANSPORT_STRUCT* transport)
 
     ZOO_LOG_INFO("SHM server transport initialized: %s", transport->config->name);
     return ZOO_SMB_OK;
+}
+
+/**
+ * @brief Check whether the server has pending registrations or unread client data.
+ * @param impl Server implementation instance
+ * @return ZOO_TRUE when immediate processing is warranted
+ */
+static ZOO_BOOL shm_server_has_pending_work(SHM_SERVER_IMPL_STRUCT* impl)
+{
+    if (!impl)
+    {
+        return ZOO_FALSE;
+    }
+
+    if (impl->common.server_header)
+    {
+        ZOO_SMB_SHM_CLIENT_REGISTRATION* reg_area =
+            (ZOO_SMB_SHM_CLIENT_REGISTRATION*)((uint8_t*)impl->common.server_header + sizeof(SHM_SERVER_HEADER_STRUCT));
+        for (uint32_t i = 0; i < ZOO_SMB_SHM_MAX_PENDING_REGISTRATIONS; i++)
+        {
+            if (reg_area[i].status == ZOO_SMB_REGISTRATION_PENDING)
+            {
+                return ZOO_TRUE;
+            }
+        }
+    }
+
+    for (size_t i = 0; i < zoo_list_size(impl->client_list); i++)
+    {
+        SHM_CLIENT_INFO_STRUCT* client = (SHM_CLIENT_INFO_STRUCT*)zoo_list_at(impl->client_list, i);
+        if (client && client->state == TRANSPORT_CONN_STATE_CONNECTED &&
+            client->rx_ring && zoo_smb_ring_buffer_has_data(client->rx_ring))
+        {
+            return ZOO_TRUE;
+        }
+    }
+
+    return ZOO_FALSE;
 }
 
 /**
@@ -1146,12 +1374,54 @@ ZOO_ERROR_TYPE shm_server_start(void* impl_ptr)
     // Main server loop
     while (!impl->common.should_stop)
     {
+        shm_wakeup_drain_fd(impl->server_event_fd);
+
         shm_server_cleanup_disconnected_clients(impl);
         shm_server_accept_new_clients(impl);
 
-        // Wait for events or timeout
+        // Process messages from all connected clients
+        for (size_t i = 0; i < zoo_list_size(impl->client_list); i++)
+        {
+            SHM_CLIENT_INFO_STRUCT* client = (SHM_CLIENT_INFO_STRUCT*)zoo_list_at(impl->client_list, i);
+            if (client && client->state == TRANSPORT_CONN_STATE_CONNECTED)
+            {
+                shm_server_process_client_messages(impl, client);
+            }
+        }
+
+        if (shm_server_has_pending_work(impl))
+        {
+            /* More data or registrations arrived; keep draining without waiting. */
+            impl->idle_wait_us = SERVER_LISTEN_FAST_TIMEOUT_US;
+            continue;
+        }
+
+        /* Announce that we are about to block, then re-check for work so a
+         * sender that raced with the arming still wakes us (no lost wakeup). */
+        if (impl->common.server_header)
+        {
+            shm_wakeup_arm(&impl->common.server_header->wakeup_armed,
+                           &impl->common.server_header->wakeup_pending);
+            if (shm_server_has_pending_work(impl))
+            {
+                shm_wakeup_disarm(&impl->common.server_header->wakeup_armed);
+                continue;
+            }
+        }
+
+        uint32_t wait_us = impl->idle_wait_us;
+        if (wait_us < SERVER_LISTEN_FAST_TIMEOUT_US)
+        {
+            wait_us = SERVER_LISTEN_FAST_TIMEOUT_US;
+        }
+        if (wait_us > SERVER_LISTEN_MAX_TIMEOUT_US)
+        {
+            wait_us = SERVER_LISTEN_MAX_TIMEOUT_US;
+        }
+
+        // Wait for wakeup or timeout
         fd_set read_fds;
-        struct timeval timeout = {.tv_sec = 0, .tv_usec = 50000};
+        struct timeval timeout = {.tv_sec = (time_t)(wait_us / 1000000U), .tv_usec = (long)(wait_us % 1000000U)};
         int max_fd = 0;
 
         FD_ZERO(&read_fds);
@@ -1165,22 +1435,23 @@ ZOO_ERROR_TYPE shm_server_start(void* impl_ptr)
         if (select_result > 0 && impl->server_event_fd >= 0 &&
             FD_ISSET(impl->server_event_fd, &read_fds))
         {
-            uint64_t event_val;
-            ssize_t bytes_read = read(impl->server_event_fd, &event_val, sizeof(event_val));
-            if (bytes_read < 0)
+            shm_wakeup_drain_fd(impl->server_event_fd);
+            impl->idle_wait_us = SERVER_LISTEN_FAST_TIMEOUT_US;
+        }
+        else if (select_result == 0)
+        {
+            /* Idle timeout: exponential backoff reduces polling overhead. */
+            uint32_t next_us = wait_us * 2U;
+            if (next_us > SERVER_LISTEN_MAX_TIMEOUT_US)
             {
-                ZOO_LOG_WARN("server eventfd read failed: %s", strerror(errno));
+                next_us = SERVER_LISTEN_MAX_TIMEOUT_US;
             }
+            impl->idle_wait_us = next_us;
         }
 
-        // Process messages from all connected clients
-        for (size_t i = 0; i < zoo_list_size(impl->client_list); i++)
+        if (impl->common.server_header)
         {
-            SHM_CLIENT_INFO_STRUCT* client = (SHM_CLIENT_INFO_STRUCT*)zoo_list_at(impl->client_list, i);
-            if (client && client->state == TRANSPORT_CONN_STATE_CONNECTED)
-            {
-                shm_server_process_client_messages(impl, client);
-            }
+            shm_wakeup_disarm(&impl->common.server_header->wakeup_armed);
         }
     }
 
@@ -1256,10 +1527,24 @@ void shm_server_destroy(void* impl_ptr)
     // Stop server if still running
     shm_server_stop(impl);
 
+    // Release reusable buffers
+    if (impl->rx_scratch)
+    {
+        zoo_free_to_pool(impl->rx_scratch);
+        impl->rx_scratch = NULL;
+        impl->rx_scratch_size = 0;
+    }
+    if (impl->tx_scratch)
+    {
+        zoo_free_to_pool(impl->tx_scratch);
+        impl->tx_scratch = NULL;
+        impl->tx_scratch_size = 0;
+    }
+
     // Close event file descriptor
     if (impl->server_event_fd >= 0)
     {
-        shm_eventfd_close(impl->server_event_fd);
+        shm_wakeup_channel_close(impl->server_event_fd, impl->common.master_shm_key);
         impl->server_event_fd = -1;
     }
 

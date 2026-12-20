@@ -125,6 +125,59 @@ void test_destroy_null_ctx(void) {
 }
 
 /**
+ * @brief Tracking beyond capacity must evict oldest states instead of failing.
+ */
+void test_state_tracking_evicts_oldest_when_full(void) {
+    ZOO_SMB_QOS_POLICY_STRUCT policy = ZOO_SMB_DEFAULT_QOS_POLICY();
+    policy.resource_limits_enabled = ZOO_TRUE;
+    policy.resource_limits.max_samples = 32;
+
+    ZOO_SMB_QOS_CTX_HANDLE ctx = zoo_smb_create_qos_ctx(&policy);
+    TEST_ASSERT_NOT_NULL(ctx);
+
+    for (uint64_t req_id = 1; req_id <= 200; ++req_id) {
+        ZOO_ERROR_TYPE ret = zoo_smb_qos_ctx_set_state(ctx, req_id, ZOO_SMB_MSG_ST_SENDING, NULL);
+        TEST_ASSERT_EQUAL(ZOO_SMB_OK, ret);
+    }
+
+    ZOO_SMB_QOS_STATE_STRUCT* latest = zoo_smb_qos_ctx_get_state(ctx, 200);
+    TEST_ASSERT_NOT_NULL(latest);
+    TEST_ASSERT_EQUAL(ZOO_SMB_MSG_ST_SENDING, latest->status);
+
+    /* Oldest entries must have been evicted to stay within capacity. */
+    TEST_ASSERT_NULL(zoo_smb_qos_ctx_get_state(ctx, 1));
+
+    zoo_smb_destroy_qos_ctx(ctx);
+}
+
+/**
+ * @brief Recycled tracking entries must not revive stale state for evicted requests.
+ */
+void test_state_recycling_after_eviction(void) {
+    ZOO_SMB_QOS_POLICY_STRUCT policy = ZOO_SMB_DEFAULT_QOS_POLICY();
+    policy.resource_limits_enabled = ZOO_TRUE;
+    policy.resource_limits.max_samples = 4;
+
+    ZOO_SMB_QOS_CTX_HANDLE ctx = zoo_smb_create_qos_ctx(&policy);
+    TEST_ASSERT_NOT_NULL(ctx);
+
+    for (uint64_t req_id = 1; req_id <= 4; ++req_id) {
+        TEST_ASSERT_EQUAL(ZOO_SMB_OK, zoo_smb_qos_ctx_set_state(ctx, req_id, ZOO_SMB_MSG_ST_SENDING, NULL));
+    }
+
+    /* Adding a fifth state evicts request 1 and recycles its entry. */
+    TEST_ASSERT_EQUAL(ZOO_SMB_OK, zoo_smb_qos_ctx_set_state(ctx, 5, ZOO_SMB_MSG_ST_ACKED, NULL));
+    TEST_ASSERT_NULL(zoo_smb_qos_ctx_get_state(ctx, 1));
+    TEST_ASSERT_EQUAL(ZOO_SMB_MSG_ST_ACKED, zoo_smb_qos_ctx_get_msg_status(ctx, 5));
+
+    /* Re-tracking a previously evicted request must start from the new status. */
+    TEST_ASSERT_EQUAL(ZOO_SMB_OK, zoo_smb_qos_ctx_set_state(ctx, 1, ZOO_SMB_MSG_ST_CREATED, NULL));
+    TEST_ASSERT_EQUAL(ZOO_SMB_MSG_ST_CREATED, zoo_smb_qos_ctx_get_msg_status(ctx, 1));
+
+    zoo_smb_destroy_qos_ctx(ctx);
+}
+
+/**
  * @brief Test or example function main.
  */
 int main(void) {
@@ -137,6 +190,8 @@ int main(void) {
     RUN_TEST(test_remove_state);
     RUN_TEST(test_is_msg_status);
     RUN_TEST(test_destroy_null_ctx);
+    RUN_TEST(test_state_tracking_evicts_oldest_when_full);
+    RUN_TEST(test_state_recycling_after_eviction);
 
     return UNITY_END();
 }

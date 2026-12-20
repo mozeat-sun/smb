@@ -58,6 +58,7 @@ typedef struct ZOO_QUEUE_STRUCT
     ZOO_MUTEX_T messages_mutex;         /**< Mutex for message operations */
     ZOO_MUTEX_T observers_mutex;        /**< Mutex for observer operations */
     ZOO_COND_T cond;                    /**< Condition variable for blocking */
+    ZOO_SIZE_T active_waiters;          /**< Threads blocked on cond, guarded by messages_mutex */
 } ZOO_QUEUE_STRUCT;
 
 /**
@@ -181,6 +182,7 @@ ZOO_QUEUE_HANDLE zoo_create_queue(ZOO_SIZE_T max_queue_size)
         zoo_free_to_pool(queue);
         return NULL;
     }
+    queue->active_waiters = 0;
     return queue;
 }
 
@@ -278,20 +280,10 @@ ZOO_BOOL zoo_queue_enqueue(
 
     ZOO_QUEUE_STRUCT* queue = (ZOO_QUEUE_STRUCT*)queue_handle;
 
-    ZOO_MUTEX_LOCK(&queue->messages_mutex);
-
-    // Check if queue is full
-    if (zoo_list_size(queue->messages) >= queue->max_queue_size)
-    {
-        ZOO_MUTEX_UNLOCK(&queue->messages_mutex);
-        return ZOO_FALSE;
-    }
-
-    // Create new message node
+    // Create new message node outside the queue lock to keep the critical section short
     QUEUE_NODE_STRUCT* node = (QUEUE_NODE_STRUCT*)zoo_allocate_from_pool(sizeof(QUEUE_NODE_STRUCT));
     if (!node)
     {
-        ZOO_MUTEX_UNLOCK(&queue->messages_mutex);
         return ZOO_FALSE;
     }
 
@@ -303,20 +295,34 @@ ZOO_BOOL zoo_queue_enqueue(
     node->priority = 0;
     node->arrived_timestamp = ZOO_TIME_GET();
 
-    // Add to list
-    ZOO_ERROR_T result = zoo_list_push_back(queue->messages, node);
-    if (result != ZOO_OK)
+    ZOO_MUTEX_LOCK(&queue->messages_mutex);
+
+    // Check if queue is full
+    if (zoo_list_size(queue->messages) >= queue->max_queue_size)
     {
-        zoo_free_to_pool(node);
         ZOO_MUTEX_UNLOCK(&queue->messages_mutex);
+        zoo_free_to_pool(node);
         return ZOO_FALSE;
     }
 
+    // Add to list
+    ZOO_ERROR_T result = zoo_list_push_back(queue->messages, node);
+    ZOO_BOOL signal_needed = (result == ZOO_OK && queue->active_waiters > 0);
+
     ZOO_MUTEX_UNLOCK(&queue->messages_mutex);
+
+    if (result != ZOO_OK)
+    {
+        zoo_free_to_pool(node);
+        return ZOO_FALSE;
+    }
 
     // Notify observers and signal waiting threads
     notify_observers(queue, msg, context, handler);
-    ZOO_COND_SIGNAL(&queue->cond);
+    if (signal_needed)
+    {
+        ZOO_COND_SIGNAL(&queue->cond);
+    }
 
     return ZOO_TRUE;
 }
@@ -351,7 +357,9 @@ bool zoo_queue_dequeue(
     while (queue->messages && zoo_list_size(queue->messages) == 0 &&
            block_if_empty && !ZOO_ATOMIC_LOAD(&queue->exit_flag))
     {
+        queue->active_waiters++;
         ZOO_COND_WAIT(&queue->cond, &queue->messages_mutex);
+        queue->active_waiters--;
     }
 
     // Check exit condition
@@ -375,9 +383,10 @@ bool zoo_queue_dequeue(
     *handler = node->handler;
     if (user_data) *user_data = node->user_data;
 
-    // Free the node
-    zoo_free_to_pool(node);
     ZOO_MUTEX_UNLOCK(&queue->messages_mutex);
+
+    // Free the node outside the queue lock
+    zoo_free_to_pool(node);
 
     return ZOO_TRUE;
 }

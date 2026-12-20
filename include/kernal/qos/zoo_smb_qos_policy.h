@@ -343,6 +343,23 @@ extern "C"
     } ZOO_SMB_QOS_POLICY_STRUCT;
 
     /**
+     * @brief Returns whether a policy requires acknowledgements and per-message QoS tracking.
+     *
+     * Reliability kinds below RELIABLE are best-effort by contract, so they do not
+     * generate ACK traffic or per-message request state tracking.
+     *
+     * @param policy QoS policy to inspect; NULL is treated as best-effort.
+     * @return ZOO_TRUE when acks and message state tracking are required.
+     */
+    static inline ZOO_BOOL zoo_smb_qos_policy_requires_ack(const ZOO_SMB_QOS_POLICY_STRUCT* policy)
+    {
+        return (policy != NULL && policy->reliability_enabled &&
+                policy->reliability.kind >= ZOO_SMB_QOS_RELIABILITY_RELIABLE)
+                   ? ZOO_TRUE
+                   : ZOO_FALSE;
+    }
+
+    /**
      * @brief Creates a new QoS (Quality of Service) entity based on the specified policy.
      *
      * This function initializes and returns a handle to a QoS entity configured according to

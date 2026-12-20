@@ -61,8 +61,13 @@ extern "C"
         int server_event_fd;                       /**< Server event file descriptor */
 
         // Event handling fields
-        int max_fd;      /**< Maximum file descriptor for select */
-        fd_set read_fds; /**< File descriptor set for reading */
+        int max_fd;           /**< Maximum file descriptor for select */
+        fd_set read_fds;      /**< File descriptor set for reading */
+        uint32_t idle_wait_us; /**< Adaptive wait between client RX ring polls (microseconds) */
+        uint8_t* rx_scratch;   /**< Reusable buffer for ring reads (sized rx_scratch_size) */
+        size_t rx_scratch_size;/**< Size of rx_scratch in bytes */
+        uint8_t* tx_scratch;   /**< Reusable buffer for serializing sends */
+        size_t tx_scratch_size;/**< Size of tx_scratch in bytes */
     };
 
     // ==============================================================================

@@ -43,6 +43,17 @@ static struct
 
 static size_t g_shm_eventfd_pair_count = 0;
 
+static size_t shm_adjust_client_segment_size(size_t requested_size)
+{
+    size_t min_size = sizeof(SHM_CLIENT_HEADER_STRUCT) + 2U * 4096U;
+    if (requested_size < min_size)
+    {
+        requested_size = min_size;
+    }
+
+    return requested_size;
+}
+
 static void shm_register_eventfd_pair(int primary_fd, int peer_fd)
 {
     if (primary_fd < 0 || peer_fd < 0 || g_shm_eventfd_pair_count >= ZOO_SMB_EVENTFD_PAIR_CAPACITY)
@@ -154,13 +165,16 @@ ZOO_ERROR_TYPE shm_create_client_segment(SHM_CLIENT_INFO_STRUCT* client,
     ZOO_SMB_UNUSED(reg_info);
 
     // Calculate required size for client segment
-    size_t segment_size = ZOO_SMB_SHM_CLIENT_SIZE;
+    size_t segment_size = shm_adjust_client_segment_size(ZOO_SMB_SHM_CLIENT_SIZE);
+
+    const size_t min_segment_size = sizeof(SHM_CLIENT_HEADER_STRUCT) + 2U * 4096U;
 
     // Create shared memory segment
-    int shm_id = shmget(client->shm_key, segment_size, IPC_CREAT | IPC_EXCL | 0666);
-    if (shm_id == -1)
+    int shm_id = -1;
+    for (;;)
     {
-        if (errno == EEXIST)
+        shm_id = shmget(client->shm_key, segment_size, IPC_CREAT | IPC_EXCL | 0666);
+        if (shm_id == -1 && errno == EEXIST)
         {
             ZOO_LOG_WARN("Client shared memory already exists, removing...");
             int old_id = shmget(client->shm_key, 0, 0);
@@ -171,11 +185,36 @@ ZOO_ERROR_TYPE shm_create_client_segment(SHM_CLIENT_INFO_STRUCT* client,
             shm_id = shmget(client->shm_key, segment_size, IPC_CREAT | 0666);
         }
 
-        if (shm_id == -1)
+        if (shm_id != -1)
         {
-            ZOO_LOG_ERROR("Failed to create client shared memory: %s", strerror(errno));
-            return ZOO_SMB_ERROR_SHM_CREATE_FAILED;
+            break;
         }
+
+        if ((errno == EINVAL || errno == ENOMEM) && segment_size > min_segment_size)
+        {
+            size_t next_size = segment_size > (min_segment_size + 4096U)
+                                   ? (segment_size - 4096U)
+                                   : min_segment_size;
+            if (next_size == segment_size)
+            {
+                break;
+            }
+
+            ZOO_LOG_WARN("shmget rejected segment size %zu with errno=%d; retrying with %zu",
+                         segment_size,
+                         errno,
+                         next_size);
+            segment_size = next_size;
+            continue;
+        }
+
+        break;
+    }
+
+    if (shm_id == -1)
+    {
+        ZOO_LOG_ERROR("Failed to create client shared memory: %s", strerror(errno));
+        return ZOO_SMB_ERROR_SHM_CREATE_FAILED;
     }
 
     // Attach to shared memory
@@ -223,7 +262,7 @@ ZOO_ERROR_TYPE shm_init_client_resources(SHM_CLIENT_INFO_STRUCT* client)
     // Set event fd (should be created before calling this function)
     if (client->event_fd < 0)
     {
-        client->event_fd = shm_eventfd_create();
+        client->event_fd = shm_wakeup_channel_bind(client->shm_key);
         if (client->event_fd == -1)
         {
             ZOO_LOG_ERROR("Failed to create client event fd: %s", strerror(errno));
@@ -243,24 +282,24 @@ ZOO_ERROR_TYPE shm_init_client_resources(SHM_CLIENT_INFO_STRUCT* client)
 
     // Create TX ring buffer (server -> client)
     void* tx_addr = base_addr + header_size;
-    client->tx_ring = zoo_smb_ring_buffer_create_in_memory(tx_addr, ring_size, ZOO_TRUE);
+    client->tx_ring = zoo_smb_ring_buffer_create_in_memory(tx_addr, ring_size, ZOO_FALSE);
     if (!client->tx_ring)
     {
         ZOO_LOG_ERROR("Failed to create TX ring buffer for client: %s", client->name);
-        shm_eventfd_close(client->event_fd);
+        shm_wakeup_channel_close(client->event_fd, client->shm_key);
         client->event_fd = -1;
         return ZOO_SMB_ERROR_RINGBUF_CREATE_FAILED;
     }
 
     // Create RX ring buffer (client -> server)
     void* rx_addr = base_addr + header_size + ring_size;
-    client->rx_ring = zoo_smb_ring_buffer_create_in_memory(rx_addr, ring_size, ZOO_TRUE);
+    client->rx_ring = zoo_smb_ring_buffer_create_in_memory(rx_addr, ring_size, ZOO_FALSE);
     if (!client->rx_ring)
     {
         ZOO_LOG_ERROR("Failed to create RX ring buffer for client: %s", client->name);
         zoo_smb_ring_buffer_destroy(client->tx_ring);
         client->tx_ring = NULL;
-        shm_eventfd_close(client->event_fd);
+        shm_wakeup_channel_close(client->event_fd, client->shm_key);
         client->event_fd = -1;
         return ZOO_SMB_ERROR_RINGBUF_CREATE_FAILED;
     }
@@ -303,8 +342,15 @@ void shm_cleanup_client_resources(SHM_CLIENT_INFO_STRUCT* client)
     // Close event fd
     if (client->event_fd >= 0)
     {
-        shm_eventfd_close(client->event_fd);
+        shm_wakeup_channel_close(client->event_fd, client->shm_key);
         client->event_fd = -1;
+    }
+
+    // Close server-side sender socket used to wake this client
+    if (client->wake_tx_fd >= 0)
+    {
+        close(client->wake_tx_fd);
+        client->wake_tx_fd = -1;
     }
 
     // Detach from shared memory
@@ -461,11 +507,22 @@ key_t shm_generate_key(const char* name, int segment_id)
         hash = ((hash << 5) + hash) + (uint32_t)name[i];
     }
 
-    // Combine with base key and segment ID
-    key_t key = ZOO_SMB_SHM_KEY_BASE + (hash & 0xFFFF) + (segment_id << 16);
+    /*
+     * Keep generated keys in the positive key_t range for SysV shmget portability.
+     * Some platforms reject negative keys with EINVAL.
+     */
+    uint32_t segment_bits = ((uint32_t)segment_id & 0xFFFFu) << 16;
+    uint32_t raw_key = (uint32_t)ZOO_SMB_SHM_KEY_BASE + (hash & 0xFFFFu) + segment_bits;
+    raw_key &= 0x7FFFFFFFu;
+    if (raw_key == 0u)
+    {
+        raw_key = 1u;
+    }
+
+    key_t key = (key_t)raw_key;
 
     ZOO_LOG_DEBUG("Generated SHM key: 0x%08x for name '%s', segment %d (hash: 0x%08x)",
-                      key,
+                      (unsigned int)raw_key,
                       name,
                       segment_id,
                       hash);

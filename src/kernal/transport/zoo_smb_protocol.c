@@ -426,8 +426,10 @@ size_t zoo_smb_protocol_serialize(const ZOO_SMB_MSG_STRUCT* msg, uint8_t* buffer
         return 0;
     }
 
-    // Clear buffer
-    memset(buffer, 0, buffer_size);
+    // Clear only the bytes that will actually be written (callers pass a
+    // transport-sized scratch buffer, so zeroing buffer_size would wipe up to
+    // 40KB per message).
+    memset(buffer, 0, required_size);
 
     // Prepare header with byte order conversion if needed
     ZOO_SMB_MSG_HEADER_STRUCT header = msg->header;

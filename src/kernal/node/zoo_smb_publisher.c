@@ -488,6 +488,11 @@ static void publisher_on_handle_PUBACK_msg_cb(IN void* context, IN const void* m
 
     ZOO_SMB_PUBLISHER_STRUCT* publisher = (ZOO_SMB_PUBLISHER_STRUCT*)context;
     ZOO_SMB_MSG_STRUCT* message = (ZOO_SMB_MSG_STRUCT*)msg;
+    ZOO_SMB_QOS_POLICY_HANDLE qos_policy = zoo_smb_qos_get_policy(publisher->qos_entity);
+    if (!zoo_smb_qos_policy_requires_ack(qos_policy))
+    {
+        return;
+    }
     ZOO_SMB_SUBSCRIBER_QOS_CTX_STRUCT* subscriber_ctx = publisher_find_subscriber_ctx_by_name(publisher, message->header.sender);
     if (subscriber_ctx && subscriber_ctx->qos_ctx)
     {
@@ -645,7 +650,8 @@ void zoo_smb_destroy_publisher(IN ZOO_SMB_PUBLISHER_HANDLE publisher)
  * @brief Publishes one PUB message from publisher context.
  *
  * When reliability is enabled and subscriber state exists, QoS state tracking
- * is initialized before send and message ownership may be retained until ACK.
+ * is initialized before send. Message lifetime stays with the routing engine
+ * after send; QoS state does not retain payload ownership.
  *
  * @param publisher Handle to the publisher node.
  * @param msg_id Application message identifier.
@@ -673,12 +679,12 @@ ZOO_ERROR_TYPE zoo_smb_publish_message(
         return ZOO_SMB_ERROR_OUT_OF_MEMORY;
     }
 
-    ZOO_BOOL delete_message_after_send = ZOO_TRUE;
+    /* The routing engine owns the message once it is enqueued. QoS state tracking
+     * records lifecycle status only and must not retain the message payload. */
     ZOO_SMB_QOS_POLICY_HANDLE qos_policy = zoo_smb_qos_get_policy(publisher->qos_entity);
-    if (qos_policy && qos_policy->reliability_enabled && zoo_list_size(publisher->subscribers) > 0)
+    if (zoo_smb_qos_policy_requires_ack(qos_policy) && zoo_list_size(publisher->subscribers) > 0)
     {
-        delete_message_after_send = ZOO_FALSE;
-        publisher_set_all_subscribers_qos_msg_status(publisher, request_id, ZOO_SMB_MSG_ST_CREATED, message);
+        publisher_set_all_subscribers_qos_msg_status(publisher, request_id, ZOO_SMB_MSG_ST_CREATED, NULL);
     }
 
     // Prefer negotiated unicast delivery to known subscribers; fallback to multicast when none are tracked.
@@ -697,8 +703,8 @@ ZOO_ERROR_TYPE zoo_smb_publish_message(
 
     if (first_receiver)
     {
-        return zoo_smb_send_message(publisher->node, message, first_receiver, delete_message_after_send);
+        return zoo_smb_send_message(publisher->node, message, first_receiver, ZOO_TRUE);
     }
 
-    return zoo_smb_send_message(publisher->node, message, SMB_MULTICAST, delete_message_after_send);
+    return zoo_smb_send_message(publisher->node, message, SMB_MULTICAST, ZOO_TRUE);
 }

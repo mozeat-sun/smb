@@ -94,10 +94,12 @@ static BENCH_RUNTIME_CONFIG_STRUCT g_bench_runtime_config = {
 static void bench_apply_network_overrides(void)
 {
     const char* local_addr = getenv("ZOO_BENCH_LOCAL_ADDRESS");
+    const char* broadcast_addr = getenv("ZOO_BENCH_BROADCAST_ADDRESS");
     const char* mcast_interface = getenv("ZOO_BENCH_MULTICAST_INTERFACE");
     ZOO_SMB_CONFIG_STRUCT* cfg;
 
     if ((!local_addr || local_addr[0] == '\0') &&
+        (!broadcast_addr || broadcast_addr[0] == '\0') &&
         (!mcast_interface || mcast_interface[0] == '\0'))
     {
         return;
@@ -117,6 +119,14 @@ static void bench_apply_network_overrides(void)
                  local_addr);
     }
 
+    if (broadcast_addr && broadcast_addr[0] != '\0')
+    {
+        snprintf(cfg->broadcast.address,
+                 sizeof(cfg->broadcast.address),
+                 "%s",
+                 broadcast_addr);
+    }
+
     if (mcast_interface && mcast_interface[0] != '\0')
     {
         snprintf(cfg->multicast.interface,
@@ -124,8 +134,6 @@ static void bench_apply_network_overrides(void)
                  "%s",
                  mcast_interface);
     }
-
-    // printf removed
 }
 
 static void bench_runtime_set_mode(BENCH_RUNTIME_MODE_ENUM mode)
@@ -933,11 +941,16 @@ static int run_pubsub_publisher_child(
     signal(SIGTERM, benchmark_child_stop_handler);
     signal(SIGINT, benchmark_child_stop_handler);
 
+    const char* pubsub_transport = getenv("ZOO_BENCH_PUBSUB_TRANSPORT");
+    ZOO_SMB_TRANSPORT_TYPE_ENUM pubsub_transport_type =
+        (pubsub_transport && strcmp(pubsub_transport, "shm") == 0)
+            ? ZOO_SMB_TRANSPORT_TYPE_SHM
+            : ZOO_SMB_TRANSPORT_TYPE_DEFAULT;
     publisher = zoo_smb_create_publisher(
         publisher_name,
         target_name,
         topic_name,
-        ZOO_SMB_TRANSPORT_TYPE_DEFAULT,
+        pubsub_transport_type,
         NULL);
     if (!publisher)
     {

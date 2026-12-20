@@ -127,6 +127,24 @@ extern "C"
                                             IN const char * receiver_name,
                                             IN ZOO_BOOL delete_after_send);
 
+    /**
+     * @brief Sends a message synchronously through the node's transport.
+     *
+     * Unlike zoo_smb_send_message() this does not enqueue the message on the
+     * shared routing queue, so it can be used from routing callbacks without
+     * risking head-of-line blocking behind inbound traffic (for example PUBACK).
+     *
+     * @param node The handle to the SMB node through which the message is sent.
+     * @param msg The message structure containing the data to be sent.
+     * @param receiver_name Destination receiver identity.
+     * @param delete_after_send If ZOO_TRUE, the message is destroyed after sending.
+     * @return ZOO_ERROR_TYPE Error code indicating the result of the operation.
+     */
+    ZOO_ERROR_TYPE zoo_smb_send_message_direct(IN const ZOO_SMB_NODE_HANDLE node,
+                                                   IN const ZOO_SMB_MSG_STRUCT* msg,
+                                                   IN const char* receiver_name,
+                                                   IN ZOO_BOOL delete_after_send);
+
 #ifdef __cplusplus
 }
 #endif
